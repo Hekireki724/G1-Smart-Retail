@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="course_soda_can">
+    <static>false</static>
+    <pose>1.25 2.947 0.77 0 0 0</pose>
+    <link name="body">
+      <inertial>
+        <mass>0.34</mass>
+        <inertia>
+          <ixx>0.00062404</ixx>
+          <iyy>0.00062404</iyy>
+          <izz>0.00036267</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="graspable_body_collision">
+        <geometry>
+          <box>
+            <size>0.08 0.08 0.125</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="red_can">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.038</radius>
+            <length>0.116</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.80 0.08 0.10 1</ambient>
+          <diffuse>0.80 0.08 0.10 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="silver_rim">
+        <pose>0 0 0.059 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.039</radius>
+            <length>0.006</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.72 0.76 0.79 1</ambient>
+          <diffuse>0.72 0.76 0.79 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="pull_tab">
+        <pose>0 0 0.063 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.026 0.009 0.002</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.43 0.48 0.51 1</ambient>
+          <diffuse>0.43 0.48 0.51 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="white_logo_band">
+        <pose>0 0 -0.01 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.039</radius>
+            <length>0.025</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.96 0.96 0.94 1</ambient>
+          <diffuse>0.96 0.96 0.94 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="pressed_top_disc">
+        <pose>0 0 0.0615 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.031</radius>
+            <length>0.002</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.56 0.60 0.62 1</ambient>
+          <diffuse>0.56 0.60 0.62 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="rolled_bottom_seam">
+        <pose>0 0 -0.0585 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.039</radius>
+            <length>0.006</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.72 0.76 0.79 1</ambient>
+          <diffuse>0.72 0.76 0.79 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="printed_front_label">
+        <pose>0 -0.04 -0.01 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.065 0.002 0.061</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96 0.96 0.94 1</ambient>
+          <diffuse>0.96 0.96 0.94 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>@G1_SCENE@/materials/textures/labels/soda_can.png</albedo_map>
+              <roughness>0.85</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="course_juice">
+    <static>false</static>
+    <pose>5.25 2.947 0.813 0 0 0</pose>
+    <link name="body">
+      <inertial>
+        <mass>0.23</mass>
+        <inertia>
+          <ixx>0.00092815</ixx>
+          <iyy>0.00094396</iyy>
+          <izz>0.00026115</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="graspable_body_collision">
+        <geometry>
+          <box>
+            <size>0.085 0.08 0.205</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="green_carton">
+        <pose>0 0 -0.016 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.078 0.073 0.166</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.42 0.70 0.22 1</ambient>
+          <diffuse>0.42 0.70 0.22 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="orange_front">
+        <pose>0 -0.038 -0.016 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.062 0.003 0.092</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.95 0.43 0.06 1</ambient>
+          <diffuse>0.95 0.43 0.06 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="white_top">
+        <pose>0 0 0.068 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.077 0.072 0.013</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96 0.96 0.94 1</ambient>
+          <diffuse>0.96 0.96 0.94 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="straw">
+        <pose>0.02 0 0.078 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.005</radius>
+            <length>0.04</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.96 0.96 0.94 1</ambient>
+          <diffuse>0.96 0.96 0.94 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="straw_bend">
+        <pose>0.027 0 0.094 0 0.55 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.005</radius>
+            <length>0.014</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.96 0.96 0.94 1</ambient>
+          <diffuse>0.96 0.96 0.94 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="printed_side_spine">
+        <pose>0.0395 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.004 0.07 0.189</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.83 0.76 1</ambient>
+          <diffuse>0.82 0.83 0.76 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="top_fold_crease">
+        <pose>0 0 0.0965 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.069 0.003 0.003</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.55 0.55 0.49 1</ambient>
+          <diffuse>0.55 0.55 0.49 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="printed_front_label">
+        <pose>0 -0.04 -0.014 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.066 0.002 0.112</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96 0.96 0.94 1</ambient>
+          <diffuse>0.96 0.96 0.94 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>@G1_PROJECT@/app/config/juice_front.png</albedo_map>
+              <roughness>0.85</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

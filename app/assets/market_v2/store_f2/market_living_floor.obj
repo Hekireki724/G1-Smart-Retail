@@ -1,0 +1,14 @@
+mtllib market.mtl
+o market_living_floor
+usemtl surface
+v -12 -10 0.005
+v 12 -10 0.005
+v 12 10 0.005
+v -12 10 0.005
+vt 0 0
+vt 1 0
+vt 1 1
+vt 0 1
+vn 0 0 1
+f 1/1/1 2/2/1 3/3/1
+f 1/1/1 3/3/1 4/4/1

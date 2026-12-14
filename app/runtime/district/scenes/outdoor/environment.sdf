@@ -1,0 +1,3316 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="scene_environment">
+    <static>true</static>
+    <link name="fixtures">
+      <visual name="main_road__body__main_road_visual">
+        <geometry>
+          <box>
+            <size>54 7 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.24 0.27 0.29 1</ambient>
+          <diffuse>0.24 0.27 0.29 1</diffuse>
+        </material>
+        <pose>0.0 0.0 0.004 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="sidewalk-1__body__sidewalk-1_visual">
+        <geometry>
+          <box>
+            <size>54 3 0.016</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.77 0.77 0.70 1</ambient>
+          <diffuse>0.77 0.77 0.70 1</diffuse>
+        </material>
+        <pose>0.0 -5.0 0.008 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="curb-1__body__curb-1_visual">
+        <geometry>
+          <box>
+            <size>54 0.18 0.028</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.88 0.87 0.78 1</ambient>
+          <diffuse>0.88 0.87 0.78 1</diffuse>
+        </material>
+        <pose>0.0 -3.55 0.014 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_-24__body__paving_-1_-24_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-24.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_-22__body__paving_-1_-22_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-22.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_-20__body__paving_-1_-20_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-20.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_-18__body__paving_-1_-18_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-18.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_-16__body__paving_-1_-16_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-16.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_-14__body__paving_-1_-14_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-14.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_-12__body__paving_-1_-12_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-12.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_-10__body__paving_-1_-10_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-10.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_-8__body__paving_-1_-8_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-8.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_-6__body__paving_-1_-6_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-6.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_-4__body__paving_-1_-4_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-4.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_-2__body__paving_-1_-2_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-2.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_0__body__paving_-1_0_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>0.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_2__body__paving_-1_2_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>2.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_4__body__paving_-1_4_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>4.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_6__body__paving_-1_6_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>6.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_8__body__paving_-1_8_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>8.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_10__body__paving_-1_10_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>10.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_12__body__paving_-1_12_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>12.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_14__body__paving_-1_14_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>14.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_16__body__paving_-1_16_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>16.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_18__body__paving_-1_18_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>18.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_20__body__paving_-1_20_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>20.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_22__body__paving_-1_22_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>22.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_-1_24__body__paving_-1_24_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>24.0 -5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="sidewalk1__body__sidewalk1_visual">
+        <geometry>
+          <box>
+            <size>54 3 0.016</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.77 0.77 0.70 1</ambient>
+          <diffuse>0.77 0.77 0.70 1</diffuse>
+        </material>
+        <pose>0.0 5.0 0.008 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="curb1__body__curb1_visual">
+        <geometry>
+          <box>
+            <size>54 0.18 0.028</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.88 0.87 0.78 1</ambient>
+          <diffuse>0.88 0.87 0.78 1</diffuse>
+        </material>
+        <pose>0.0 3.55 0.014 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_-24__body__paving_1_-24_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-24.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_-22__body__paving_1_-22_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-22.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_-20__body__paving_1_-20_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-20.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_-18__body__paving_1_-18_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-18.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_-16__body__paving_1_-16_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-16.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_-14__body__paving_1_-14_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-14.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_-12__body__paving_1_-12_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-12.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_-10__body__paving_1_-10_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-10.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_-8__body__paving_1_-8_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-8.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_-6__body__paving_1_-6_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-6.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_-4__body__paving_1_-4_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-4.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_-2__body__paving_1_-2_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>-2.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_0__body__paving_1_0_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>0.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_2__body__paving_1_2_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>2.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_4__body__paving_1_4_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>4.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_6__body__paving_1_6_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>6.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_8__body__paving_1_8_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>8.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_10__body__paving_1_10_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>10.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_12__body__paving_1_12_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>12.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_14__body__paving_1_14_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>14.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_16__body__paving_1_16_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>16.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_18__body__paving_1_18_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>18.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_20__body__paving_1_20_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>20.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_22__body__paving_1_22_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>22.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="paving_1_24__body__paving_1_24_visual">
+        <geometry>
+          <box>
+            <size>0.025 3 0.006</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.54 0.57 0.55 1</ambient>
+          <diffuse>0.54 0.57 0.55 1</diffuse>
+        </material>
+        <pose>24.0 5.0 0.018 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="road_dash-24__body__road_dash-24_visual">
+        <geometry>
+          <box>
+            <size>1.8 0.09 0.009</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.95 0.84 0.40 1</ambient>
+          <diffuse>0.95 0.84 0.40 1</diffuse>
+        </material>
+        <pose>-24.0 0.0 0.014 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="road_dash-20__body__road_dash-20_visual">
+        <geometry>
+          <box>
+            <size>1.8 0.09 0.009</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.95 0.84 0.40 1</ambient>
+          <diffuse>0.95 0.84 0.40 1</diffuse>
+        </material>
+        <pose>-20.0 0.0 0.014 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="road_dash-16__body__road_dash-16_visual">
+        <geometry>
+          <box>
+            <size>1.8 0.09 0.009</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.95 0.84 0.40 1</ambient>
+          <diffuse>0.95 0.84 0.40 1</diffuse>
+        </material>
+        <pose>-16.0 0.0 0.014 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="road_dash-12__body__road_dash-12_visual">
+        <geometry>
+          <box>
+            <size>1.8 0.09 0.009</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.95 0.84 0.40 1</ambient>
+          <diffuse>0.95 0.84 0.40 1</diffuse>
+        </material>
+        <pose>-12.0 0.0 0.014 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="road_dash-8__body__road_dash-8_visual">
+        <geometry>
+          <box>
+            <size>1.8 0.09 0.009</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.95 0.84 0.40 1</ambient>
+          <diffuse>0.95 0.84 0.40 1</diffuse>
+        </material>
+        <pose>-8.0 0.0 0.014 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="road_dash-4__body__road_dash-4_visual">
+        <geometry>
+          <box>
+            <size>1.8 0.09 0.009</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.95 0.84 0.40 1</ambient>
+          <diffuse>0.95 0.84 0.40 1</diffuse>
+        </material>
+        <pose>-4.0 0.0 0.014 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="road_dash0__body__road_dash0_visual">
+        <geometry>
+          <box>
+            <size>1.8 0.09 0.009</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.95 0.84 0.40 1</ambient>
+          <diffuse>0.95 0.84 0.40 1</diffuse>
+        </material>
+        <pose>0.0 0.0 0.014 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="road_dash4__body__road_dash4_visual">
+        <geometry>
+          <box>
+            <size>1.8 0.09 0.009</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.95 0.84 0.40 1</ambient>
+          <diffuse>0.95 0.84 0.40 1</diffuse>
+        </material>
+        <pose>4.0 0.0 0.014 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="road_dash8__body__road_dash8_visual">
+        <geometry>
+          <box>
+            <size>1.8 0.09 0.009</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.95 0.84 0.40 1</ambient>
+          <diffuse>0.95 0.84 0.40 1</diffuse>
+        </material>
+        <pose>8.0 0.0 0.014 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="road_dash12__body__road_dash12_visual">
+        <geometry>
+          <box>
+            <size>1.8 0.09 0.009</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.95 0.84 0.40 1</ambient>
+          <diffuse>0.95 0.84 0.40 1</diffuse>
+        </material>
+        <pose>12.0 0.0 0.014 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="road_dash16__body__road_dash16_visual">
+        <geometry>
+          <box>
+            <size>1.8 0.09 0.009</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.95 0.84 0.40 1</ambient>
+          <diffuse>0.95 0.84 0.40 1</diffuse>
+        </material>
+        <pose>16.0 0.0 0.014 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="road_dash20__body__road_dash20_visual">
+        <geometry>
+          <box>
+            <size>1.8 0.09 0.009</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.95 0.84 0.40 1</ambient>
+          <diffuse>0.95 0.84 0.40 1</diffuse>
+        </material>
+        <pose>20.0 0.0 0.014 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="road_dash24__body__road_dash24_visual">
+        <geometry>
+          <box>
+            <size>1.8 0.09 0.009</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.95 0.84 0.40 1</ambient>
+          <diffuse>0.95 0.84 0.40 1</diffuse>
+        </material>
+        <pose>24.0 0.0 0.014 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="crosswalk-3.0__body__crosswalk-3.0_visual">
+        <geometry>
+          <box>
+            <size>2.3 0.42 0.01</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.95 0.90 1</ambient>
+          <diffuse>0.94 0.95 0.90 1</diffuse>
+        </material>
+        <pose>0.0 -3.0 0.025 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="crosswalk-2.2__body__crosswalk-2.2_visual">
+        <geometry>
+          <box>
+            <size>2.3 0.42 0.01</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.95 0.90 1</ambient>
+          <diffuse>0.94 0.95 0.90 1</diffuse>
+        </material>
+        <pose>0.0 -2.2 0.025 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="crosswalk-1.4000000000000004__body__crosswalk-1.4000000000000004_visual">
+        <geometry>
+          <box>
+            <size>2.3 0.42 0.01</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.95 0.90 1</ambient>
+          <diffuse>0.94 0.95 0.90 1</diffuse>
+        </material>
+        <pose>0.0 -1.4000000000000004 0.025 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="crosswalk-0.6000000000000005__body__crosswalk-0.6000000000000005_visual">
+        <geometry>
+          <box>
+            <size>2.3 0.42 0.01</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.95 0.90 1</ambient>
+          <diffuse>0.94 0.95 0.90 1</diffuse>
+        </material>
+        <pose>0.0 -0.6000000000000005 0.025 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="crosswalk0.1999999999999993__body__crosswalk0.1999999999999993_visual">
+        <geometry>
+          <box>
+            <size>2.3 0.42 0.01</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.95 0.90 1</ambient>
+          <diffuse>0.94 0.95 0.90 1</diffuse>
+        </material>
+        <pose>0.0 0.1999999999999993 0.025 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="crosswalk0.9999999999999991__body__crosswalk0.9999999999999991_visual">
+        <geometry>
+          <box>
+            <size>2.3 0.42 0.01</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.95 0.90 1</ambient>
+          <diffuse>0.94 0.95 0.90 1</diffuse>
+        </material>
+        <pose>0.0 0.9999999999999991 0.025 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="crosswalk1.799999999999999__body__crosswalk1.799999999999999_visual">
+        <geometry>
+          <box>
+            <size>2.3 0.42 0.01</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.95 0.90 1</ambient>
+          <diffuse>0.94 0.95 0.90 1</diffuse>
+        </material>
+        <pose>0.0 1.799999999999999 0.025 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="crosswalk2.5999999999999988__body__crosswalk2.5999999999999988_visual">
+        <geometry>
+          <box>
+            <size>2.3 0.42 0.01</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.95 0.90 1</ambient>
+          <diffuse>0.94 0.95 0.90 1</diffuse>
+        </material>
+        <pose>0.0 2.5999999999999988 0.025 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_-1_0__body__house_-1_0_visual">
+        <geometry>
+          <box>
+            <size>8 6 5.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.78 0.76 0.67 1</ambient>
+          <diffuse>0.78 0.76 0.67 1</diffuse>
+        </material>
+        <pose>-18.0 -11.0 2.7 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <collision name="house_-1_0__body__house_-1_0_collision">
+        <geometry>
+          <box>
+            <size>8 6 5.4</size>
+          </box>
+        </geometry>
+        <pose>-18.0 -11.0 2.7 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="house_-1_0_roof-1__body__house_-1_0_roof-1_visual">
+        <geometry>
+          <box>
+            <size>4.5 6.7 0.2</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.28 0.25 0.23 1</ambient>
+          <diffuse>0.28 0.25 0.23 1</diffuse>
+        </material>
+        <pose>-20.1 -11.0 5.8 0.0 -0.34 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_0_roof1__body__house_-1_0_roof1_visual">
+        <geometry>
+          <box>
+            <size>4.5 6.7 0.2</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.28 0.25 0.23 1</ambient>
+          <diffuse>0.28 0.25 0.23 1</diffuse>
+        </material>
+        <pose>-15.9 -11.0 5.8 0.0 0.34 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_0_garage__body__house_-1_0_garage_visual">
+        <geometry>
+          <box>
+            <size>3.5 0.08 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.83 0.82 0.75 1</ambient>
+          <diffuse>0.83 0.82 0.75 1</diffuse>
+        </material>
+        <pose>-19.9 -7.970000000000001 1.25 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_0_garage_line0__body__house_-1_0_garage_line0_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-19.9 -7.920000000000001 0.3 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_0_garage_line1__body__house_-1_0_garage_line1_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-19.9 -7.920000000000001 0.6799999999999999 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_0_garage_line2__body__house_-1_0_garage_line2_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-19.9 -7.920000000000001 1.06 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_0_garage_line3__body__house_-1_0_garage_line3_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-19.9 -7.920000000000001 1.4400000000000002 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_0_garage_line4__body__house_-1_0_garage_line4_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-19.9 -7.920000000000001 1.82 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_0_garage_line5__body__house_-1_0_garage_line5_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-19.9 -7.920000000000001 2.1999999999999997 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_0_window-2.5__body__house_-1_0_window-2.5_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>-20.5 -7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_0_trim-2.5__body__house_-1_0_trim-2.5_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>-20.5 -7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_0_window0__body__house_-1_0_window0_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>-18.0 -7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_0_trim0__body__house_-1_0_trim0_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>-18.0 -7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_0_window2.5__body__house_-1_0_window2.5_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>-15.5 -7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_0_trim2.5__body__house_-1_0_trim2.5_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>-15.5 -7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_0_door__body__house_-1_0_door_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.1 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.20 0.32 0.31 1</ambient>
+          <diffuse>0.20 0.32 0.31 1</diffuse>
+        </material>
+        <pose>-16.0 -7.910000000000001 1.2 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="driveway-1_0__body__driveway-1_0_visual">
+        <geometry>
+          <box>
+            <size>3.7 3 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.73 0.73 0.67 1</ambient>
+          <diffuse>0.73 0.73 0.67 1</diffuse>
+        </material>
+        <pose>-19.9 -7.0 0.012 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_1_0__body__house_1_0_visual">
+        <geometry>
+          <box>
+            <size>8 6 5.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.78 0.76 0.67 1</ambient>
+          <diffuse>0.78 0.76 0.67 1</diffuse>
+        </material>
+        <pose>-18.0 11.0 2.7 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <collision name="house_1_0__body__house_1_0_collision">
+        <geometry>
+          <box>
+            <size>8 6 5.4</size>
+          </box>
+        </geometry>
+        <pose>-18.0 11.0 2.7 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="house_1_0_roof-1__body__house_1_0_roof-1_visual">
+        <geometry>
+          <box>
+            <size>4.5 6.7 0.2</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.28 0.25 0.23 1</ambient>
+          <diffuse>0.28 0.25 0.23 1</diffuse>
+        </material>
+        <pose>-20.1 11.0 5.8 0.0 -0.34 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_0_roof1__body__house_1_0_roof1_visual">
+        <geometry>
+          <box>
+            <size>4.5 6.7 0.2</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.28 0.25 0.23 1</ambient>
+          <diffuse>0.28 0.25 0.23 1</diffuse>
+        </material>
+        <pose>-15.9 11.0 5.8 0.0 0.34 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_0_garage__body__house_1_0_garage_visual">
+        <geometry>
+          <box>
+            <size>3.5 0.08 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.83 0.82 0.75 1</ambient>
+          <diffuse>0.83 0.82 0.75 1</diffuse>
+        </material>
+        <pose>-19.9 7.970000000000001 1.25 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_0_garage_line0__body__house_1_0_garage_line0_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-19.9 7.920000000000001 0.3 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_0_garage_line1__body__house_1_0_garage_line1_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-19.9 7.920000000000001 0.6799999999999999 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_0_garage_line2__body__house_1_0_garage_line2_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-19.9 7.920000000000001 1.06 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_0_garage_line3__body__house_1_0_garage_line3_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-19.9 7.920000000000001 1.4400000000000002 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_0_garage_line4__body__house_1_0_garage_line4_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-19.9 7.920000000000001 1.82 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_0_garage_line5__body__house_1_0_garage_line5_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-19.9 7.920000000000001 2.1999999999999997 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_0_window-2.5__body__house_1_0_window-2.5_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>-20.5 7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_0_trim-2.5__body__house_1_0_trim-2.5_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>-20.5 7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_0_window0__body__house_1_0_window0_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>-18.0 7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_0_trim0__body__house_1_0_trim0_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>-18.0 7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_0_window2.5__body__house_1_0_window2.5_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>-15.5 7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_0_trim2.5__body__house_1_0_trim2.5_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>-15.5 7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_0_door__body__house_1_0_door_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.1 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.20 0.32 0.31 1</ambient>
+          <diffuse>0.20 0.32 0.31 1</diffuse>
+        </material>
+        <pose>-16.0 7.910000000000001 1.2 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="driveway1_0__body__driveway1_0_visual">
+        <geometry>
+          <box>
+            <size>3.7 3 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.73 0.73 0.67 1</ambient>
+          <diffuse>0.73 0.73 0.67 1</diffuse>
+        </material>
+        <pose>-19.9 7.0 0.012 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_-1_1__body__house_-1_1_visual">
+        <geometry>
+          <box>
+            <size>8 6 5.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.72 0.66 0.52 1</ambient>
+          <diffuse>0.72 0.66 0.52 1</diffuse>
+        </material>
+        <pose>-6.0 -11.0 2.7 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <collision name="house_-1_1__body__house_-1_1_collision">
+        <geometry>
+          <box>
+            <size>8 6 5.4</size>
+          </box>
+        </geometry>
+        <pose>-6.0 -11.0 2.7 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="house_-1_1_roof-1__body__house_-1_1_roof-1_visual">
+        <geometry>
+          <box>
+            <size>4.5 6.7 0.2</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.28 0.25 0.23 1</ambient>
+          <diffuse>0.28 0.25 0.23 1</diffuse>
+        </material>
+        <pose>-8.1 -11.0 5.8 0.0 -0.34 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_1_roof1__body__house_-1_1_roof1_visual">
+        <geometry>
+          <box>
+            <size>4.5 6.7 0.2</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.28 0.25 0.23 1</ambient>
+          <diffuse>0.28 0.25 0.23 1</diffuse>
+        </material>
+        <pose>-3.9 -11.0 5.8 0.0 0.34 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_1_garage__body__house_-1_1_garage_visual">
+        <geometry>
+          <box>
+            <size>3.5 0.08 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.83 0.82 0.75 1</ambient>
+          <diffuse>0.83 0.82 0.75 1</diffuse>
+        </material>
+        <pose>-7.9 -7.970000000000001 1.25 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_1_garage_line0__body__house_-1_1_garage_line0_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-7.9 -7.920000000000001 0.3 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_1_garage_line1__body__house_-1_1_garage_line1_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-7.9 -7.920000000000001 0.6799999999999999 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_1_garage_line2__body__house_-1_1_garage_line2_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-7.9 -7.920000000000001 1.06 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_1_garage_line3__body__house_-1_1_garage_line3_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-7.9 -7.920000000000001 1.4400000000000002 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_1_garage_line4__body__house_-1_1_garage_line4_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-7.9 -7.920000000000001 1.82 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_1_garage_line5__body__house_-1_1_garage_line5_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-7.9 -7.920000000000001 2.1999999999999997 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_1_window-2.5__body__house_-1_1_window-2.5_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>-8.5 -7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_1_trim-2.5__body__house_-1_1_trim-2.5_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>-8.5 -7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_1_window0__body__house_-1_1_window0_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>-6.0 -7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_1_trim0__body__house_-1_1_trim0_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>-6.0 -7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_1_window2.5__body__house_-1_1_window2.5_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>-3.5 -7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_1_trim2.5__body__house_-1_1_trim2.5_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>-3.5 -7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_1_door__body__house_-1_1_door_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.1 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.20 0.32 0.31 1</ambient>
+          <diffuse>0.20 0.32 0.31 1</diffuse>
+        </material>
+        <pose>-4.0 -7.910000000000001 1.2 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="driveway-1_1__body__driveway-1_1_visual">
+        <geometry>
+          <box>
+            <size>3.7 3 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.73 0.73 0.67 1</ambient>
+          <diffuse>0.73 0.73 0.67 1</diffuse>
+        </material>
+        <pose>-7.9 -7.0 0.012 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_1_1__body__house_1_1_visual">
+        <geometry>
+          <box>
+            <size>8 6 5.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.72 0.66 0.52 1</ambient>
+          <diffuse>0.72 0.66 0.52 1</diffuse>
+        </material>
+        <pose>-6.0 11.0 2.7 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <collision name="house_1_1__body__house_1_1_collision">
+        <geometry>
+          <box>
+            <size>8 6 5.4</size>
+          </box>
+        </geometry>
+        <pose>-6.0 11.0 2.7 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="house_1_1_roof-1__body__house_1_1_roof-1_visual">
+        <geometry>
+          <box>
+            <size>4.5 6.7 0.2</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.28 0.25 0.23 1</ambient>
+          <diffuse>0.28 0.25 0.23 1</diffuse>
+        </material>
+        <pose>-8.1 11.0 5.8 0.0 -0.34 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_1_roof1__body__house_1_1_roof1_visual">
+        <geometry>
+          <box>
+            <size>4.5 6.7 0.2</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.28 0.25 0.23 1</ambient>
+          <diffuse>0.28 0.25 0.23 1</diffuse>
+        </material>
+        <pose>-3.9 11.0 5.8 0.0 0.34 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_1_garage__body__house_1_1_garage_visual">
+        <geometry>
+          <box>
+            <size>3.5 0.08 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.83 0.82 0.75 1</ambient>
+          <diffuse>0.83 0.82 0.75 1</diffuse>
+        </material>
+        <pose>-7.9 7.970000000000001 1.25 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_1_garage_line0__body__house_1_1_garage_line0_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-7.9 7.920000000000001 0.3 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_1_garage_line1__body__house_1_1_garage_line1_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-7.9 7.920000000000001 0.6799999999999999 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_1_garage_line2__body__house_1_1_garage_line2_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-7.9 7.920000000000001 1.06 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_1_garage_line3__body__house_1_1_garage_line3_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-7.9 7.920000000000001 1.4400000000000002 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_1_garage_line4__body__house_1_1_garage_line4_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-7.9 7.920000000000001 1.82 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_1_garage_line5__body__house_1_1_garage_line5_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>-7.9 7.920000000000001 2.1999999999999997 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_1_window-2.5__body__house_1_1_window-2.5_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>-8.5 7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_1_trim-2.5__body__house_1_1_trim-2.5_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>-8.5 7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_1_window0__body__house_1_1_window0_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>-6.0 7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_1_trim0__body__house_1_1_trim0_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>-6.0 7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_1_window2.5__body__house_1_1_window2.5_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>-3.5 7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_1_trim2.5__body__house_1_1_trim2.5_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>-3.5 7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_1_door__body__house_1_1_door_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.1 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.20 0.32 0.31 1</ambient>
+          <diffuse>0.20 0.32 0.31 1</diffuse>
+        </material>
+        <pose>-4.0 7.910000000000001 1.2 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="driveway1_1__body__driveway1_1_visual">
+        <geometry>
+          <box>
+            <size>3.7 3 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.73 0.73 0.67 1</ambient>
+          <diffuse>0.73 0.73 0.67 1</diffuse>
+        </material>
+        <pose>-7.9 7.0 0.012 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_-1_2__body__house_-1_2_visual">
+        <geometry>
+          <box>
+            <size>8 6 5.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.78 0.76 0.67 1</ambient>
+          <diffuse>0.78 0.76 0.67 1</diffuse>
+        </material>
+        <pose>6.0 -11.0 2.7 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <collision name="house_-1_2__body__house_-1_2_collision">
+        <geometry>
+          <box>
+            <size>8 6 5.4</size>
+          </box>
+        </geometry>
+        <pose>6.0 -11.0 2.7 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="house_-1_2_roof-1__body__house_-1_2_roof-1_visual">
+        <geometry>
+          <box>
+            <size>4.5 6.7 0.2</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.28 0.25 0.23 1</ambient>
+          <diffuse>0.28 0.25 0.23 1</diffuse>
+        </material>
+        <pose>3.9 -11.0 5.8 0.0 -0.34 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_2_roof1__body__house_-1_2_roof1_visual">
+        <geometry>
+          <box>
+            <size>4.5 6.7 0.2</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.28 0.25 0.23 1</ambient>
+          <diffuse>0.28 0.25 0.23 1</diffuse>
+        </material>
+        <pose>8.1 -11.0 5.8 0.0 0.34 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_2_garage__body__house_-1_2_garage_visual">
+        <geometry>
+          <box>
+            <size>3.5 0.08 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.83 0.82 0.75 1</ambient>
+          <diffuse>0.83 0.82 0.75 1</diffuse>
+        </material>
+        <pose>4.1 -7.970000000000001 1.25 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_2_garage_line0__body__house_-1_2_garage_line0_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>4.1 -7.920000000000001 0.3 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_2_garage_line1__body__house_-1_2_garage_line1_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>4.1 -7.920000000000001 0.6799999999999999 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_2_garage_line2__body__house_-1_2_garage_line2_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>4.1 -7.920000000000001 1.06 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_2_garage_line3__body__house_-1_2_garage_line3_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>4.1 -7.920000000000001 1.4400000000000002 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_2_garage_line4__body__house_-1_2_garage_line4_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>4.1 -7.920000000000001 1.82 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_2_garage_line5__body__house_-1_2_garage_line5_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>4.1 -7.920000000000001 2.1999999999999997 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_2_window-2.5__body__house_-1_2_window-2.5_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>3.5 -7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_2_trim-2.5__body__house_-1_2_trim-2.5_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>3.5 -7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_2_window0__body__house_-1_2_window0_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>6.0 -7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_2_trim0__body__house_-1_2_trim0_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>6.0 -7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_2_window2.5__body__house_-1_2_window2.5_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>8.5 -7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_2_trim2.5__body__house_-1_2_trim2.5_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>8.5 -7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_2_door__body__house_-1_2_door_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.1 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.20 0.32 0.31 1</ambient>
+          <diffuse>0.20 0.32 0.31 1</diffuse>
+        </material>
+        <pose>8.0 -7.910000000000001 1.2 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="driveway-1_2__body__driveway-1_2_visual">
+        <geometry>
+          <box>
+            <size>3.7 3 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.73 0.73 0.67 1</ambient>
+          <diffuse>0.73 0.73 0.67 1</diffuse>
+        </material>
+        <pose>4.1 -7.0 0.012 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_1_2__body__house_1_2_visual">
+        <geometry>
+          <box>
+            <size>8 6 5.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.78 0.76 0.67 1</ambient>
+          <diffuse>0.78 0.76 0.67 1</diffuse>
+        </material>
+        <pose>6.0 11.0 2.7 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <collision name="house_1_2__body__house_1_2_collision">
+        <geometry>
+          <box>
+            <size>8 6 5.4</size>
+          </box>
+        </geometry>
+        <pose>6.0 11.0 2.7 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="house_1_2_roof-1__body__house_1_2_roof-1_visual">
+        <geometry>
+          <box>
+            <size>4.5 6.7 0.2</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.28 0.25 0.23 1</ambient>
+          <diffuse>0.28 0.25 0.23 1</diffuse>
+        </material>
+        <pose>3.9 11.0 5.8 0.0 -0.34 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_2_roof1__body__house_1_2_roof1_visual">
+        <geometry>
+          <box>
+            <size>4.5 6.7 0.2</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.28 0.25 0.23 1</ambient>
+          <diffuse>0.28 0.25 0.23 1</diffuse>
+        </material>
+        <pose>8.1 11.0 5.8 0.0 0.34 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_2_garage__body__house_1_2_garage_visual">
+        <geometry>
+          <box>
+            <size>3.5 0.08 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.83 0.82 0.75 1</ambient>
+          <diffuse>0.83 0.82 0.75 1</diffuse>
+        </material>
+        <pose>4.1 7.970000000000001 1.25 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_2_garage_line0__body__house_1_2_garage_line0_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>4.1 7.920000000000001 0.3 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_2_garage_line1__body__house_1_2_garage_line1_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>4.1 7.920000000000001 0.6799999999999999 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_2_garage_line2__body__house_1_2_garage_line2_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>4.1 7.920000000000001 1.06 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_2_garage_line3__body__house_1_2_garage_line3_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>4.1 7.920000000000001 1.4400000000000002 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_2_garage_line4__body__house_1_2_garage_line4_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>4.1 7.920000000000001 1.82 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_2_garage_line5__body__house_1_2_garage_line5_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>4.1 7.920000000000001 2.1999999999999997 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_2_window-2.5__body__house_1_2_window-2.5_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>3.5 7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_2_trim-2.5__body__house_1_2_trim-2.5_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>3.5 7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_2_window0__body__house_1_2_window0_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>6.0 7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_2_trim0__body__house_1_2_trim0_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>6.0 7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_2_window2.5__body__house_1_2_window2.5_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>8.5 7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_2_trim2.5__body__house_1_2_trim2.5_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>8.5 7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_1_2_door__body__house_1_2_door_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.1 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.20 0.32 0.31 1</ambient>
+          <diffuse>0.20 0.32 0.31 1</diffuse>
+        </material>
+        <pose>8.0 7.910000000000001 1.2 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="driveway1_2__body__driveway1_2_visual">
+        <geometry>
+          <box>
+            <size>3.7 3 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.73 0.73 0.67 1</ambient>
+          <diffuse>0.73 0.73 0.67 1</diffuse>
+        </material>
+        <pose>4.1 7.0 0.012 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_-1_3__body__house_-1_3_visual">
+        <geometry>
+          <box>
+            <size>8 6 5.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.72 0.66 0.52 1</ambient>
+          <diffuse>0.72 0.66 0.52 1</diffuse>
+        </material>
+        <pose>18.0 -11.0 2.7 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <collision name="house_-1_3__body__house_-1_3_collision">
+        <geometry>
+          <box>
+            <size>8 6 5.4</size>
+          </box>
+        </geometry>
+        <pose>18.0 -11.0 2.7 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="house_-1_3_roof-1__body__house_-1_3_roof-1_visual">
+        <geometry>
+          <box>
+            <size>4.5 6.7 0.2</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.28 0.25 0.23 1</ambient>
+          <diffuse>0.28 0.25 0.23 1</diffuse>
+        </material>
+        <pose>15.9 -11.0 5.8 0.0 -0.34 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_3_roof1__body__house_-1_3_roof1_visual">
+        <geometry>
+          <box>
+            <size>4.5 6.7 0.2</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.28 0.25 0.23 1</ambient>
+          <diffuse>0.28 0.25 0.23 1</diffuse>
+        </material>
+        <pose>20.1 -11.0 5.8 0.0 0.34 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_3_garage__body__house_-1_3_garage_visual">
+        <geometry>
+          <box>
+            <size>3.5 0.08 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.83 0.82 0.75 1</ambient>
+          <diffuse>0.83 0.82 0.75 1</diffuse>
+        </material>
+        <pose>16.1 -7.970000000000001 1.25 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_3_garage_line0__body__house_-1_3_garage_line0_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>16.1 -7.920000000000001 0.3 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_3_garage_line1__body__house_-1_3_garage_line1_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>16.1 -7.920000000000001 0.6799999999999999 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_3_garage_line2__body__house_-1_3_garage_line2_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>16.1 -7.920000000000001 1.06 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_3_garage_line3__body__house_-1_3_garage_line3_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>16.1 -7.920000000000001 1.4400000000000002 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_3_garage_line4__body__house_-1_3_garage_line4_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>16.1 -7.920000000000001 1.82 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_3_garage_line5__body__house_-1_3_garage_line5_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>16.1 -7.920000000000001 2.1999999999999997 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_3_window-2.5__body__house_-1_3_window-2.5_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>15.5 -7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_3_trim-2.5__body__house_-1_3_trim-2.5_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>15.5 -7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_3_window0__body__house_-1_3_window0_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>18.0 -7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_3_trim0__body__house_-1_3_trim0_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>18.0 -7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_3_window2.5__body__house_-1_3_window2.5_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>20.5 -7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_3_trim2.5__body__house_-1_3_trim2.5_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>20.5 -7.9 4.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="house_-1_3_door__body__house_-1_3_door_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.1 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.20 0.32 0.31 1</ambient>
+          <diffuse>0.20 0.32 0.31 1</diffuse>
+        </material>
+        <pose>20.0 -7.910000000000001 1.2 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="driveway-1_3__body__driveway-1_3_visual">
+        <geometry>
+          <box>
+            <size>3.7 3 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.73 0.73 0.67 1</ambient>
+          <diffuse>0.73 0.73 0.67 1</diffuse>
+        </material>
+        <pose>16.1 -7.0 0.012 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_1_3__body__house_1_3_visual">
+        <geometry>
+          <box>
+            <size>8 6 5.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.72 0.66 0.52 1</ambient>
+          <diffuse>0.72 0.66 0.52 1</diffuse>
+        </material>
+        <pose>18.0 11.0 2.7 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="house_1_3__body__house_1_3_collision">
+        <geometry>
+          <box>
+            <size>8 6 5.4</size>
+          </box>
+        </geometry>
+        <pose>18.0 11.0 2.7 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="house_1_3_roof-1__body__house_1_3_roof-1_visual">
+        <geometry>
+          <box>
+            <size>4.5 6.7 0.2</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.28 0.25 0.23 1</ambient>
+          <diffuse>0.28 0.25 0.23 1</diffuse>
+        </material>
+        <pose>15.9 11.0 5.8 0.0 -0.34 0.0</pose>
+      </visual>
+      <visual name="house_1_3_roof1__body__house_1_3_roof1_visual">
+        <geometry>
+          <box>
+            <size>4.5 6.7 0.2</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.28 0.25 0.23 1</ambient>
+          <diffuse>0.28 0.25 0.23 1</diffuse>
+        </material>
+        <pose>20.1 11.0 5.8 0.0 0.34 0.0</pose>
+      </visual>
+      <visual name="house_1_3_garage__body__house_1_3_garage_visual">
+        <geometry>
+          <box>
+            <size>3.5 0.08 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.83 0.82 0.75 1</ambient>
+          <diffuse>0.83 0.82 0.75 1</diffuse>
+        </material>
+        <pose>16.1 7.970000000000001 1.25 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_1_3_garage_line0__body__house_1_3_garage_line0_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>16.1 7.920000000000001 0.3 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_1_3_garage_line1__body__house_1_3_garage_line1_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>16.1 7.920000000000001 0.6799999999999999 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_1_3_garage_line2__body__house_1_3_garage_line2_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>16.1 7.920000000000001 1.06 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_1_3_garage_line3__body__house_1_3_garage_line3_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>16.1 7.920000000000001 1.4400000000000002 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_1_3_garage_line4__body__house_1_3_garage_line4_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>16.1 7.920000000000001 1.82 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_1_3_garage_line5__body__house_1_3_garage_line5_visual">
+        <geometry>
+          <box>
+            <size>3.3 0.02 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.45 0.45 0.42 1</ambient>
+          <diffuse>0.45 0.45 0.42 1</diffuse>
+        </material>
+        <pose>16.1 7.920000000000001 2.1999999999999997 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_1_3_window-2.5__body__house_1_3_window-2.5_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>15.5 7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_1_3_trim-2.5__body__house_1_3_trim-2.5_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>15.5 7.9 4.1 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_1_3_window0__body__house_1_3_window0_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>18.0 7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_1_3_trim0__body__house_1_3_trim0_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>18.0 7.9 4.1 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_1_3_window2.5__body__house_1_3_window2.5_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.07 1.25</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.38 0.49 1</ambient>
+          <diffuse>0.18 0.38 0.49 1</diffuse>
+        </material>
+        <pose>20.5 7.950000000000001 4.1 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_1_3_trim2.5__body__house_1_3_trim2.5_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.06 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.94 0.94 0.88 1</ambient>
+          <diffuse>0.94 0.94 0.88 1</diffuse>
+        </material>
+        <pose>20.5 7.9 4.1 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_1_3_door__body__house_1_3_door_visual">
+        <geometry>
+          <box>
+            <size>1.1 0.1 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.20 0.32 0.31 1</ambient>
+          <diffuse>0.20 0.32 0.31 1</diffuse>
+        </material>
+        <pose>20.0 7.910000000000001 1.2 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_1_3_awning__body__house_1_3_awning_visual">
+        <geometry>
+          <box>
+            <size>8 1.5 0.17</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.16 0.48 0.39 1</ambient>
+          <diffuse>0.16 0.48 0.39 1</diffuse>
+        </material>
+        <pose>18.0 7.2700000000000005 3.1 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="house_1_3_sign__body__house_1_3_sign_visual">
+        <geometry>
+          <box>
+            <size>7 0.07 0.7</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/house_1_3_sign.png</albedo_map>
+              <roughness>0.85</roughness>
+            </metal>
+          </pbr>
+        </material>
+        <pose>18.0 7.82 2.9 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="driveway1_3__body__driveway1_3_visual">
+        <geometry>
+          <box>
+            <size>3.7 3 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.73 0.73 0.67 1</ambient>
+          <diffuse>0.73 0.73 0.67 1</diffuse>
+        </material>
+        <pose>16.1 7.0 0.012 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tree_trunk-24_7__body__tree_trunk-24_7_visual">
+        <geometry>
+          <box>
+            <size>0.3 0.3 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.36 0.24 0.14 1</ambient>
+          <diffuse>0.36 0.24 0.14 1</diffuse>
+        </material>
+        <pose>-24.0 7.0 1.2 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <collision name="tree_trunk-24_7__body__tree_trunk-24_7_collision">
+        <geometry>
+          <box>
+            <size>0.3 0.3 2.4</size>
+          </box>
+        </geometry>
+        <pose>-24.0 7.0 1.2 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="tree_crown-24_7__body__tree_crown-24_7_visual">
+        <geometry>
+          <sphere>
+            <radius>1.1</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <ambient>0.15 0.38 0.17 1</ambient>
+          <diffuse>0.15 0.38 0.17 1</diffuse>
+        </material>
+        <pose>-24.0 7.0 3.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="tree_trunk-12_-7__body__tree_trunk-12_-7_visual">
+        <geometry>
+          <box>
+            <size>0.3 0.3 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.36 0.24 0.14 1</ambient>
+          <diffuse>0.36 0.24 0.14 1</diffuse>
+        </material>
+        <pose>-12.0 -7.0 1.2 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <collision name="tree_trunk-12_-7__body__tree_trunk-12_-7_collision">
+        <geometry>
+          <box>
+            <size>0.3 0.3 2.4</size>
+          </box>
+        </geometry>
+        <pose>-12.0 -7.0 1.2 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="tree_crown-12_-7__body__tree_crown-12_-7_visual">
+        <geometry>
+          <sphere>
+            <radius>1.1</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <ambient>0.15 0.38 0.17 1</ambient>
+          <diffuse>0.15 0.38 0.17 1</diffuse>
+        </material>
+        <pose>-12.0 -7.0 3.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="tree_trunk12_-7__body__tree_trunk12_-7_visual">
+        <geometry>
+          <box>
+            <size>0.3 0.3 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.36 0.24 0.14 1</ambient>
+          <diffuse>0.36 0.24 0.14 1</diffuse>
+        </material>
+        <pose>12.0 -7.0 1.2 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <collision name="tree_trunk12_-7__body__tree_trunk12_-7_collision">
+        <geometry>
+          <box>
+            <size>0.3 0.3 2.4</size>
+          </box>
+        </geometry>
+        <pose>12.0 -7.0 1.2 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="tree_crown12_-7__body__tree_crown12_-7_visual">
+        <geometry>
+          <sphere>
+            <radius>1.1</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <ambient>0.15 0.38 0.17 1</ambient>
+          <diffuse>0.15 0.38 0.17 1</diffuse>
+        </material>
+        <pose>12.0 -7.0 3.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="tree_trunk24_7__body__tree_trunk24_7_visual">
+        <geometry>
+          <box>
+            <size>0.3 0.3 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.36 0.24 0.14 1</ambient>
+          <diffuse>0.36 0.24 0.14 1</diffuse>
+        </material>
+        <pose>24.0 7.0 1.2 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <collision name="tree_trunk24_7__body__tree_trunk24_7_collision">
+        <geometry>
+          <box>
+            <size>0.3 0.3 2.4</size>
+          </box>
+        </geometry>
+        <pose>24.0 7.0 1.2 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="tree_crown24_7__body__tree_crown24_7_visual">
+        <geometry>
+          <sphere>
+            <radius>1.1</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <ambient>0.15 0.38 0.17 1</ambient>
+          <diffuse>0.15 0.38 0.17 1</diffuse>
+        </material>
+        <pose>24.0 7.0 3.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="tree_trunk-12_7__body__tree_trunk-12_7_visual">
+        <geometry>
+          <box>
+            <size>0.3 0.3 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.36 0.24 0.14 1</ambient>
+          <diffuse>0.36 0.24 0.14 1</diffuse>
+        </material>
+        <pose>-12.0 7.0 1.2 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <collision name="tree_trunk-12_7__body__tree_trunk-12_7_collision">
+        <geometry>
+          <box>
+            <size>0.3 0.3 2.4</size>
+          </box>
+        </geometry>
+        <pose>-12.0 7.0 1.2 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="tree_crown-12_7__body__tree_crown-12_7_visual">
+        <geometry>
+          <sphere>
+            <radius>1.1</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <ambient>0.15 0.38 0.17 1</ambient>
+          <diffuse>0.15 0.38 0.17 1</diffuse>
+        </material>
+        <pose>-12.0 7.0 3.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="tree_trunk12_7__body__tree_trunk12_7_visual">
+        <geometry>
+          <box>
+            <size>0.3 0.3 2.4</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.36 0.24 0.14 1</ambient>
+          <diffuse>0.36 0.24 0.14 1</diffuse>
+        </material>
+        <pose>12.0 7.0 1.2 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <collision name="tree_trunk12_7__body__tree_trunk12_7_collision">
+        <geometry>
+          <box>
+            <size>0.3 0.3 2.4</size>
+          </box>
+        </geometry>
+        <pose>12.0 7.0 1.2 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="tree_crown12_7__body__tree_crown12_7_visual">
+        <geometry>
+          <sphere>
+            <radius>1.1</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <ambient>0.15 0.38 0.17 1</ambient>
+          <diffuse>0.15 0.38 0.17 1</diffuse>
+        </material>
+        <pose>12.0 7.0 3.1 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="bench-22__body__bench-22_visual">
+        <geometry>
+          <box>
+            <size>2 0.6 0.18</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.55 0.34 0.18 1</ambient>
+          <diffuse>0.55 0.34 0.18 1</diffuse>
+        </material>
+        <pose>-22.0 -7.0 0.45 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <collision name="bench-22__body__bench-22_collision">
+        <geometry>
+          <box>
+            <size>2 0.6 0.18</size>
+          </box>
+        </geometry>
+        <pose>-22.0 -7.0 0.45 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="bench_back-22__body__bench_back-22_visual">
+        <geometry>
+          <box>
+            <size>2 0.13 0.7</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.55 0.34 0.18 1</ambient>
+          <diffuse>0.55 0.34 0.18 1</diffuse>
+        </material>
+        <pose>-22.0 -7.25 0.85 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <collision name="bench_back-22__body__bench_back-22_collision">
+        <geometry>
+          <box>
+            <size>2 0.13 0.7</size>
+          </box>
+        </geometry>
+        <pose>-22.0 -7.25 0.85 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="bench22__body__bench22_visual">
+        <geometry>
+          <box>
+            <size>2 0.6 0.18</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.55 0.34 0.18 1</ambient>
+          <diffuse>0.55 0.34 0.18 1</diffuse>
+        </material>
+        <pose>22.0 -7.0 0.45 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <collision name="bench22__body__bench22_collision">
+        <geometry>
+          <box>
+            <size>2 0.6 0.18</size>
+          </box>
+        </geometry>
+        <pose>22.0 -7.0 0.45 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="bench_back22__body__bench_back22_visual">
+        <geometry>
+          <box>
+            <size>2 0.13 0.7</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.55 0.34 0.18 1</ambient>
+          <diffuse>0.55 0.34 0.18 1</diffuse>
+        </material>
+        <pose>22.0 -7.25 0.85 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <collision name="bench_back22__body__bench_back22_collision">
+        <geometry>
+          <box>
+            <size>2 0.13 0.7</size>
+          </box>
+        </geometry>
+        <pose>22.0 -7.25 0.85 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="parcel_house_-1_0_top__body__parcel_house_-1_0_top_visual">
+        <geometry>
+          <box>
+            <size>0.58 0.32 0.05</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.52 .38 .23 1</ambient>
+          <diffuse>.52 .38 .23 1</diffuse>
+        </material>
+        <pose>-16.75 -7.62 0.835 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="parcel_house_-1_0_top__body__parcel_house_-1_0_top_collision">
+        <geometry>
+          <box>
+            <size>0.58 0.32 0.05</size>
+          </box>
+        </geometry>
+        <pose>-16.75 -7.62 0.835 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="parcel_house_-1_0_cabinet__body__parcel_house_-1_0_cabinet_visual">
+        <geometry>
+          <box>
+            <size>0.46 0.22 0.81</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.23 .33 .30 1</ambient>
+          <diffuse>.23 .33 .30 1</diffuse>
+        </material>
+        <pose>-16.75 -7.66 0.405 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="parcel_house_-1_0_cabinet__body__parcel_house_-1_0_cabinet_collision">
+        <geometry>
+          <box>
+            <size>0.46 0.22 0.81</size>
+          </box>
+        </geometry>
+        <pose>-16.75 -7.66 0.405 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="parcel_house_1_0_top__body__parcel_house_1_0_top_visual">
+        <geometry>
+          <box>
+            <size>0.58 0.32 0.05</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.52 .38 .23 1</ambient>
+          <diffuse>.52 .38 .23 1</diffuse>
+        </material>
+        <pose>-16.75 7.62 0.835 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="parcel_house_1_0_top__body__parcel_house_1_0_top_collision">
+        <geometry>
+          <box>
+            <size>0.58 0.32 0.05</size>
+          </box>
+        </geometry>
+        <pose>-16.75 7.62 0.835 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="parcel_house_1_0_cabinet__body__parcel_house_1_0_cabinet_visual">
+        <geometry>
+          <box>
+            <size>0.46 0.22 0.81</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.23 .33 .30 1</ambient>
+          <diffuse>.23 .33 .30 1</diffuse>
+        </material>
+        <pose>-16.75 7.66 0.405 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="parcel_house_1_0_cabinet__body__parcel_house_1_0_cabinet_collision">
+        <geometry>
+          <box>
+            <size>0.46 0.22 0.81</size>
+          </box>
+        </geometry>
+        <pose>-16.75 7.66 0.405 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="parcel_house_-1_1_top__body__parcel_house_-1_1_top_visual">
+        <geometry>
+          <box>
+            <size>0.58 0.32 0.05</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.52 .38 .23 1</ambient>
+          <diffuse>.52 .38 .23 1</diffuse>
+        </material>
+        <pose>-4.75 -7.62 0.835 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="parcel_house_-1_1_top__body__parcel_house_-1_1_top_collision">
+        <geometry>
+          <box>
+            <size>0.58 0.32 0.05</size>
+          </box>
+        </geometry>
+        <pose>-4.75 -7.62 0.835 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="parcel_house_-1_1_cabinet__body__parcel_house_-1_1_cabinet_visual">
+        <geometry>
+          <box>
+            <size>0.46 0.22 0.81</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.23 .33 .30 1</ambient>
+          <diffuse>.23 .33 .30 1</diffuse>
+        </material>
+        <pose>-4.75 -7.66 0.405 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="parcel_house_-1_1_cabinet__body__parcel_house_-1_1_cabinet_collision">
+        <geometry>
+          <box>
+            <size>0.46 0.22 0.81</size>
+          </box>
+        </geometry>
+        <pose>-4.75 -7.66 0.405 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="parcel_house_1_1_top__body__parcel_house_1_1_top_visual">
+        <geometry>
+          <box>
+            <size>0.58 0.32 0.05</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.52 .38 .23 1</ambient>
+          <diffuse>.52 .38 .23 1</diffuse>
+        </material>
+        <pose>-4.75 7.62 0.835 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="parcel_house_1_1_top__body__parcel_house_1_1_top_collision">
+        <geometry>
+          <box>
+            <size>0.58 0.32 0.05</size>
+          </box>
+        </geometry>
+        <pose>-4.75 7.62 0.835 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="parcel_house_1_1_cabinet__body__parcel_house_1_1_cabinet_visual">
+        <geometry>
+          <box>
+            <size>0.46 0.22 0.81</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.23 .33 .30 1</ambient>
+          <diffuse>.23 .33 .30 1</diffuse>
+        </material>
+        <pose>-4.75 7.66 0.405 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="parcel_house_1_1_cabinet__body__parcel_house_1_1_cabinet_collision">
+        <geometry>
+          <box>
+            <size>0.46 0.22 0.81</size>
+          </box>
+        </geometry>
+        <pose>-4.75 7.66 0.405 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="parcel_house_-1_2_top__body__parcel_house_-1_2_top_visual">
+        <geometry>
+          <box>
+            <size>0.58 0.32 0.05</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.52 .38 .23 1</ambient>
+          <diffuse>.52 .38 .23 1</diffuse>
+        </material>
+        <pose>7.25 -7.62 0.835 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="parcel_house_-1_2_top__body__parcel_house_-1_2_top_collision">
+        <geometry>
+          <box>
+            <size>0.58 0.32 0.05</size>
+          </box>
+        </geometry>
+        <pose>7.25 -7.62 0.835 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="parcel_house_-1_2_cabinet__body__parcel_house_-1_2_cabinet_visual">
+        <geometry>
+          <box>
+            <size>0.46 0.22 0.81</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.23 .33 .30 1</ambient>
+          <diffuse>.23 .33 .30 1</diffuse>
+        </material>
+        <pose>7.25 -7.66 0.405 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="parcel_house_-1_2_cabinet__body__parcel_house_-1_2_cabinet_collision">
+        <geometry>
+          <box>
+            <size>0.46 0.22 0.81</size>
+          </box>
+        </geometry>
+        <pose>7.25 -7.66 0.405 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="parcel_house_1_2_top__body__parcel_house_1_2_top_visual">
+        <geometry>
+          <box>
+            <size>0.58 0.32 0.05</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.52 .38 .23 1</ambient>
+          <diffuse>.52 .38 .23 1</diffuse>
+        </material>
+        <pose>7.25 7.62 0.835 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="parcel_house_1_2_top__body__parcel_house_1_2_top_collision">
+        <geometry>
+          <box>
+            <size>0.58 0.32 0.05</size>
+          </box>
+        </geometry>
+        <pose>7.25 7.62 0.835 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="parcel_house_1_2_cabinet__body__parcel_house_1_2_cabinet_visual">
+        <geometry>
+          <box>
+            <size>0.46 0.22 0.81</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.23 .33 .30 1</ambient>
+          <diffuse>.23 .33 .30 1</diffuse>
+        </material>
+        <pose>7.25 7.66 0.405 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="parcel_house_1_2_cabinet__body__parcel_house_1_2_cabinet_collision">
+        <geometry>
+          <box>
+            <size>0.46 0.22 0.81</size>
+          </box>
+        </geometry>
+        <pose>7.25 7.66 0.405 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="parcel_house_-1_3_top__body__parcel_house_-1_3_top_visual">
+        <geometry>
+          <box>
+            <size>0.58 0.32 0.05</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.52 .38 .23 1</ambient>
+          <diffuse>.52 .38 .23 1</diffuse>
+        </material>
+        <pose>19.25 -7.62 0.835 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="parcel_house_-1_3_top__body__parcel_house_-1_3_top_collision">
+        <geometry>
+          <box>
+            <size>0.58 0.32 0.05</size>
+          </box>
+        </geometry>
+        <pose>19.25 -7.62 0.835 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="parcel_house_-1_3_cabinet__body__parcel_house_-1_3_cabinet_visual">
+        <geometry>
+          <box>
+            <size>0.46 0.22 0.81</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.23 .33 .30 1</ambient>
+          <diffuse>.23 .33 .30 1</diffuse>
+        </material>
+        <pose>19.25 -7.66 0.405 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="parcel_house_-1_3_cabinet__body__parcel_house_-1_3_cabinet_collision">
+        <geometry>
+          <box>
+            <size>0.46 0.22 0.81</size>
+          </box>
+        </geometry>
+        <pose>19.25 -7.66 0.405 0.0 -0.0 0.0</pose>
+      </collision>
+    <visual name="course_finish_facade"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/market_front.obj</uri></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/market_atlas.png</albedo_map><roughness>.93</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_bench_-22_frame"><pose>-22 -7 0 0 0 0</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/bench_frame.obj</uri><scale>1 1 1</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/bench_frame.png</albedo_map><roughness>.58</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_bench_-22_maple"><pose>-22 -7 0 0 0 0</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/bench_maple.obj</uri><scale>1 1 1</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/bench_maple.jpg</albedo_map><roughness>.82</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_bench_22_frame"><pose>22 -7 0 0 0 0</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/bench_frame.obj</uri><scale>1 1 1</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/bench_frame.png</albedo_map><roughness>.58</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_bench_22_maple"><pose>22 -7 0 0 0 0</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/bench_maple.obj</uri><scale>1 1 1</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/bench_maple.jpg</albedo_map><roughness>.82</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_tree_0_wood"><pose>-24 7 0.015 0 0 0.4</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/oak_tree_wood.obj</uri><scale>2.4599999999999995 2.4599999999999995 4.1</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/bark.jpg</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_tree_0_leaves"><pose>-24 7 0.015 0 0 0.4</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/oak_tree_leaves.obj</uri><scale>2.4599999999999995 2.4599999999999995 4.1</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/oak_tree.png</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr><double_sided>true</double_sided></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows><transparency>0.001</transparency></visual><visual name="course_finish_tree_1_wood"><pose>-12 -7 0.015 0 0 1.1</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/pine_tree_wood.obj</uri><scale>4.05 4.05 4.5</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/bark.jpg</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_tree_1_leaves"><pose>-12 -7 0.015 0 0 1.1</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/pine_tree_leaves.obj</uri><scale>4.05 4.05 4.5</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/pine_tree.png</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr><double_sided>true</double_sided></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows><transparency>0.001</transparency></visual><visual name="course_finish_tree_2_wood"><pose>12 -7 0.015 0 0 2.1</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/oak_tree_wood.obj</uri><scale>2.34 2.34 3.9</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/bark.jpg</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_tree_2_leaves"><pose>12 -7 0.015 0 0 2.1</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/oak_tree_leaves.obj</uri><scale>2.34 2.34 3.9</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/oak_tree.png</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr><double_sided>true</double_sided></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows><transparency>0.001</transparency></visual><visual name="course_finish_tree_3_wood"><pose>24 7 0.015 0 0 0.7</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/pine_tree_wood.obj</uri><scale>4.14 4.14 4.6</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/bark.jpg</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_tree_3_leaves"><pose>24 7 0.015 0 0 0.7</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/pine_tree_leaves.obj</uri><scale>4.14 4.14 4.6</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/pine_tree.png</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr><double_sided>true</double_sided></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows><transparency>0.001</transparency></visual><visual name="course_finish_tree_4_wood"><pose>-12 7 0.015 0 0 2.7</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/oak_tree_wood.obj</uri><scale>2.52 2.52 4.2</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/bark.jpg</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_tree_4_leaves"><pose>-12 7 0.015 0 0 2.7</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/oak_tree_leaves.obj</uri><scale>2.52 2.52 4.2</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/oak_tree.png</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr><double_sided>true</double_sided></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows><transparency>0.001</transparency></visual><visual name="course_finish_tree_5_wood"><pose>12 7 0.015 0 0 1.7</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/oak_tree_wood.obj</uri><scale>2.4 2.4 4.0</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/bark.jpg</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_tree_5_leaves"><pose>12 7 0.015 0 0 1.7</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/oak_tree_leaves.obj</uri><scale>2.4 2.4 4.0</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/oak_tree.png</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr><double_sided>true</double_sided></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows><transparency>0.001</transparency></visual><visual name="course_finish_residence_-1_0"><pose>-18 -11 0.015 0 0 3.141592653589793</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/house_1.obj</uri><scale>8 6 5.8</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/house_1.jpg</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_residence_-1_1"><pose>-6 -11 0.015 0 0 3.141592653589793</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/house_2.obj</uri><scale>8 6 5.4</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/house_2.jpg</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_residence_-1_2"><pose>6 -11 0.015 0 0 3.141592653589793</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/house_1.obj</uri><scale>8 6 5.8</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/house_1.jpg</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_residence_-1_3"><pose>18 -11 0.015 0 0 3.141592653589793</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/house_2.obj</uri><scale>8 6 5.4</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/house_2.jpg</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_residence_1_0"><pose>-18 11 0.015 0 0 0</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/house_2.obj</uri><scale>8 6 5.4</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/house_2.jpg</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_residence_1_1"><pose>-6 11 0.015 0 0 0</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/house_1.obj</uri><scale>8 6 5.8</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/house_1.jpg</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_residence_1_2"><pose>6 11 0.015 0 0 0</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/house_2.obj</uri><scale>8 6 5.4</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/house_2.jpg</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_road"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/asphalt.obj</uri><scale>1 1 1</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/asphalt.jpg</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_sidewalk"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/sidewalk.obj</uri><scale>1 1 1</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/sidewalk.png</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_lawn"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/lawn.obj</uri><scale>1 1 1</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/outdoor/textures/lawn.jpg</albedo_map><roughness>.89</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual></link>
+    <link name="floor">
+      <visual name="floor__body__floor_visual">
+        <geometry>
+          <box>
+            <size>58 42 0.24</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.31 0.49 0.24 1</ambient>
+          <diffuse>0.31 0.49 0.24 1</diffuse>
+        </material>
+        <pose>0.0 0.0 -0.12 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="floor__body__floor_collision">
+        <geometry>
+          <box>
+            <size>58 42 0.24</size>
+          </box>
+        </geometry>
+        <pose>0.0 0.0 -0.12 0.0 -0.0 0.0</pose>
+      </collision>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "scene_name": "supermarket_items_obstacles",
+  "map_version": "b21e765437c051a3",
+  "source_sdf": "@G1_SCENE@/supermarket_items_obstacles.sdf",
+  "source_inventory": "@G1_SCENE@/inventory.csv",
+  "world_name": "classroom",
+  "bounds_m": {
+    "min_x": -7.0,
+    "max_x": 7.0,
+    "min_y": -6.0,
+    "max_y": 6.0
+  },
+  "resolution_m": 0.05,
+  "robot": {
+    "radius_m": 0.25,
+    "safety_margin_m": 0.03,
+    "required_clearance_m": 0.28,
+    "height_band_m": [
+      0.1,
+      1.5
+    ],
+    "execution_backend": "joint_policy",
+    "body_joints": 29
+  },
+  "counts": {
+    "obstacle_footprints": 686,
+    "products": 561,
+    "dynamic_targets": 26,
+    "reachable_cells": 33133,
+    "free_cells": 33232,
+    "routes": 72
+  },
+  "geometry_stats": {
+    "models": 92,
+    "collisions": 697,
+    "skipped_floor": 1,
+    "skipped_height": 10
+  },
+  "counter": {
+    "position": [
+      5.15,
+      -4.75
+    ]
+  },
+  "racks": {
+    "rack_A": [
+      1.3,
+      2.6
+    ],
+    "rack_B": [
+      -4.45,
+      1.15
+    ],
+    "rack_C": [
+      4.3,
+      1.15
+    ],
+    "rack_D": [
+      -1.35,
+      -3.4
+    ]
+  },
+  "runtime_world": "@G1_PROJECT@/app/runtime/district/scenes/district.sdf",
+  "runtime_g1_model": "@G1_PROJECT@/app/runtime/locomotion/models/g1_walking.sdf",
+  "sensor_profiles": {
+    "lite": "@G1_PROJECT@/app/runtime/locomotion/models/g1_walking.sdf"
+  }
+}

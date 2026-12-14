@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "episodes": [
+    {
+      "episode_id": "supermarket-milk-001",
+      "split": "supermarket_gazebo",
+      "instruction": {
+        "instruction_text": "请前往饮品乳品区，在牛奶盒附近安全停车。",
+        "language": "zh-CN",
+        "instruction_id": "supermarket-milk-001-inst"
+      },
+      "start_position": [0.0, 0.0, 0.8],
+      "start_rotation": [0.0, 0.0, 0.0, 1.0],
+      "target_product_id": "rack_A_placeholder_L2_r_2",
+      "success_radius_m": 1.0,
+      "notes": "The success radius is a coarse navigation criterion, not a grasping pose."
+    },
+    {
+      "episode_id": "supermarket-primitive-smoke-001",
+      "split": "supermarket_gazebo",
+      "instruction": {
+        "instruction_text": "请沿中央通道前进，到达饮品区入口附近后停止。",
+        "language": "zh-CN",
+        "instruction_id": "supermarket-primitive-smoke-001-inst"
+      },
+      "start_position": [0.0, 0.0, 0.8],
+      "start_rotation": [0.0, 0.0, 0.0, 1.0],
+      "goal_position": [0.0, 1.5, 0.8],
+      "success_radius_m": 1.0,
+      "notes": "Short S3 primitive-only smoke target; S4 uses product navigation."
+    }
+  ]
+}

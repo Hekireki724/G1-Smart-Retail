@@ -1,0 +1,112 @@
+{
+  "map_version": "ea096223782a4f20",
+  "locations": [
+    {
+      "location_id": "upper_lobby",
+      "name": "二层大厅",
+      "position": [
+        0,
+        0
+      ],
+      "aliases": [
+        "二楼大厅",
+        "二层",
+        "二楼"
+      ],
+      "kind": "zone",
+      "scene_id": "store_f2"
+    },
+    {
+      "location_id": "homeware",
+      "name": "家居用品区",
+      "position": [
+        -7,
+        1.55
+      ],
+      "aliases": [
+        "家居用品"
+      ],
+      "kind": "zone",
+      "scene_id": "store_f2"
+    },
+    {
+      "location_id": "electronics",
+      "name": "小家电区",
+      "position": [
+        0,
+        1.55
+      ],
+      "aliases": [
+        "小家电"
+      ],
+      "kind": "zone",
+      "scene_id": "store_f2"
+    },
+    {
+      "location_id": "sports",
+      "name": "运动用品区",
+      "position": [
+        7,
+        1.55
+      ],
+      "aliases": [
+        "运动用品"
+      ],
+      "kind": "zone",
+      "scene_id": "store_f2"
+    },
+    {
+      "location_id": "books",
+      "name": "图书文具区",
+      "position": [
+        -7,
+        -4.45
+      ],
+      "aliases": [
+        "图书文具"
+      ],
+      "kind": "zone",
+      "scene_id": "store_f2"
+    },
+    {
+      "location_id": "toys",
+      "name": "玩具区",
+      "position": [
+        0,
+        -4.45
+      ],
+      "aliases": [
+        "玩具"
+      ],
+      "kind": "zone",
+      "scene_id": "store_f2"
+    },
+    {
+      "location_id": "cafe",
+      "name": "咖啡休息区",
+      "position": [
+        7,
+        -4.45
+      ],
+      "aliases": [
+        "咖啡休息"
+      ],
+      "kind": "zone",
+      "scene_id": "store_f2"
+    },
+    {
+      "location_id": "elevator_down",
+      "name": "2楼电梯",
+      "position": [
+        9,
+        -7.3
+      ],
+      "aliases": [
+        "下楼",
+        "去一楼"
+      ],
+      "kind": "portal",
+      "scene_id": "store_f2"
+    }
+  ]
+}

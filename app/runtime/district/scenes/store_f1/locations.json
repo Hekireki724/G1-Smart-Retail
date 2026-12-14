@@ -1,0 +1,1345 @@
+{
+  "map_version": "e764c990b3977fec",
+  "locations": [
+    {
+      "location_id": "start",
+      "name": "起点",
+      "kind": "waypoint",
+      "position": [
+        0.0,
+        0.0
+      ],
+      "aliases": [
+        "出生点",
+        "初始位置",
+        "原点"
+      ],
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "checkout_front",
+      "name": "收银台前",
+      "kind": "waypoint",
+      "position": [
+        5.05,
+        -4.35
+      ],
+      "aliases": [
+        "收银台",
+        "结账处",
+        "收银台前停靠点",
+        "counter"
+      ],
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "beverages_dairy",
+      "name": "饮品·乳品区停靠点",
+      "kind": "zone",
+      "position": [
+        1.3,
+        2.15
+      ],
+      "aliases": [
+        "饮品·乳品",
+        "饮品区",
+        "乳品区",
+        "饮品乳品",
+        "上排货架",
+        "rack_A"
+      ],
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "bakery_snacks",
+      "name": "烘培·零食区停靠点",
+      "kind": "zone",
+      "position": [
+        -4.45,
+        -0.65
+      ],
+      "aliases": [
+        "烘培·零食",
+        "烘焙·零食",
+        "烘培区",
+        "烘焙区",
+        "零食区",
+        "中排左侧",
+        "rack_B"
+      ],
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "household_cleaning",
+      "name": "日化·清洁区停靠点",
+      "kind": "zone",
+      "position": [
+        4.3,
+        -0.65
+      ],
+      "aliases": [
+        "日化·清洁",
+        "日化区",
+        "清洁区",
+        "中排右侧",
+        "rack_C"
+      ],
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "convenience_staples",
+      "name": "方便食品·粮油区停靠点",
+      "kind": "zone",
+      "position": [
+        -1.35,
+        -1.55
+      ],
+      "aliases": [
+        "方便食品·粮油",
+        "方便食品区",
+        "粮油区",
+        "下排货架",
+        "rack_D"
+      ],
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "exit_market",
+      "name": "超市出口",
+      "position": [
+        0,
+        -8
+      ],
+      "aliases": [
+        "出超市",
+        "室外",
+        "回街道"
+      ],
+      "kind": "portal",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "produce",
+      "name": "蔬果区",
+      "position": [
+        -9,
+        2.55
+      ],
+      "aliases": [
+        "蔬果"
+      ],
+      "kind": "zone",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "seafood",
+      "name": "生鲜冷藏区",
+      "position": [
+        9,
+        2.55
+      ],
+      "aliases": [
+        "生鲜冷藏"
+      ],
+      "kind": "zone",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "deli",
+      "name": "熟食区",
+      "position": [
+        -5,
+        5.55
+      ],
+      "aliases": [
+        "熟食"
+      ],
+      "kind": "zone",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "flowers",
+      "name": "鲜花区",
+      "position": [
+        5,
+        5.55
+      ],
+      "aliases": [
+        "鲜花"
+      ],
+      "kind": "zone",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "service",
+      "name": "服务台",
+      "position": [
+        -8,
+        -8.45
+      ],
+      "aliases": [
+        "服务台"
+      ],
+      "kind": "zone",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "elevator_up",
+      "name": "1楼电梯",
+      "position": [
+        9,
+        -7.3
+      ],
+      "aliases": [
+        "上楼",
+        "去二楼"
+      ],
+      "kind": "portal",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_mineral_water",
+      "name": "饮品乳品架 · 矿泉水货位",
+      "position": [
+        -3.55,
+        2.495
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_mineral_water",
+      "name": "收银台 · 矿泉水结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_mineral_water_2",
+      "name": "饮品乳品架 · 矿泉水（2号货位）货位",
+      "position": [
+        -2.95,
+        2.495
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_mineral_water_2",
+      "name": "收银台 · 矿泉水（2号货位）结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_sparkling_water",
+      "name": "饮品乳品架 · 气泡水货位",
+      "position": [
+        -2.35,
+        2.495
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_sparkling_water",
+      "name": "收银台 · 气泡水结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_sparkling_water_2",
+      "name": "饮品乳品架 · 气泡水（2号货位）货位",
+      "position": [
+        -1.75,
+        2.495
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_sparkling_water_2",
+      "name": "收银台 · 气泡水（2号货位）结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_green_tea_bottle",
+      "name": "饮品乳品架 · 绿茶货位",
+      "position": [
+        -1.15,
+        2.495
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_green_tea_bottle",
+      "name": "收银台 · 绿茶结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_green_tea_bottle_2",
+      "name": "饮品乳品架 · 绿茶（2号货位）货位",
+      "position": [
+        -0.55,
+        2.495
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_green_tea_bottle_2",
+      "name": "收银台 · 绿茶（2号货位）结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_coffee_can",
+      "name": "饮品乳品架 · 咖啡货位",
+      "position": [
+        0.05,
+        2.495
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_coffee_can",
+      "name": "收银台 · 咖啡结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_coffee_can_2",
+      "name": "饮品乳品架 · 咖啡（2号货位）货位",
+      "position": [
+        0.65,
+        2.495
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_coffee_can_2",
+      "name": "收银台 · 咖啡（2号货位）结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_soda_can",
+      "name": "饮品乳品架 · 易拉罐货位",
+      "position": [
+        1.25,
+        2.495
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_soda_can",
+      "name": "收银台 · 易拉罐结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_soda_can_2",
+      "name": "饮品乳品架 · 易拉罐（2号货位）货位",
+      "position": [
+        1.85,
+        2.495
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_soda_can_2",
+      "name": "收银台 · 易拉罐（2号货位）结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick",
+      "name": "饮品乳品架 · 盒装牛奶货位",
+      "position": [
+        6.15,
+        2.495
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop",
+      "name": "收银台 · 盒装牛奶结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_milk_2",
+      "name": "饮品乳品架 · 盒装牛奶（2号货位）货位",
+      "position": [
+        4.35,
+        2.495
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_milk_2",
+      "name": "收银台 · 盒装牛奶（2号货位）结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_juice",
+      "name": "饮品乳品架 · 盒装果汁货位",
+      "position": [
+        5.25,
+        2.495
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_juice",
+      "name": "收银台 · 盒装果汁结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_juice_2",
+      "name": "饮品乳品架 · 盒装果汁（2号货位）货位",
+      "position": [
+        3.65,
+        2.495
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_juice_2",
+      "name": "收银台 · 盒装果汁（2号货位）结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_yogurt_cup",
+      "name": "饮品乳品架 · 酸奶货位",
+      "position": [
+        2.45,
+        2.495
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_yogurt_cup",
+      "name": "收银台 · 酸奶结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_yogurt_cup_2",
+      "name": "饮品乳品架 · 酸奶（2号货位）货位",
+      "position": [
+        3.05,
+        2.495
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_yogurt_cup_2",
+      "name": "收银台 · 酸奶（2号货位）结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_bread",
+      "name": "烘焙零食架 · 面包货位",
+      "position": [
+        -6.43,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_bread",
+      "name": "收银台 · 面包结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_bread_2",
+      "name": "烘焙零食架 · 面包（2号货位）货位",
+      "position": [
+        -6.07,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_bread_2",
+      "name": "收银台 · 面包（2号货位）结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_biscuit_box",
+      "name": "烘焙零食架 · 饼干盒货位",
+      "position": [
+        -5.71,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_biscuit_box",
+      "name": "收银台 · 饼干盒结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_biscuit_box_2",
+      "name": "烘焙零食架 · 饼干盒（2号货位）货位",
+      "position": [
+        -5.35,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_biscuit_box_2",
+      "name": "收银台 · 饼干盒（2号货位）结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_snack_bag",
+      "name": "烘焙零食架 · 零食袋货位",
+      "position": [
+        -4.99,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_snack_bag",
+      "name": "收银台 · 零食袋结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_snack_bag_2",
+      "name": "烘焙零食架 · 零食袋（2号货位）货位",
+      "position": [
+        -4.63,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_snack_bag_2",
+      "name": "收银台 · 零食袋（2号货位）结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_chocolate_bar",
+      "name": "烘焙零食架 · 巧克力货位",
+      "position": [
+        -4.27,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_chocolate_bar",
+      "name": "收银台 · 巧克力结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_chocolate_bar_2",
+      "name": "烘焙零食架 · 巧克力（2号货位）货位",
+      "position": [
+        -3.91,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_chocolate_bar_2",
+      "name": "收银台 · 巧克力（2号货位）结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_cereal_box",
+      "name": "烘焙零食架 · 早餐麦片货位",
+      "position": [
+        -3.55,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_cereal_box",
+      "name": "收银台 · 早餐麦片结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_cereal_box_2",
+      "name": "烘焙零食架 · 早餐麦片（2号货位）货位",
+      "position": [
+        -3.19,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_cereal_box_2",
+      "name": "收银台 · 早餐麦片（2号货位）结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_crackers_box",
+      "name": "烘焙零食架 · 苏打饼干货位",
+      "position": [
+        -2.83,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_crackers_box",
+      "name": "收银台 · 苏打饼干结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_crackers_box_2",
+      "name": "烘焙零食架 · 苏打饼干（2号货位）货位",
+      "position": [
+        -2.47,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_crackers_box_2",
+      "name": "收银台 · 苏打饼干（2号货位）结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_tissue_pack",
+      "name": "日化用品架 · 纸巾货位",
+      "position": [
+        2.24,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_tissue_pack",
+      "name": "收银台 · 纸巾结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_tissue_pack_2",
+      "name": "日化用品架 · 纸巾（2号货位）货位",
+      "position": [
+        2.61,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_tissue_pack_2",
+      "name": "收银台 · 纸巾（2号货位）结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_detergent",
+      "name": "日化用品架 · 洗涤剂货位",
+      "position": [
+        2.98,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_detergent",
+      "name": "收银台 · 洗涤剂结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_detergent_2",
+      "name": "日化用品架 · 洗涤剂（2号货位）货位",
+      "position": [
+        3.35,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_detergent_2",
+      "name": "收银台 · 洗涤剂（2号货位）结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_hand_soap",
+      "name": "日化用品架 · 洗手液货位",
+      "position": [
+        3.72,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_hand_soap",
+      "name": "收银台 · 洗手液结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_hand_soap_2",
+      "name": "日化用品架 · 洗手液（2号货位）货位",
+      "position": [
+        4.09,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_hand_soap_2",
+      "name": "收银台 · 洗手液（2号货位）结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_shampoo",
+      "name": "日化用品架 · 洗发水货位",
+      "position": [
+        4.46,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_shampoo",
+      "name": "收银台 · 洗发水结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_shampoo_2",
+      "name": "日化用品架 · 洗发水（2号货位）货位",
+      "position": [
+        4.83,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_shampoo_2",
+      "name": "收银台 · 洗发水（2号货位）结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_toothpaste_box",
+      "name": "日化用品架 · 牙膏货位",
+      "position": [
+        5.2,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_toothpaste_box",
+      "name": "收银台 · 牙膏结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_toothpaste_box_2",
+      "name": "日化用品架 · 牙膏（2号货位）货位",
+      "position": [
+        5.57,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_toothpaste_box_2",
+      "name": "收银台 · 牙膏（2号货位）结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_dish_soap",
+      "name": "日化用品架 · 洗洁精货位",
+      "position": [
+        5.94,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_dish_soap",
+      "name": "收银台 · 洗洁精结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_dish_soap_2",
+      "name": "日化用品架 · 洗洁精（2号货位）货位",
+      "position": [
+        6.31,
+        -0.355
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_dish_soap_2",
+      "name": "收银台 · 洗洁精（2号货位）结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_cup_noodles",
+      "name": "方便食品与粮油架 · 泡面货位",
+      "position": [
+        -6.28,
+        -3.455
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_cup_noodles",
+      "name": "收银台 · 泡面结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_cup_noodles_2",
+      "name": "方便食品与粮油架 · 泡面（2号货位）货位",
+      "position": [
+        -5.43,
+        -3.455
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_cup_noodles_2",
+      "name": "收银台 · 泡面（2号货位）结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_instant_rice",
+      "name": "方便食品与粮油架 · 自热米饭货位",
+      "position": [
+        -4.58,
+        -3.455
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_instant_rice",
+      "name": "收银台 · 自热米饭结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_instant_rice_2",
+      "name": "方便食品与粮油架 · 自热米饭（2号货位）货位",
+      "position": [
+        -3.73,
+        -3.455
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_instant_rice_2",
+      "name": "收银台 · 自热米饭（2号货位）结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_rice_bag",
+      "name": "方便食品与粮油架 · 大米货位",
+      "position": [
+        -2.88,
+        -3.455
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_rice_bag",
+      "name": "收银台 · 大米结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_rice_bag_2",
+      "name": "方便食品与粮油架 · 大米（2号货位）货位",
+      "position": [
+        -2.03,
+        -3.455
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_rice_bag_2",
+      "name": "收银台 · 大米（2号货位）结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_canned_beans",
+      "name": "方便食品与粮油架 · 罐装豆货位",
+      "position": [
+        -1.18,
+        -3.455
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_canned_beans",
+      "name": "收银台 · 罐装豆结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_canned_beans_2",
+      "name": "方便食品与粮油架 · 罐装豆（2号货位）货位",
+      "position": [
+        -0.33,
+        -3.455
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_canned_beans_2",
+      "name": "收银台 · 罐装豆（2号货位）结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_soy_sauce",
+      "name": "方便食品与粮油架 · 酱油货位",
+      "position": [
+        0.52,
+        -3.455
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_soy_sauce",
+      "name": "收银台 · 酱油结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_soy_sauce_2",
+      "name": "方便食品与粮油架 · 酱油（2号货位）货位",
+      "position": [
+        1.37,
+        -3.455
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_soy_sauce_2",
+      "name": "收银台 · 酱油（2号货位）结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_oatmeal_box",
+      "name": "方便食品与粮油架 · 燕麦片货位",
+      "position": [
+        2.22,
+        -3.455
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_oatmeal_box",
+      "name": "收银台 · 燕麦片结账位",
+      "position": [
+        5.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_pick_oatmeal_box_2",
+      "name": "方便食品与粮油架 · 燕麦片（2号货位）货位",
+      "position": [
+        3.07,
+        -3.455
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    },
+    {
+      "location_id": "course_drop_oatmeal_box_2",
+      "name": "收银台 · 燕麦片（2号货位）结账位",
+      "position": [
+        4.73,
+        -6.27
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "store_f1"
+    }
+  ]
+}

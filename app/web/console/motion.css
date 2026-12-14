@@ -1,0 +1,76 @@
+/* Keep a real inner cutout so translucent cards and arbitrary content work. */
+span.mk-beam {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  margin: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  padding: var(--mk-line);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  z-index: 1;
+}
+.mk-beam .mk-beam-rotor {
+  display: block;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  background: conic-gradient(from -70deg, transparent, var(--mk-trail) 38deg,
+    var(--mk-core) 69deg, transparent 98deg, transparent 164deg,
+    color-mix(in srgb, var(--mk-core) 28%, transparent) 254deg, transparent 297deg);
+}
+.mk-indicator { isolation: isolate; }
+.mk-indicator.mk-indicator-static { position: relative; }
+.mk-indicator > .mk-indicator-pill {
+  z-index: -1; left: 0; margin: 0; padding: 0; border: 0;
+  transition: none; box-sizing: border-box;
+}
+.mk-indicator > .mk-indicator-pill[hidden] { display: none; }
+.mk-indicator > .mk-indicator-pill {
+  pointer-events: none; position: absolute; top: 0; border-radius: 999px;
+  background: linear-gradient(179deg,#fffaf067,#fff8ee1b 54%,#fffbf425 76%,#fff7ea39);
+  box-shadow: inset 0 1px 1px #fff8, inset 0 -1px 1px #fff4, inset 0 0 0 1px #fff7,
+    inset 0 2px 8px #fff3, 0 3px 12px #1b0c0022;
+}
+.mk-prism-light::before {
+  box-sizing: border-box;
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(165deg,#ffffff73,#fce6ff08 29%,#d6ecff09 75%,#d1dfff1a);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.mk-prism-light {
+  --mk-duration: 1;
+  --mk-pos: var(--mk-x, 50%) var(--mk-y, 50%);
+  position: absolute;
+  box-sizing: border-box;
+  font-size: inherit;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle 10em at var(--mk-pos), #fff3, #ffeaff16 44%, #ebe4ff00);
+  transition: opacity calc(415ms * var(--mk-duration)) ease;
+}
+.mk-prism-light::before {
+  padding: 1.8px;
+  background: radial-gradient(circle 10em at var(--mk-pos), #fcfaff, #fff9 24%, transparent 80%);
+}
+.mk-prism-light[data-lit] { opacity: 1; transition-duration: calc(180ms * var(--mk-duration)) }
+[data-slow] .mk-prism-light { --mk-duration: 2.5 }
+[data-reduce] .mk-prism-light { --mk-duration: 0 }
+@media (prefers-reduced-motion: reduce) {
+  .mk-prism-light { --mk-duration: 0 !important }
+}

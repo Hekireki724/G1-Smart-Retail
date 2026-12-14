@@ -1,0 +1,20 @@
+# Selected source environment packages for linux-64. Exact versions and builds.
+gz-math7-python=7.7.0=py312h56d0510_0
+gz-msgs10-python=10.3.2=protobuf7h3dca16f_5
+gz-sim8=8.10.0=hfc2019e_3
+gz-sim8-python=8.10.0=py312hce064e6_3
+gz-transport13-python=13.5.0=py312he4afe0b_3
+numpy=2.5.4=py312he827f4e_0
+pillow=13.0.0=py312h38079b3_0
+protobuf=7.35.1=py312h742aa7d_3
+py-opencv=5.0.0=qt6_h06c354c_611
+python=3.12.15=h5f976f7_2_cpython
+pyyaml=6.0.3=py312h8a5da7c_1
+ros-jazzy-cv-bridge=4.1.0=hb0f4dca_25
+ros-jazzy-desktop=0.11.0=hb0f4dca_25
+ros-jazzy-ros-gz=1.0.24=hb0f4dca_25
+ros2-launch-ros=0.26.13=np2py312h1bab3cf_25
+ros2-rclpy=7.1.12=np2py312h1bab3cf_25
+ros2-ros-base=0.11.0=np2py312h1bab3cf_25
+ros2-ros-gz-bridge=1.0.24=np2py312h1bab3cf_25
+ros2-ros-gz-sim=1.0.24=np2py312h7224bc2_25

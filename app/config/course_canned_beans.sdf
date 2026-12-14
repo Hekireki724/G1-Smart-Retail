@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="course_canned_beans">
+    <static>false</static>
+    <pose>-1.18 -3.0005 0.7725 0 0 0</pose>
+    <link name="body">
+      <inertial>
+        <mass>0.38</mass>
+        <inertia>
+          <ixx>0.00076396</ixx>
+          <iyy>0.00076396</iyy>
+          <izz>0.00045758</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="graspable_body_collision">
+        <geometry>
+          <box>
+            <size>0.085 0.085 0.13</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="tin_can">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.041</radius>
+            <length>0.124</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.59 0.18 0.13 1</ambient>
+          <diffuse>0.59 0.18 0.13 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="rolled_rim_-0.063">
+        <pose>0 0 -0.063 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.043</radius>
+            <length>0.006</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.72 0.76 0.79 1</ambient>
+          <diffuse>0.72 0.76 0.79 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="rolled_rim_0.063">
+        <pose>0 0 0.063 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.043</radius>
+            <length>0.006</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.72 0.76 0.79 1</ambient>
+          <diffuse>0.72 0.76 0.79 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="paper_sleeve">
+        <pose>0 0 -0.005 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.042</radius>
+            <length>0.075</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.77 0.33 0.18 1</ambient>
+          <diffuse>0.77 0.33 0.18 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="pressed_top_disc">
+        <pose>0 0 0.064 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.031</radius>
+            <length>0.002</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.56 0.60 0.62 1</ambient>
+          <diffuse>0.56 0.60 0.62 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="rolled_bottom_seam">
+        <pose>0 0 -0.061 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.039</radius>
+            <length>0.006</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.72 0.76 0.79 1</ambient>
+          <diffuse>0.72 0.76 0.79 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="printed_front_label">
+        <pose>0 -0.044 -0.01 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.068 0.002 0.081</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96 0.96 0.94 1</ambient>
+          <diffuse>0.96 0.96 0.94 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>@G1_SCENE@/materials/textures/labels/canned_beans.png</albedo_map>
+              <roughness>0.85</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,220 @@
+:root {
+  color-scheme: light;
+  --paper: #f4f2ed;
+  --card: #fffefa;
+  --ink: #24362e;
+  --muted: #53665b;
+  --line: #d6dcd2;
+  --field: #f5f7f1;
+  --green: #234d3a;
+  --soft-green: #e5eee3;
+  --alert: #883e35;
+  --screen: #17221d;
+}
+* {box-sizing: border-box}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 15px/1.45 Inter, "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+button, input, select, textarea {font: inherit; color: inherit}
+button, select, input, textarea {border: 1px solid #bac5b9; border-radius: 6px}
+button {margin: 0; padding: 6px 11px; background: var(--card); cursor: pointer}
+button:hover:not(:disabled), .demo-links a:hover {border-color: #758f79; background: #edf2e8}
+button:disabled {cursor: default; opacity: .58}
+a {color: var(--green)}
+:focus-visible {outline: 3px solid #af651f; outline-offset: 3px}
+[hidden] {display: none !important}
+.site-header {background: var(--card); border-bottom: 1px solid var(--line)}
+.masthead, .motion-bar, main.workspace {max-width: 1760px; padding-inline: clamp(14px, 2.15vw, 36px); margin-inline: auto}
+.masthead, .identity, h1, .demo-links {display: flex; align-items: center}
+.masthead {min-height: 59px; justify-content: space-between; gap: 20px}
+.identity {gap: clamp(12px, 1.6vw, 25px); min-width: 0}
+h1 {margin: 0; gap: 10px; color: #1f3a2c; white-space: nowrap; font-size: clamp(21px, 2vw, 28px); line-height: 1.15; font-weight: 730; letter-spacing: -.045em}
+.unit-mark {display: grid; place-items: center; height: 39px; min-width: 46px; border-radius: 7px; background: var(--green); color: white; font: 700 23px/1 Inter, "Segoe UI", sans-serif; letter-spacing: -.045em}
+#scene-title {padding-left: clamp(12px, 1.6vw, 25px); border-left: 1px solid #cbd4c8; color: var(--muted); font-size: 14px}
+.demo-links {gap: 8px; white-space: nowrap}
+.demo-links small {color: var(--muted); margin-right: 8px}
+.demo-links a, #toggle-chat {display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 4px 10px; color: var(--green); border: 1px solid var(--line); border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: 600}
+.demo-links .replay-link {background: var(--soft-green); border-color: #c1d1bf}
+.replay-link::before {content: ""; width: 0; height: 0; border-block: 4px solid transparent; border-left: 6px solid currentColor}
+.demo-links .task-jump {display: none}
+main.workspace {display: grid; grid-template-columns: minmax(0, 1fr) minmax(335px, 30%); align-items: start; gap: 14px; padding-block: 12px}
+.motion-band {background: #264b39; color: white}
+.motion-bar {display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding-block: 9px}
+.motion-heading {display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 12px}
+.motion-heading h2 {margin: 0; font-size: 18px}
+#motion-actual {font-size: 13px; color: #ddeddf}
+.mode-selector {display: inline-flex; border: 1px solid #90ac98; border-radius: 8px; padding: 3px; gap: 3px}
+.mode-selector button {font-size: 14px; font-weight: 650; padding: 4px 16px; border: 1px solid transparent; background: transparent; color: #f0f4ec}
+.mode-selector button[aria-pressed="true"] {background: var(--card); color: var(--green); opacity: 1}
+.mode-selector button[aria-pressed="true"]::before {content: "✓"; margin-right: 5px}
+.mode-selector button:hover:not(:disabled) {background: #3d624b; color: white}
+#motion-feedback {min-width: 0; flex: 1 1 150px; font-size: 13px; overflow-wrap: anywhere}
+#motion-feedback:empty {display: none}
+#motion-feedback.operation-error {color: #ffe2bf}
+#toggle-chat[aria-expanded="true"] {background: var(--soft-green); border-color: #8caa92}
+#state {font-size: 12px; font-variant-numeric: tabular-nums}
+.recovery-options {display: grid; padding: 5px 12px 9px}
+.recovery-options button {display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 9px; text-align: left; padding: 8px 3px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0}
+.recovery-options button:last-child {border-bottom: 0}
+.recovery-options strong {font-size: 13px; color: var(--green)}
+.recovery-options small {font-size: 11px; color: var(--muted)}
+aside .course-panel, aside .drawer {order: 0}
+aside .recovery-panel {order: 1}
+aside .district-panel {order: 2}
+.views, aside {display: grid; gap: 12px; align-content: start; min-width: 0}
+.panel {min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: 0 1px 3px #20312309}
+.bar {display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 49px; padding: 11px 16px; border-bottom: 1px solid var(--line)}
+.bar strong, #map-details > summary {font-size: 15px; font-weight: 700}
+.view-presets {display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end}
+.view-presets button, .expand-view, #map-details > summary button {padding: 4px 8px; min-height: 29px; font-size: 12px}
+.view-presets .camera-reset {color: var(--green); background: var(--soft-green); border-color: #bdceba}
+.screen {background: var(--screen); display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; height: clamp(305px, 50vh, 600px); overflow: hidden}
+#overhead {display: block; min-width: 0; min-height: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; touch-action: none; cursor: grab}
+.camera-footer {display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 3px 12px; padding: 9px 16px; min-height: 38px}
+.hint, #os, #cs {color: var(--muted); font-size: 12px}
+#os, #cs, .reset-status {font-variant-numeric: tabular-nums}
+.reset-status {margin-left: 8px}
+#cs {padding: 8px 14px}
+.sensors {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start}
+.sensor-panel #cam, #map-slot #mini-map {display: block; width: 100%; height: clamp(145px, 23vh, 266px); max-height: none; background: var(--screen); object-fit: contain}
+#map-slot {min-width: 0}
+#map-details > summary {min-height: 49px; padding: 13px 15px; border-bottom: 1px solid var(--line)}
+#map-details > summary button {float: right; margin: -3px 0 0 4px}
+summary {cursor: pointer}
+.locations-drawer {font-size: 12px}
+.locations-drawer > summary {padding: 8px 14px; color: var(--muted)}
+.locations-drawer > div {color: var(--muted) !important; max-height: 280px; overflow: auto}
+#location-table {font-size: 12px; text-align: left; font-variant-numeric: tabular-nums}
+#location-table td {padding-right: 8px}
+.course-panel {scroll-margin-top: 10px; border-top: 3px solid var(--green)}
+.course-panel .bar {border-bottom: 0}
+#course-phase {display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 20px; background: var(--soft-green); color: #305a3f; font-size: 12px}
+#course-phase::before {content: ""; width: 6px; height: 6px; background: currentColor; border-radius: 50%}
+#course-phase:is([data-state="offline"],[data-state="failed"],[data-state="error"]) {color: var(--alert); background: #f7e7e2}
+.course-controls {padding: 0 16px 13px}
+.course-tabs {display: flex; padding: 3px; margin-bottom: 15px; border: 1px solid var(--line); border-radius: 8px; background: #eef1e9; gap: 2px}
+.course-tabs button {flex: 1; padding: 6px 3px; min-width: 0; border: 1px solid transparent; background: transparent; font-size: 13px; color: var(--muted)}
+.course-tabs button[aria-pressed="true"] {border-color: #bacab8; background: var(--card); color: var(--green); font-weight: 700; box-shadow: 0 1px 2px #22302412}
+.course-controls form, #course-manual:not([hidden]) {display: grid; gap: 10px}
+.course-controls label {display: grid; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 600}
+.course-controls :is(input, select), .drawer #chat-input {padding: 7px 9px; width: 100%; min-width: 0; color: var(--ink); background: white; font-size: 14px}
+.course-controls .primary, .drawer #chat-send {border-color: var(--green); background: var(--green); color: white; font-weight: 600}
+.course-controls .primary {min-height: 37px}
+.course-controls .primary:hover:not(:disabled), .drawer #chat-send:hover:not(:disabled) {background: #316747}
+.course-feedback {margin: 12px 0 8px; padding: 8px 10px; border-left: 3px solid #88a68a; background: var(--field); font-size: 13px; overflow-wrap: anywhere}
+#course-observation, #course-message {display: block; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums}
+#course-observation:not(:empty), #course-message:not(:empty) {margin-top: 3px}
+#course-stop, .drawer #chat-stop {background: #fff8f5; color: var(--alert); border-color: #d6ada3; font-size: 12px}
+.measurements {margin-top: 11px; padding-top: 9px; border-top: 1px solid var(--line)}
+.measurements > summary, .drawer > summary {color: var(--muted); font-size: 13px}
+.arm-evidence nav {display: flex; flex-wrap: wrap; gap: 5px 16px; padding-block: 7px 2px; font-size: 13px}
+.measurements pre {white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto; font-size: 11px}
+.district-panel .bar label {color: var(--muted); font-size: 13px; cursor: pointer}
+input[type="checkbox"] {accent-color: var(--green)}
+.district-panel .hint {padding: 8px 16px 0}
+.district-panel .hint:empty {display: none}
+.district-panel #portals {padding-bottom: 11px}
+.district-panel #scene-action:not(:empty) {padding-bottom: 12px}
+.district-panel #portals button {padding: 4px 7px; font-size: 12px; border-color: var(--line)}
+.robot-panel #state {padding: 10px 16px; color: var(--muted); line-height: 1.7; font-variant-numeric: tabular-nums}
+.drawer > summary {padding: 12px 16px; font-weight: 600; color: var(--ink)}
+.drawer .chat-panel {border: 0; border-radius: 0; box-shadow: none}
+.drawer #chat-feed {height: clamp(100px, 21vh, 230px)}
+.drawer #chat-input {min-height: 54px; max-height: 160px; border-color: #bac5b9}
+.drawer #chat-status, .drawer #voice-status {color: var(--green)}
+.drawer .chat-note, .drawer .voice-help, .drawer .chat-actions small {color: var(--muted)}
+.drawer .voice-input, .drawer .msg.assistant {background: var(--field); border-color: var(--line)}
+.drawer .msg.user {background: var(--soft-green)}
+.drawer .msg.tool {color: var(--green); border-color: #89ab83}
+.drawer .msg.system {color: #764d14; background: #fbf2db}
+.drawer #voice-preview {color: var(--ink)}
+.drawer .voice-meter {background: var(--line)}
+.drawer #voice-level {background: #588960}
+.drawer .voice-controls button[aria-pressed="true"] {color: #fff}
+.drawer #voice-status.voice-error {color: var(--alert)}
+.expanded-view {overflow: hidden}
+.panel.is-expanded {position: fixed; inset: 0; z-index: 1000}
+.panel:is(:fullscreen,.is-expanded) {overflow: auto; border: 0; border-radius: 0; background: var(--card)}
+.panel:is(:fullscreen,.is-expanded) .screen {height: calc(100dvh - 120px); aspect-ratio: auto}
+#map-slot .panel:is(:fullscreen,.is-expanded) #mini-map, .sensor-panel:is(:fullscreen,.is-expanded) #cam {display: block; width: 100%; height: calc(100dvh - 104px) !important; max-height: none; object-fit: contain}
+@media (min-width: 801px) {
+  main.workspace {--view-budget: max(500px, calc(100dvh - 158px))}
+  .views {gap: 10px}
+  .scene-panel .screen {height: max(220px, calc((var(--view-budget) - 164px) * .62))}
+  .sensor-panel #cam, #map-slot #mini-map {height: max(120px, calc((var(--view-budget) - 164px) * .38))}
+  aside {max-height: var(--view-budget); overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; padding-bottom: 2px}
+  .bar, #map-details > summary {min-height: 39px; padding-block: 7px}
+  .course-controls {padding-bottom: 9px}
+  .course-controls form[data-section="pick"] {grid-template-columns: repeat(2,minmax(0,1fr))}
+  .course-controls form[data-section="pick"] .primary {grid-column: 1 / -1}
+  .course-tabs {margin-bottom: 9px}
+  .course-controls .measurements {margin-top: 7px; padding-top: 6px}
+  .scene-panel:is(:fullscreen,.is-expanded) .screen {height: calc(100dvh - 94px)}
+}
+@media (min-width: 1100px) {
+  .views {grid-template: auto auto / minmax(0,1.6fr) minmax(0,1fr); align-items: start}
+  .scene-panel {grid-column: 1; grid-row: 1}
+  .views > .district-panel {grid-column: 1; grid-row: 2}
+  .sensors {grid-column: 2; grid-row: 1 / 3; grid-template-columns: minmax(0,1fr); gap: 10px}
+  .scene-panel .screen {height: clamp(240px,calc(var(--view-budget) - 220px),720px)}
+  .sensor-panel #cam, #map-slot #mini-map {height: min(calc((var(--view-budget) - 164px) / 2),26vw)}
+  .views > .district-panel .bar {min-height: 33px}
+}
+@media (max-width: 1099px) and (min-width: 801px) {
+  main.workspace {--view-budget: max(464px,calc(100dvh - 182px)); grid-template-columns: minmax(0, 1fr) 315px; gap: 12px}
+  .scene-bar {flex-wrap: wrap}
+  .sensors {gap: 10px}
+  #map-details > summary {font-size: 13px}
+}
+@media (max-width: 800px) {
+  .masthead {flex-wrap: wrap; gap: 10px; padding-block: 12px}
+  main.workspace {display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 12px 22px}
+  .views, aside {display: contents}
+  .scene-panel {order: 1}
+  .course-panel {order: 2}
+  .sensors {order: 3}
+  aside .course-panel, aside .drawer {order: 2}
+  aside .recovery-panel {order: 4}
+  aside .district-panel {order: 5}
+  .robot-panel {order: 5}
+  .motion-bar {gap: 6px 12px}
+  .mode-selector button {padding-inline: 10px}
+  .motion-heading {flex-wrap: wrap}
+  #motion-feedback {flex-basis: 100%}
+  .demo-links .task-jump {display: inline-flex}
+  .demo-links small {display: none}
+  .screen {height: auto; aspect-ratio: 4 / 3}
+  #overhead {min-height: 0}
+}
+@media (max-width: 580px) {
+  .masthead, .motion-bar, main.workspace {padding-inline: 12px}
+  .motion-heading {display: grid; gap: 0}
+  .motion-heading h2 {font-size: 15px}
+  #motion-actual {font-size: 11px}
+  .masthead {gap: 9px}
+  .identity {width: 100%; gap: 11px}
+  .unit-mark {height: 29px; min-width: 34px; font-size: 18px; border-radius: 5px}
+  h1 {font-size: 21px; gap: 7px}
+  #scene-title {font-size: 11px; padding-left: 11px}
+  .demo-links {gap: 5px; flex-wrap: wrap}
+  .demo-links a, #toggle-chat {min-height: 27px; padding: 2px 7px; font-size: 11px}
+  .bar {padding: 9px 11px}
+  .scene-bar {display: block}
+  .view-presets {margin-top: 6px; justify-content: flex-start; gap: 3px}
+  .view-presets button {padding: 3px 6px; min-height: 27px; font-size: 11px}
+  .camera-footer {padding: 6px 10px; min-height: 31px}
+  .camera-footer .hint, .camera-footer #os {font-size: 10px}
+  .reset-status {display: block; margin-left: 0}
+  .reset-status:empty {display: none}
+  .sensors {grid-template-columns: minmax(0, 1fr); gap: 12px}
+  .sensor-panel #cam, #map-slot #mini-map {height: auto; max-height: 280px}
+  .course-controls {padding-inline: 11px}
+}
+
+#windows-verification {max-width: min(1480px, calc(100% - 32px)); margin: 14px auto}
+#windows-verification .verify-controls {padding: 8px 14px 12px}
+#windows-verification .verify-controls p {margin: 0 0 8px}
+#windows-verification .verify-controls button {margin-right: 6px}

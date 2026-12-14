@@ -1,0 +1,242 @@
+{
+  "map_version": "584769c2252615bd",
+  "locations": [
+    {
+      "location_id": "house_-1_0",
+      "name": "南侧1号住宅",
+      "position": [
+        -18,
+        -5
+      ],
+      "aliases": [
+        "南1号房屋"
+      ],
+      "kind": "zone",
+      "scene_id": "outdoor"
+    },
+    {
+      "location_id": "house_1_0",
+      "name": "北侧1号住宅",
+      "position": [
+        -18,
+        5
+      ],
+      "aliases": [
+        "北1号房屋"
+      ],
+      "kind": "zone",
+      "scene_id": "outdoor"
+    },
+    {
+      "location_id": "house_-1_1",
+      "name": "南侧2号住宅",
+      "position": [
+        -6,
+        -5
+      ],
+      "aliases": [
+        "南2号房屋"
+      ],
+      "kind": "zone",
+      "scene_id": "outdoor"
+    },
+    {
+      "location_id": "house_1_1",
+      "name": "北侧2号住宅",
+      "position": [
+        -6,
+        5
+      ],
+      "aliases": [
+        "北2号房屋"
+      ],
+      "kind": "zone",
+      "scene_id": "outdoor"
+    },
+    {
+      "location_id": "house_-1_2",
+      "name": "南侧3号住宅",
+      "position": [
+        6,
+        -5
+      ],
+      "aliases": [
+        "南3号房屋"
+      ],
+      "kind": "zone",
+      "scene_id": "outdoor"
+    },
+    {
+      "location_id": "house_1_2",
+      "name": "北侧3号住宅",
+      "position": [
+        6,
+        5
+      ],
+      "aliases": [
+        "北3号房屋"
+      ],
+      "kind": "zone",
+      "scene_id": "outdoor"
+    },
+    {
+      "location_id": "house_-1_3",
+      "name": "南侧4号住宅",
+      "position": [
+        18,
+        -5
+      ],
+      "aliases": [
+        "南4号房屋"
+      ],
+      "kind": "zone",
+      "scene_id": "outdoor"
+    },
+    {
+      "location_id": "street_start",
+      "name": "街区起点",
+      "position": [
+        0,
+        -5
+      ],
+      "aliases": [
+        "室外起点"
+      ],
+      "kind": "zone",
+      "scene_id": "outdoor"
+    },
+    {
+      "location_id": "crosswalk",
+      "name": "中央斑马线",
+      "position": [
+        0,
+        0
+      ],
+      "aliases": [
+        "斑马线",
+        "人行横道"
+      ],
+      "kind": "zone",
+      "scene_id": "outdoor"
+    },
+    {
+      "location_id": "west_plaza",
+      "name": "西侧休息长椅",
+      "position": [
+        -22,
+        -5
+      ],
+      "aliases": [
+        "西侧长椅",
+        "休息区"
+      ],
+      "kind": "zone",
+      "scene_id": "outdoor"
+    },
+    {
+      "location_id": "east_plaza",
+      "name": "东侧休息长椅",
+      "position": [
+        22,
+        -5
+      ],
+      "aliases": [
+        "东侧长椅"
+      ],
+      "kind": "zone",
+      "scene_id": "outdoor"
+    },
+    {
+      "location_id": "market_entrance",
+      "name": "超市入口",
+      "position": [
+        18,
+        6.4
+      ],
+      "aliases": [
+        "进入超市",
+        "超市门",
+        "超市大门"
+      ],
+      "kind": "portal",
+      "scene_id": "outdoor"
+    },
+    {
+      "location_id": "parcel_house_-1_0",
+      "name": "南侧1号住宅门旁收货架",
+      "position": [
+        -16.75,
+        -7.1
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "outdoor"
+    },
+    {
+      "location_id": "parcel_house_1_0",
+      "name": "北侧1号住宅门旁收货架",
+      "position": [
+        -16.75,
+        7.1
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "outdoor"
+    },
+    {
+      "location_id": "parcel_house_-1_1",
+      "name": "南侧2号住宅门旁收货架",
+      "position": [
+        -4.75,
+        -7.1
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "outdoor"
+    },
+    {
+      "location_id": "parcel_house_1_1",
+      "name": "北侧2号住宅门旁收货架",
+      "position": [
+        -4.75,
+        7.1
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "outdoor"
+    },
+    {
+      "location_id": "parcel_house_-1_2",
+      "name": "南侧3号住宅门旁收货架",
+      "position": [
+        7.25,
+        -7.1
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "outdoor"
+    },
+    {
+      "location_id": "parcel_house_1_2",
+      "name": "北侧3号住宅门旁收货架",
+      "position": [
+        7.25,
+        7.1
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "outdoor"
+    },
+    {
+      "location_id": "parcel_house_-1_3",
+      "name": "南侧4号住宅门旁收货架",
+      "position": [
+        19.25,
+        -7.1
+      ],
+      "aliases": [],
+      "kind": "manipulation",
+      "scene_id": "outdoor"
+    }
+  ]
+}

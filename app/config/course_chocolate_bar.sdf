@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="course_chocolate_bar">
+    <static>false</static>
+    <pose>-4.27 0.0795 0.7675 0 0 0</pose>
+    <link name="body">
+      <inertial>
+        <mass>0.09</mass>
+        <inertia>
+          <ixx>0.00012319</ixx>
+          <iyy>0.00031219</iyy>
+          <izz>0.00021937</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="graspable_body_collision">
+        <geometry>
+          <box>
+            <size>0.165 0.045 0.12</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="foil_wrapper">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.163 0.043 0.118</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.37 0.20 0.15 1</ambient>
+          <diffuse>0.37 0.20 0.15 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="gold_top_fold">
+        <pose>0 0 0.052 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.164 0.046 0.016</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.79 0.58 0.24 1</ambient>
+          <diffuse>0.79 0.58 0.24 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="foil_end_left">
+        <pose>-0.08 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.009 0.046 0.116</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.72 0.76 0.79 1</ambient>
+          <diffuse>0.72 0.76 0.79 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="foil_end_right">
+        <pose>0.08 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.009 0.046 0.116</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.72 0.76 0.79 1</ambient>
+          <diffuse>0.72 0.76 0.79 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="printed_front_label">
+        <pose>0 -0.024 -0.006 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.143 0.002 0.084</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96 0.96 0.94 1</ambient>
+          <diffuse>0.96 0.96 0.94 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>@G1_SCENE@/materials/textures/labels/chocolate_bar.png</albedo_map>
+              <roughness>0.85</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

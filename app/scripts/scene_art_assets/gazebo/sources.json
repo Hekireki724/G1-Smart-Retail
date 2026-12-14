@@ -1,0 +1,31 @@
+{
+  "repository": "https://github.com/osrf/gazebo_models",
+  "revision": "8163eb4b5e7e21985c6591d1c0bfb56468c0093f",
+  "sha256": {
+    "LICENSE": "776eee6c1a315c1acca92898edb797a9549c71da0e41dcb0eb6864df6301678e",
+    "asphalt_plane/materials/textures/tarmac.png": "ef69f9572234d43b180fb5160bb17074aa5c4e8dbff54278c6bf2baa49c79aa7",
+    "asphalt_plane/model.config": "ecc6ad081fd25d29c7618832befad06b4797dcdb607bc9895c6d65e2b49532e2",
+    "bowl/meshes/bowl.dae": "9615d17d9f289ce147d7401dee8a585a1fd4566c7de848131a3de12b81d1e1a9",
+    "bowl/model.config": "f20d35853f3e5f10a57e2e29605360e70acfed475b77497db58acc9e1a3a9f28",
+    "house_1/materials/textures/House_1_Diffuse.png": "5f4369cc3e8a0b5642be1b9bebb650cdae6fd73d1c10049d5597c67081b24f39",
+    "house_1/meshes/house_1.dae": "0e4d77fe3369dea0d06957cf2571aa8d4509256510dc285b6423230cf94753ee",
+    "house_1/model.config": "b9c11a6d2b712336ecac8d1b5e4400740610691ac8dc415c454c3143680bc4d0",
+    "house_2/materials/textures/House_2_Diffuse.png": "bc6b3931f200c23a6bbe8ca95bd2f78f2ec3af352e26cd88ddac89a92747ead3",
+    "house_2/meshes/house_2.dae": "99a279004e1bc14b5323e98503cb2b788f8390465596fe7e17700e0631395fcf",
+    "house_2/model.config": "6242467ba4e9d1960754dc9b177051e504a65326223c65438a66cac6d051be1d",
+    "oak_tree/materials/textures/bark_diffuse.png": "35b52144a8c5522df4e97a9a2125231699ad143f6f7273815a47a5064660f794",
+    "oak_tree/materials/textures/branch_diffuse.png": "f378bfa2f09f309ac79729afc0a4b6b482e5caa47ac6d982cadf1ebea880d872",
+    "oak_tree/meshes/oak_tree.dae": "b3edcfcf4875d2898103ee841ae6530d251730548c0575de8334d4e96d19bd27",
+    "oak_tree/model.config": "f258f8caff9d910972c484baa4624a966731efd95a06cb66e6ab1cf26134f7c7",
+    "pine_tree/materials/textures/branch_2_diffuse.png": "aece9329148a3cb072c252029bd00624d7e62541b25c3303c0e0152e6bdd0c99",
+    "pine_tree/meshes/pine_tree.dae": "59ed97a15067ff158d2e165f651bb71756ebbe8261146672e0cce085eb1e99c4",
+    "pine_tree/model.config": "01d6020e5589492b84a6a36bffacdcfd68f0a18abba9e3057806e818b2966528",
+    "plastic_cup/meshes/plastic_cup.dae": "a245b42d8a228d158b6bf587ae55ca3da220b2cad9b2084c756d7e521e27909c",
+    "plastic_cup/model.config": "b8894a070b710588d16e10f2edb350be0e1381e9ea7bb4e908e396690bc5c605",
+    "cloverleaf_interchange/materials/textures/grass.png": "2fd3ccbcb63928ced1477f60e8ccc7046f665bbbd3859d39820781d6f6041fbf",
+    "cloverleaf_interchange/model.config": "aa85774968aa2aaa24f00c3f6a887ac0bfea2907139b199dfa906aa39fa4ad4b",
+    "cafe_table/materials/textures/Maple.jpg": "6eb9ce7366270718eb7411f692e3a1b72cf3757605f3dc8d7a9c613825cf0849",
+    "cafe_table/model.config": "a30c094e0292d3fd8c4f5e7e5a106c91a1e536d4e97a453b63fb6008491296b5",
+    "cafe_table/meshes/cafe_table.dae": "3fc2dc1afec6434c0e3eb00dd4519ed763edc47fdeeeab4ec53d9e5fc686c6ec"
+  }
+}

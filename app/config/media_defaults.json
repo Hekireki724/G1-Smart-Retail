@@ -1,0 +1,140 @@
+{
+  "iceServers": [],
+  "default_profile": "local",
+  "profiles": {
+    "legacy": {
+      "observer": {
+        "width": 768,
+        "height": 576,
+        "hz": 40
+      },
+      "head": {
+        "width": 320,
+        "height": 240,
+        "hz": 5
+      },
+      "jpeg_quality": 85,
+      "head_topic": "/camera/image",
+      "rtc_initial_bps": 600000,
+      "rtc_max_bps": 1500000
+    },
+    "balanced": {
+      "observer": {
+        "width": 1024,
+        "height": 768,
+        "hz": 36
+      },
+      "head": {
+        "width": 640,
+        "height": 480,
+        "hz": 15
+      },
+      "jpeg_quality": 89,
+      "head_topic": "/g1_display/head/image",
+      "rtc_initial_bps": 1500000,
+      "rtc_max_bps": 3500000
+    },
+    "detail": {
+      "observer": {
+        "width": 1280,
+        "height": 960,
+        "hz": 40
+      },
+      "head": {
+        "width": 800,
+        "height": 600,
+        "hz": 10
+      },
+      "jpeg_quality": 90,
+      "head_topic": "/g1_display/head/image",
+      "rtc_initial_bps": 2200000,
+      "rtc_max_bps": 5000000
+    },
+    "high": {
+      "observer": {
+        "width": 1600,
+        "height": 1200,
+        "hz": 30
+      },
+      "head": {
+        "width": 960,
+        "height": 720,
+        "hz": 15
+      },
+      "jpeg_quality": 91,
+      "head_topic": "/g1_display/head/image",
+      "rtc_initial_bps": 2800000,
+      "rtc_max_bps": 6500000
+    },
+    "showcase": {
+      "observer": {
+        "width": 1920,
+        "height": 1440,
+        "hz": 30
+      },
+      "head": {
+        "width": 1280,
+        "height": 960,
+        "hz": 15
+      },
+      "jpeg_quality": 92,
+      "head_topic": "/g1_display/head/image",
+      "rtc_initial_bps": 3200000,
+      "rtc_max_bps": 7500000
+    },
+    "local": {
+      "observer": {
+        "width": 2304,
+        "height": 1728,
+        "hz": 24
+      },
+      "head": {
+        "width": 1280,
+        "height": 960,
+        "hz": 15
+      },
+      "jpeg_quality": 96,
+      "jpeg_444": true,
+      "native_only": true,
+      "head_topic": "/g1_display/head/image",
+      "rtc_initial_bps": 10000000,
+      "rtc_max_bps": 22000000
+    },
+    "local_smooth": {
+      "observer": {
+        "width": 1920,
+        "height": 1440,
+        "hz": 24
+      },
+      "head": {
+        "width": 1280,
+        "height": 960,
+        "hz": 15
+      },
+      "jpeg_quality": 94,
+      "jpeg_444": true,
+      "native_only": true,
+      "head_topic": "/g1_display/head/image",
+      "rtc_initial_bps": 10000000,
+      "rtc_max_bps": 22000000
+    },
+    "local_detail": {
+      "observer": {
+        "width": 2560,
+        "height": 1920,
+        "hz": 20
+      },
+      "head": {
+        "width": 1280,
+        "height": 960,
+        "hz": 15
+      },
+      "jpeg_quality": 97,
+      "jpeg_444": true,
+      "native_only": true,
+      "head_topic": "/g1_display/head/image",
+      "rtc_initial_bps": 10000000,
+      "rtc_max_bps": 22000000
+    }
+  }
+}

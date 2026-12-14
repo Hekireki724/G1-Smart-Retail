@@ -1,0 +1,61 @@
+/* Status and metadata stay outside RGB content at both camera sizes. */
+#miniEye .vision-badge {
+  display:inline-block;
+  cursor:inherit;
+  max-width:5em;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font:600 11px/19px system-ui,sans-serif;
+  padding:0 5px;
+  border-radius:6px;
+  color:#455467;
+  background:rgba(58,81,102,.09);
+}
+#miniEye[data-vision=found] .vision-badge {color:#075a41;background:rgba(4,158,118,.13)}
+#miniEye:is([data-vision=service],[data-vision=offline],[data-vision=error],[data-vision=mismatch],[data-vision=stale]) .vision-badge {
+  color:#982331;
+  background:rgba(189,22,30,.1)
+}
+.vision-strip {display:none}
+#miniEye.expanded .vision-strip {
+  display:flex;
+  flex:none;
+  gap:8px;
+  align-items:center;
+  font:500 12px/1.4 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+  max-width:100%;
+  color:#263647;
+  padding:7px 4px;
+  white-space:nowrap;
+  overflow-x:auto;
+  scrollbar-width:thin;
+  min-height:40px;
+}
+.vision-strip span {flex:none}
+.vision-strip .vision-time {color:#465263;padding-right:5px;font-weight:600}
+.vision-strip .product,.vision-strip .person {
+  padding:4px 8px;
+  border:1px solid rgba(255,255,255,.6);
+  border-radius:7px;
+  background:rgba(255,255,255,.68);
+  font-weight:600;
+}
+.vision-strip :is(.product,.person):before {
+  content:'';
+  display:inline-block;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  margin-right:6px;
+  background:#078a5b;
+}
+.vision-strip .person:before {background:#d58318}
+@media (max-width:480px), (max-height:520px) {
+  #miniEye:not(.expanded) .vision-badge {max-width:3.4em;font-size:10px;padding:0 3px}
+  #miniEye.expanded .vision-strip {font-size:11px;gap:5px}
+}
+@media (forced-colors:active) {
+  .vision-strip :is(.product,.person),#miniEye .vision-badge {border:1px solid ButtonText}
+}

@@ -1,0 +1,12 @@
+{
+  "ros_domain_id": 216,
+  "gazebo_partition": "g1_course_acceptance_216",
+  "api_port": 9280,
+  "observer_port": 9281,
+  "local_api_port": 9280,
+  "local_web_port": 19381,
+  "local_observer_port": 9281,
+  "conda_prefix": "@G1_CONDA@",
+  "scene_dir": "@G1_SCENE@",
+  "media_port": 9283
+}

@@ -1,0 +1,6715 @@
+{
+ "state": {
+  "busy": false,
+  "products": [
+   {
+    "id": "course_mineral_water",
+    "name": "矿泉水",
+    "sku": "rack_A_placeholder_L1_f_1",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼饮品乳品架 A · 第一层",
+    "kind": "mineral_water",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_mineral_water_2",
+    "name": "矿泉水（2号货位）",
+    "sku": "rack_A_placeholder_L1_f_1_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼饮品乳品架 A · 第一层",
+    "kind": "mineral_water",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_sparkling_water",
+    "name": "气泡水",
+    "sku": "rack_A_placeholder_L1_f_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼饮品乳品架 A · 第一层",
+    "kind": "sparkling_water",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_sparkling_water_2",
+    "name": "气泡水（2号货位）",
+    "sku": "rack_A_placeholder_L1_f_2_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼饮品乳品架 A · 第一层",
+    "kind": "sparkling_water",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_green_tea_bottle",
+    "name": "绿茶",
+    "sku": "rack_A_placeholder_L1_f_3",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼饮品乳品架 A · 第一层",
+    "kind": "green_tea_bottle",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_green_tea_bottle_2",
+    "name": "绿茶（2号货位）",
+    "sku": "rack_A_placeholder_L1_f_3_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼饮品乳品架 A · 第一层",
+    "kind": "green_tea_bottle",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_coffee_can",
+    "name": "咖啡",
+    "sku": "rack_A_placeholder_L1_f_4",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼饮品乳品架 A · 第一层",
+    "kind": "coffee_can",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_coffee_can_2",
+    "name": "咖啡（2号货位）",
+    "sku": "rack_A_placeholder_L1_f_4_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼饮品乳品架 A · 第一层",
+    "kind": "coffee_can",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_soda_can",
+    "name": "易拉罐",
+    "sku": "rack_A_placeholder_L2_r_1",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼饮品乳品架 A · 第一层",
+    "kind": "soda_can",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_soda_can_2",
+    "name": "易拉罐（2号货位）",
+    "sku": "rack_A_placeholder_L2_r_1_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼饮品乳品架 A · 第一层",
+    "kind": "soda_can",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_milk",
+    "name": "盒装牛奶",
+    "sku": "rack_A_placeholder_L2_r_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼饮品乳品架 A · 第一层",
+    "kind": "milk_carton",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_milk_2",
+    "name": "盒装牛奶（2号货位）",
+    "sku": "rack_A_placeholder_L2_r_2_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼饮品乳品架 A · 第一层",
+    "kind": "milk_carton",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_juice",
+    "name": "盒装果汁",
+    "sku": "rack_A_placeholder_L2_r_3",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼饮品乳品架 A · 第一层",
+    "kind": "juice_box",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_juice_2",
+    "name": "盒装果汁（2号货位）",
+    "sku": "rack_A_placeholder_L2_r_3_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼饮品乳品架 A · 第一层",
+    "kind": "juice_box",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_yogurt_cup",
+    "name": "酸奶",
+    "sku": "rack_A_placeholder_L2_r_4",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼饮品乳品架 A · 第一层",
+    "kind": "yogurt_cup",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_yogurt_cup_2",
+    "name": "酸奶（2号货位）",
+    "sku": "rack_A_placeholder_L2_r_4_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼饮品乳品架 A · 第一层",
+    "kind": "yogurt_cup",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_bread",
+    "name": "面包",
+    "sku": "rack_B_placeholder_L1_f_1",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼烘焙零食架 B · 第一层",
+    "kind": "bread",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_bread_2",
+    "name": "面包（2号货位）",
+    "sku": "rack_B_placeholder_L1_f_1_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼烘焙零食架 B · 第一层",
+    "kind": "bread",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_biscuit_box",
+    "name": "饼干盒",
+    "sku": "rack_B_placeholder_L1_f_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼烘焙零食架 B · 第一层",
+    "kind": "biscuit_box",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_biscuit_box_2",
+    "name": "饼干盒（2号货位）",
+    "sku": "rack_B_placeholder_L1_f_2_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼烘焙零食架 B · 第一层",
+    "kind": "biscuit_box",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_snack_bag",
+    "name": "零食袋",
+    "sku": "rack_B_placeholder_L1_f_3",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼烘焙零食架 B · 第一层",
+    "kind": "snack_bag",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_snack_bag_2",
+    "name": "零食袋（2号货位）",
+    "sku": "rack_B_placeholder_L1_f_3_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼烘焙零食架 B · 第一层",
+    "kind": "snack_bag",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_chocolate_bar",
+    "name": "巧克力",
+    "sku": "rack_B_placeholder_L2_r_1",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼烘焙零食架 B · 第一层",
+    "kind": "chocolate_bar",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_chocolate_bar_2",
+    "name": "巧克力（2号货位）",
+    "sku": "rack_B_placeholder_L2_r_1_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼烘焙零食架 B · 第一层",
+    "kind": "chocolate_bar",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_cereal_box",
+    "name": "早餐麦片",
+    "sku": "rack_B_placeholder_L2_r_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼烘焙零食架 B · 第一层",
+    "kind": "cereal_box",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_cereal_box_2",
+    "name": "早餐麦片（2号货位）",
+    "sku": "rack_B_placeholder_L2_r_2_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼烘焙零食架 B · 第一层",
+    "kind": "cereal_box",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_crackers_box",
+    "name": "苏打饼干",
+    "sku": "rack_B_placeholder_L2_r_3",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼烘焙零食架 B · 第一层",
+    "kind": "crackers_box",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_crackers_box_2",
+    "name": "苏打饼干（2号货位）",
+    "sku": "rack_B_placeholder_L2_r_3_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼烘焙零食架 B · 第一层",
+    "kind": "crackers_box",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_tissue_pack",
+    "name": "纸巾",
+    "sku": "rack_C_placeholder_L1_f_1",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼日化用品架 C · 第一层",
+    "kind": "tissue_pack",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_tissue_pack_2",
+    "name": "纸巾（2号货位）",
+    "sku": "rack_C_placeholder_L1_f_1_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼日化用品架 C · 第一层",
+    "kind": "tissue_pack",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_detergent",
+    "name": "洗涤剂",
+    "sku": "rack_C_placeholder_L1_f_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼日化用品架 C · 第一层",
+    "kind": "detergent",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_detergent_2",
+    "name": "洗涤剂（2号货位）",
+    "sku": "rack_C_placeholder_L1_f_2_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼日化用品架 C · 第一层",
+    "kind": "detergent",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_hand_soap",
+    "name": "洗手液",
+    "sku": "rack_C_placeholder_L1_f_3",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼日化用品架 C · 第一层",
+    "kind": "hand_soap",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_hand_soap_2",
+    "name": "洗手液（2号货位）",
+    "sku": "rack_C_placeholder_L1_f_3_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼日化用品架 C · 第一层",
+    "kind": "hand_soap",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_shampoo",
+    "name": "洗发水",
+    "sku": "rack_C_placeholder_L2_r_1",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼日化用品架 C · 第一层",
+    "kind": "shampoo",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_shampoo_2",
+    "name": "洗发水（2号货位）",
+    "sku": "rack_C_placeholder_L2_r_1_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼日化用品架 C · 第一层",
+    "kind": "shampoo",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_toothpaste_box",
+    "name": "牙膏",
+    "sku": "rack_C_placeholder_L2_r_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼日化用品架 C · 第一层",
+    "kind": "toothpaste_box",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_toothpaste_box_2",
+    "name": "牙膏（2号货位）",
+    "sku": "rack_C_placeholder_L2_r_2_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼日化用品架 C · 第一层",
+    "kind": "toothpaste_box",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_dish_soap",
+    "name": "洗洁精",
+    "sku": "rack_C_placeholder_L2_r_3",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼日化用品架 C · 第一层",
+    "kind": "dish_soap",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_dish_soap_2",
+    "name": "洗洁精（2号货位）",
+    "sku": "rack_C_placeholder_L2_r_3_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼日化用品架 C · 第一层",
+    "kind": "dish_soap",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_cup_noodles",
+    "name": "泡面",
+    "sku": "rack_D_placeholder_L1_f_1",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼方便食品与粮油架 D · 第一层",
+    "kind": "cup_noodles",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_cup_noodles_2",
+    "name": "泡面（2号货位）",
+    "sku": "rack_D_placeholder_L1_f_1_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼方便食品与粮油架 D · 第一层",
+    "kind": "cup_noodles",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_instant_rice",
+    "name": "自热米饭",
+    "sku": "rack_D_placeholder_L1_f_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼方便食品与粮油架 D · 第一层",
+    "kind": "instant_rice",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_instant_rice_2",
+    "name": "自热米饭（2号货位）",
+    "sku": "rack_D_placeholder_L1_f_2_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼方便食品与粮油架 D · 第一层",
+    "kind": "instant_rice",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_rice_bag",
+    "name": "大米",
+    "sku": "rack_D_placeholder_L1_f_3",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼方便食品与粮油架 D · 第一层",
+    "kind": "rice_bag",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_rice_bag_2",
+    "name": "大米（2号货位）",
+    "sku": "rack_D_placeholder_L1_f_3_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼方便食品与粮油架 D · 第一层",
+    "kind": "rice_bag",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_canned_beans",
+    "name": "罐装豆",
+    "sku": "rack_D_placeholder_L2_r_1",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼方便食品与粮油架 D · 第一层",
+    "kind": "canned_beans",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_canned_beans_2",
+    "name": "罐装豆（2号货位）",
+    "sku": "rack_D_placeholder_L2_r_1_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼方便食品与粮油架 D · 第一层",
+    "kind": "canned_beans",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_soy_sauce",
+    "name": "酱油",
+    "sku": "rack_D_placeholder_L2_r_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼方便食品与粮油架 D · 第一层",
+    "kind": "soy_sauce",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_soy_sauce_2",
+    "name": "酱油（2号货位）",
+    "sku": "rack_D_placeholder_L2_r_2_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼方便食品与粮油架 D · 第一层",
+    "kind": "soy_sauce",
+    "facing": 2,
+    "in_stock": true
+   },
+   {
+    "id": "course_oatmeal_box",
+    "name": "燕麦片",
+    "sku": "rack_D_placeholder_L2_r_3",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼方便食品与粮油架 D · 第一层",
+    "kind": "oatmeal_box",
+    "facing": 1,
+    "in_stock": true
+   },
+   {
+    "id": "course_oatmeal_box_2",
+    "name": "燕麦片（2号货位）",
+    "sku": "rack_D_placeholder_L2_r_3_2",
+    "scene_id": "store_f1",
+    "floor": "1F",
+    "shelf": "一楼方便食品与粮油架 D · 第一层",
+    "kind": "oatmeal_box",
+    "facing": 2,
+    "in_stock": true
+   }
+  ],
+  "product_scene": "store_f1",
+  "destinations": [
+   {
+    "id": "course_delivery",
+    "name": "一楼收银台",
+    "floor": "1F",
+    "scene_id": "store_f1"
+   }
+  ],
+  "residences": [
+   {
+    "id": "outdoor:house_-1_0",
+    "name": "南侧1号住宅",
+    "floor": "室外"
+   },
+   {
+    "id": "outdoor:house_1_0",
+    "name": "北侧1号住宅",
+    "floor": "室外"
+   },
+   {
+    "id": "outdoor:house_-1_1",
+    "name": "南侧2号住宅",
+    "floor": "室外"
+   },
+   {
+    "id": "outdoor:house_1_1",
+    "name": "北侧2号住宅",
+    "floor": "室外"
+   },
+   {
+    "id": "outdoor:house_-1_2",
+    "name": "南侧3号住宅",
+    "floor": "室外"
+   },
+   {
+    "id": "outdoor:house_1_2",
+    "name": "北侧3号住宅",
+    "floor": "室外"
+   },
+   {
+    "id": "outdoor:house_-1_3",
+    "name": "南侧4号住宅",
+    "floor": "室外"
+   }
+  ],
+  "arm_actions": [
+   {
+    "id": "rest",
+    "name": "收臂"
+   },
+   {
+    "id": "reach",
+    "name": "双掌前伸"
+   },
+   {
+    "id": "carry",
+    "name": "搬运姿态"
+   },
+   {
+    "id": "pick",
+    "name": "就地取货"
+   },
+   {
+    "id": "place",
+    "name": "就地放置"
+   },
+   {
+    "id": "symmetric_raise",
+    "name": "双臂抬起"
+   },
+   {
+    "id": "wrist_scan",
+    "name": "转腕观察"
+   },
+   {
+    "id": "restock",
+    "name": "商品归位（重置演示）"
+   },
+   {
+    "id": "manual",
+    "name": "单关节目标"
+   }
+  ],
+  "task": {
+   "status": "idle",
+   "measurements": [],
+   "legs": []
+  },
+  "arm": {
+   "product_id": "course_dish_soap",
+   "inventory": {
+    "course_mineral_water": {
+     "position": [
+      -3.55,
+      2.949,
+      0.8099999817118657
+     ],
+     "rpy": [
+      -4.123681187430118e-17,
+      4.081992585766823e-17,
+      -2.5063502476439124e-17
+     ]
+    },
+    "course_mineral_water_2": {
+     "position": [
+      -2.95,
+      2.949,
+      0.8099999817118657
+     ],
+     "rpy": [
+      -4.079797227683748e-17,
+      4.05687950084426e-17,
+      -2.354806184373666e-17
+     ]
+    },
+    "course_sparkling_water": {
+     "position": [
+      -2.35,
+      2.949,
+      0.8099999817118657
+     ],
+     "rpy": [
+      -4.0589462084625237e-17,
+      3.983526851688122e-17,
+      -2.135123988216385e-17
+     ]
+    },
+    "course_sparkling_water_2": {
+     "position": [
+      -1.75,
+      2.949,
+      0.8099999817118657
+     ],
+     "rpy": [
+      4.0442785913139483e-17,
+      -3.37288144829522e-17,
+      -1.9856416417120323e-17
+     ]
+    },
+    "course_green_tea_bottle": {
+     "position": [
+      -1.15,
+      2.949,
+      0.809999981711861
+     ],
+     "rpy": [
+      -3.9150260547503415e-17,
+      3.416133403011522e-17,
+      2.2285389705595553e-17
+     ]
+    },
+    "course_green_tea_bottle_2": {
+     "position": [
+      -0.55,
+      2.949,
+      0.809999981711861
+     ],
+     "rpy": [
+      4.0191809215016876e-17,
+      -3.379928110205865e-17,
+      -2.1337059227497227e-17
+     ]
+    },
+    "course_coffee_can": {
+     "position": [
+      0.05,
+      2.947,
+      0.779999976433174
+     ],
+     "rpy": [
+      -3.4337597362594077e-17,
+      4.231855498614386e-17,
+      -4.8234164985781804e-17
+     ]
+    },
+    "course_coffee_can_2": {
+     "position": [
+      0.65,
+      2.947,
+      0.779999976433174
+     ],
+     "rpy": [
+      4.291912174996119e-17,
+      4.3174272667913914e-17,
+      3.541950564181844e-17
+     ]
+    },
+    "course_soda_can": {
+     "position": [
+      1.25,
+      2.947,
+      0.7699999730624981
+     ],
+     "rpy": [
+      -4.2830197292031317e-17,
+      4.252526400432976e-17,
+      -2.006851962174613e-17
+     ]
+    },
+    "course_soda_can_2": {
+     "position": [
+      1.85,
+      2.947,
+      0.7699999730624981
+     ],
+     "rpy": [
+      -4.2994324120008066e-17,
+      4.3200750644641224e-17,
+      -3.6739329543259474e-17
+     ]
+    },
+    "course_milk": {
+     "position": [
+      6.15,
+      2.947,
+      0.8074999811579289
+     ],
+     "rpy": [
+      4.292507519807567e-17,
+      -3.646367465350104e-17,
+      2.531501300888854e-16
+     ]
+    },
+    "course_milk_2": {
+     "position": [
+      4.35,
+      2.947,
+      0.8074999811579289
+     ],
+     "rpy": [
+      -4.3233374280569817e-17,
+      3.4469769768397816e-17,
+      1.32257050847825e-16
+     ]
+    },
+    "course_juice": {
+     "position": [
+      5.25,
+      2.947,
+      0.8099999819670132
+     ],
+     "rpy": [
+      -3.4675801869500525e-17,
+      -1.1037045413690413e-18,
+      4.9724011837447425e-17
+     ]
+    },
+    "course_juice_2": {
+     "position": [
+      3.65,
+      2.947,
+      0.8099999819670132
+     ],
+     "rpy": [
+      -3.307593166633572e-17,
+      -1.0093445799589166e-18,
+      5.0683567435648675e-17
+     ]
+    },
+    "course_yogurt_cup": {
+     "position": [
+      2.45,
+      2.957,
+      0.7749999693090172
+     ],
+     "rpy": [
+      3.429370279452507e-17,
+      3.404448762529678e-17,
+      8.357735298053464e-18
+     ]
+    },
+    "course_yogurt_cup_2": {
+     "position": [
+      3.05,
+      2.957,
+      0.7749999693090172
+     ],
+     "rpy": [
+      3.4169504523392384e-17,
+      3.4547299078211294e-17,
+      8.596880493890618e-18
+     ]
+    },
+    "course_bread": {
+     "position": [
+      -6.43,
+      0.112,
+      0.7574999515446401
+     ],
+     "rpy": [
+      1.1761963457299831e-17,
+      -1.9048831124460627e-17,
+      4.152489693735094e-19
+     ]
+    },
+    "course_bread_2": {
+     "position": [
+      -6.07,
+      0.112,
+      0.7574999515446401
+     ],
+     "rpy": [
+      3.736064392397245e-18,
+      -1.860483194465104e-17,
+      -5.596151448711068e-19
+     ]
+    },
+    "course_biscuit_box": {
+     "position": [
+      -5.71,
+      0.0895,
+      0.7799999673884109
+     ],
+     "rpy": [
+      2.1913226611218114e-17,
+      -1.918635269528822e-17,
+      3.756052322194477e-17
+     ]
+    },
+    "course_biscuit_box_2": {
+     "position": [
+      -5.35,
+      0.0895,
+      0.7799999673884109
+     ],
+     "rpy": [
+      2.0137866191815815e-17,
+      -1.9361426231471602e-17,
+      3.516737273476323e-17
+     ]
+    },
+    "course_snack_bag": {
+     "position": [
+      -4.99,
+      0.087,
+      0.7999999756940246
+     ],
+     "rpy": [
+      -4.4673745317807306e-17,
+      2.2617616258917193e-17,
+      -2.312764296029166e-17
+     ]
+    },
+    "course_snack_bag_2": {
+     "position": [
+      -4.63,
+      0.087,
+      0.7999999756940246
+     ],
+     "rpy": [
+      5.74858363084991e-17,
+      -2.2935567559975162e-17,
+      -2.543924119962596e-16
+     ]
+    },
+    "course_chocolate_bar": {
+     "position": [
+      -4.27,
+      0.0795,
+      0.7674999672839337
+     ],
+     "rpy": [
+      -2.704759820285774e-17,
+      -4.911610165691867e-18,
+      -5.519488316226193e-19
+     ]
+    },
+    "course_chocolate_bar_2": {
+     "position": [
+      -3.91,
+      0.0795,
+      0.7674999672839337
+     ],
+     "rpy": [
+      -2.8201862988179544e-17,
+      2.072168666586378e-17,
+      -4.272433939037434e-18
+     ]
+    },
+    "course_cereal_box": {
+     "position": [
+      -3.55,
+      0.092,
+      0.8099999755249236
+     ],
+     "rpy": [
+      -3.429152961661261e-17,
+      -1.9548827869607736e-17,
+      -2.1494348822052387e-18
+     ]
+    },
+    "course_cereal_box_2": {
+     "position": [
+      -3.19,
+      0.092,
+      0.8099999755249236
+     ],
+     "rpy": [
+      -3.443333275440855e-17,
+      -2.0073576861300742e-17,
+      -2.9859970645473087e-18
+     ]
+    },
+    "course_crackers_box": {
+     "position": [
+      -2.83,
+      0.0895,
+      0.7824999689625753
+     ],
+     "rpy": [
+      5.024390873629092e-17,
+      1.2463238896620732e-17,
+      3.761718030530304e-18
+     ]
+    },
+    "course_crackers_box_2": {
+     "position": [
+      -2.47,
+      0.0895,
+      0.7824999689625753
+     ],
+     "rpy": [
+      4.9983016224285026e-17,
+      1.9613399898657888e-17,
+      1.1486629094762676e-17
+     ]
+    },
+    "course_tissue_pack": {
+     "position": [
+      2.24,
+      0.1195,
+      0.7774999581669345
+     ],
+     "rpy": [
+      2.7473290393058296e-17,
+      -1.8123762933908848e-17,
+      3.0806794966699494e-18
+     ]
+    },
+    "course_tissue_pack_2": {
+     "position": [
+      2.61,
+      0.1195,
+      0.7774999581669345
+     ],
+     "rpy": [
+      -2.6727894318955237e-17,
+      1.817973675720028e-17,
+      4.422701727520653e-17
+     ]
+    },
+    "course_detergent": {
+     "position": [
+      2.98,
+      0.097,
+      0.809999974285629
+     ],
+     "rpy": [
+      -4.2983794070736736e-17,
+      -1.96290396079806e-17,
+      -2.038356325466478e-17
+     ]
+    },
+    "course_detergent_2": {
+     "position": [
+      3.35,
+      0.097,
+      0.809999974285629
+     ],
+     "rpy": [
+      -4.2849636362775697e-17,
+      1.990432437949927e-17,
+      -2.2103428650746153e-17
+     ]
+    },
+    "course_hand_soap": {
+     "position": [
+      3.72,
+      0.097,
+      0.8074999802270858
+     ],
+     "rpy": [
+      -4.298297476047637e-17,
+      -3.4120311470546853e-17,
+      3.633109442778699e-18
+     ]
+    },
+    "course_hand_soap_2": {
+     "position": [
+      4.09,
+      0.097,
+      0.8074999802270858
+     ],
+     "rpy": [
+      -3.479884307961675e-17,
+      3.422268822982736e-17,
+      -1.2450697721767768e-16
+     ]
+    },
+    "course_shampoo": {
+     "position": [
+      4.46,
+      0.0945,
+      0.8099999805823083
+     ],
+     "rpy": [
+      -4.591151517721742e-17,
+      -3.234424293039086e-17,
+      -1.2271061414367155e-17
+     ]
+    },
+    "course_shampoo_2": {
+     "position": [
+      4.83,
+      0.0945,
+      0.8099999805823083
+     ],
+     "rpy": [
+      -4.460246917990968e-17,
+      -2.7369920240654068e-17,
+      -7.633740421128393e-18
+     ]
+    },
+    "course_toothpaste_box": {
+     "position": [
+      5.2,
+      0.0845,
+      0.8124999502205423
+     ],
+     "rpy": [
+      -3.5164911390595645e-17,
+      3.804223100902864e-17,
+      -7.31298532557464e-18
+     ]
+    },
+    "course_toothpaste_box_2": {
+     "position": [
+      5.57,
+      0.0845,
+      0.8124999502205423
+     ],
+     "rpy": [
+      -1.1971272893786703e-16,
+      -3.620438252210636e-17,
+      -1.910428225365952e-17
+     ]
+    },
+    "course_dish_soap": {
+     "position": [
+      5.94,
+      0.097,
+      0.807499980227108
+     ],
+     "rpy": [
+      4.275439462064847e-17,
+      3.3950113605029084e-17,
+      -1.2731622794346845e-17
+     ]
+    },
+    "course_dish_soap_2": {
+     "position": [
+      6.31,
+      0.097,
+      0.807499980227108
+     ],
+     "rpy": [
+      4.2717176619249887e-17,
+      3.32045190485986e-17,
+      -1.2068266011738636e-17
+     ]
+    },
+    "course_cup_noodles": {
+     "position": [
+      -6.28,
+      -2.964,
+      0.7799999582023973
+     ],
+     "rpy": [
+      2.1946112515530654e-17,
+      2.162834945644949e-17,
+      -2.7704964880091175e-17
+     ]
+    },
+    "course_cup_noodles_2": {
+     "position": [
+      -5.43,
+      -2.964,
+      0.7799999582023973
+     ],
+     "rpy": [
+      -2.1353655921019478e-17,
+      2.1762913555236668e-17,
+      -2.7701556059042104e-17
+     ]
+    },
+    "course_instant_rice": {
+     "position": [
+      -4.58,
+      -2.973,
+      0.7624999515759039
+     ],
+     "rpy": [
+      2.4591139387972618e-17,
+      3.0332021396648323e-18,
+      -5.4158350603380776e-17
+     ]
+    },
+    "course_instant_rice_2": {
+     "position": [
+      -3.73,
+      -2.973,
+      0.7624999515759039
+     ],
+     "rpy": [
+      -2.4334511258393163e-17,
+      2.0912624806914213e-17,
+      4.397495039144321e-18
+     ]
+    },
+    "course_rice_bag": {
+     "position": [
+      -2.88,
+      -2.9955,
+      0.8049999722406919
+     ],
+     "rpy": [
+      -3.4658109318521214e-17,
+      2.0549876596119366e-17,
+      -2.820983250066786e-17
+     ]
+    },
+    "course_rice_bag_2": {
+     "position": [
+      -2.03,
+      -2.9955,
+      0.8049999722406919
+     ],
+     "rpy": [
+      -3.5381971247046354e-17,
+      2.0926611133958144e-17,
+      -1.875786683383159e-17
+     ]
+    },
+    "course_canned_beans": {
+     "position": [
+      -1.18,
+      -3.0005,
+      0.7724999725380862
+     ],
+     "rpy": [
+      3.992653672319936e-17,
+      4.0236928781239576e-17,
+      5.2737343340734686e-18
+     ]
+    },
+    "course_canned_beans_2": {
+     "position": [
+      -0.33,
+      -3.0005,
+      0.7724999725380862
+     ],
+     "rpy": [
+      3.996912764824368e-17,
+      -3.3507937011491965e-17,
+      -6.427255269127271e-18
+     ]
+    },
+    "course_soy_sauce": {
+     "position": [
+      0.52,
+      -3.004,
+      0.809999982731012
+     ],
+     "rpy": [
+      4.409309900498979e-17,
+      -4.3626639578650754e-17,
+      2.815202749435601e-17
+     ]
+    },
+    "course_soy_sauce_2": {
+     "position": [
+      1.37,
+      -3.004,
+      0.809999982731012
+     ],
+     "rpy": [
+      3.6115730181406214e-17,
+      -3.412381567115469e-17,
+      4.060434525884247e-17
+     ]
+    },
+    "course_oatmeal_box": {
+     "position": [
+      2.22,
+      -3.003,
+      0.802499973081482
+     ],
+     "rpy": [
+      -3.643067148549788e-17,
+      -2.0542816844034388e-17,
+      -1.1455180557646046e-17
+     ]
+    },
+    "course_oatmeal_box_2": {
+     "position": [
+      3.07,
+      -3.003,
+      0.802499973081482
+     ],
+     "rpy": [
+      -4.288025592382554e-17,
+      -2.0462096087823755e-17,
+      -2.1542303372863356e-17
+     ]
+    }
+   },
+   "wall_time": 1796127887.216212,
+   "sim_time": 268.492,
+   "action": "select_product",
+   "status": "done",
+   "phase": "idle",
+   "reason": "",
+   "held": false,
+   "evidence": {},
+   "product_position": [
+    5.94,
+    0.097,
+    0.807499980227108
+   ],
+   "product_rpy": [
+    4.275439462064847e-17,
+    3.3950113605029084e-17,
+    -1.2731622794346845e-17
+   ],
+   "posture_fault": null,
+   "arm_geometry": {
+    "elbow_outward_m": [
+     0.19300467611338512,
+     0.18987411424940798
+    ],
+    "palm_forward": [
+     0.3271076713392128,
+     0.24318394582265074
+    ],
+    "signed_palm_span_m": 0.5258951037756001,
+    "hand_mesh_gap_m": 0.45295337534938424
+   },
+   "palms": [
+    [
+     5.687970839954941,
+     -0.36845424500023505,
+     0.6250528533180945
+    ],
+    [
+     6.213810663683769,
+     -0.3972023244553732,
+     0.619668424623613
+    ]
+   ],
+   "joints": {
+    "left_shoulder_pitch_joint": 0.2729084165960781,
+    "left_shoulder_roll_joint": 0.26254605546009896,
+    "left_shoulder_yaw_joint": -0.028722814796454176,
+    "left_elbow_joint": 0.9811713949143893,
+    "left_wrist_roll_joint": 0.17674173111713423,
+    "left_wrist_pitch_joint": -0.023150716311406926,
+    "left_wrist_yaw_joint": -0.029187105423931704,
+    "right_shoulder_pitch_joint": 0.3089802570892016,
+    "right_shoulder_roll_joint": -0.24362231529523448,
+    "right_shoulder_yaw_joint": -0.012411934067272956,
+    "right_elbow_joint": 0.998462103182385,
+    "right_wrist_roll_joint": -0.17529197795668688,
+    "right_wrist_pitch_joint": 0.01910032771276049,
+    "right_wrist_yaw_joint": -0.007527272974135572
+   },
+   "available": true
+  },
+  "scene_id": "store_f1",
+  "motion": {
+   "mode": "articulated",
+   "status": "idle",
+   "busy": false,
+   "id": null,
+   "operation": null,
+   "error": null,
+   "started_at": 0
+  }
+ },
+ "district": {
+  "scene_id": "store_f1",
+  "scene_name": "邻里超市 · 1F 食品与生鲜",
+  "epoch": 1,
+  "transitioning": false,
+  "camera": {
+   "az": -1.5707963267948966,
+   "el": 1.12,
+   "radius": 25,
+   "target": [
+    0,
+    0,
+    0
+   ]
+  },
+  "portals": [
+   {
+    "portal_id": "exit_market",
+    "name": "超市出口",
+    "position": [
+     0,
+     -8
+    ],
+    "target_scene": "outdoor",
+    "arrival": [
+     18,
+     5.4,
+     -1.5707963267948966
+    ],
+    "radius": 1.05,
+    "distance_m": 9.64,
+    "available": false
+   },
+   {
+    "portal_id": "elevator_up",
+    "name": "1楼电梯",
+    "position": [
+     9,
+     -7.3
+    ],
+    "target_scene": "store_f2",
+    "arrival": [
+     8.7,
+     -7.3,
+     3.141592653589793
+    ],
+    "radius": 1.05,
+    "distance_m": 7.53,
+    "available": false
+   }
+  ],
+  "npcs": [
+   {
+    "id": "shopper_1",
+    "position": [
+     -7.4,
+     -5.9
+    ]
+   },
+   {
+    "id": "aisle_1",
+    "position": [
+     -7,
+     1.85
+    ]
+   },
+   {
+    "id": "produce_browser",
+    "position": [
+     -9.8,
+     -5.4
+    ]
+   },
+   {
+    "id": "north_shopper",
+    "position": [
+     -7,
+     5.15
+    ]
+   },
+   {
+    "id": "east_browser",
+    "position": [
+     9.3,
+     -4
+    ]
+   }
+  ],
+  "npcs_enabled": true,
+  "mission": {
+   "status": "idle",
+   "legs": []
+  },
+  "speed_limit": 0.8,
+  "scenes": [
+   {
+    "scene_id": "outdoor",
+    "name": "枫林街 · 室外住宅区"
+   },
+   {
+    "scene_id": "store_f1",
+    "name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "scene_id": "store_f2",
+    "name": "邻里超市 · 2F 生活与休闲"
+   }
+  ]
+ },
+ "robot": {
+  "position": [
+   5.948858691396911,
+   -0.4167430069510845,
+   0.7868407942406174
+  ],
+  "yaw": 1.570549673583318,
+  "linear_velocity": [
+   0.004992630996481446,
+   -7.892520832901105e-05,
+   -0.0005401320798478329
+  ],
+  "scene_id": "store_f1",
+  "scene_epoch": 1
+ },
+ "locations": {
+  "locations": [
+   {
+    "location_id": "store_f1:start",
+    "name": "起点",
+    "kind": "waypoint",
+    "position": [
+     0.0,
+     0.0
+    ],
+    "aliases": [
+     "出生点",
+     "初始位置",
+     "原点"
+    ],
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "start",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:checkout_front",
+    "name": "收银台前",
+    "kind": "waypoint",
+    "position": [
+     5.05,
+     -4.35
+    ],
+    "aliases": [
+     "收银台",
+     "结账处",
+     "收银台前停靠点",
+     "counter"
+    ],
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "checkout_front",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:beverages_dairy",
+    "name": "饮品·乳品区停靠点",
+    "kind": "zone",
+    "position": [
+     1.3,
+     2.15
+    ],
+    "aliases": [
+     "饮品·乳品",
+     "饮品区",
+     "乳品区",
+     "饮品乳品",
+     "上排货架",
+     "rack_A"
+    ],
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "beverages_dairy",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:bakery_snacks",
+    "name": "烘培·零食区停靠点",
+    "kind": "zone",
+    "position": [
+     -4.45,
+     -0.65
+    ],
+    "aliases": [
+     "烘培·零食",
+     "烘焙·零食",
+     "烘培区",
+     "烘焙区",
+     "零食区",
+     "中排左侧",
+     "rack_B"
+    ],
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "bakery_snacks",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:household_cleaning",
+    "name": "日化·清洁区停靠点",
+    "kind": "zone",
+    "position": [
+     4.3,
+     -0.65
+    ],
+    "aliases": [
+     "日化·清洁",
+     "日化区",
+     "清洁区",
+     "中排右侧",
+     "rack_C"
+    ],
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "household_cleaning",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:convenience_staples",
+    "name": "方便食品·粮油区停靠点",
+    "kind": "zone",
+    "position": [
+     -1.35,
+     -1.55
+    ],
+    "aliases": [
+     "方便食品·粮油",
+     "方便食品区",
+     "粮油区",
+     "下排货架",
+     "rack_D"
+    ],
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "convenience_staples",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:exit_market",
+    "name": "超市出口",
+    "position": [
+     0,
+     -8
+    ],
+    "aliases": [
+     "出超市",
+     "室外",
+     "回街道"
+    ],
+    "kind": "portal",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "exit_market",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:produce",
+    "name": "蔬果区",
+    "position": [
+     -9,
+     2.55
+    ],
+    "aliases": [
+     "蔬果"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "produce",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:seafood",
+    "name": "生鲜冷藏区",
+    "position": [
+     9,
+     2.55
+    ],
+    "aliases": [
+     "生鲜冷藏"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "seafood",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:deli",
+    "name": "熟食区",
+    "position": [
+     -5,
+     5.55
+    ],
+    "aliases": [
+     "熟食"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "deli",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:flowers",
+    "name": "鲜花区",
+    "position": [
+     5,
+     5.55
+    ],
+    "aliases": [
+     "鲜花"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "flowers",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:service",
+    "name": "服务台",
+    "position": [
+     -8,
+     -8.45
+    ],
+    "aliases": [
+     "服务台"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "service",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:elevator_up",
+    "name": "1楼电梯",
+    "position": [
+     9,
+     -7.3
+    ],
+    "aliases": [
+     "上楼",
+     "去二楼"
+    ],
+    "kind": "portal",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "elevator_up",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_mineral_water",
+    "name": "饮品乳品架 · 矿泉水货位",
+    "position": [
+     -3.55,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_mineral_water",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_mineral_water",
+    "name": "收银台 · 矿泉水结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_mineral_water",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_mineral_water_2",
+    "name": "饮品乳品架 · 矿泉水（2号货位）货位",
+    "position": [
+     -2.95,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_mineral_water_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_mineral_water_2",
+    "name": "收银台 · 矿泉水（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_mineral_water_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_sparkling_water",
+    "name": "饮品乳品架 · 气泡水货位",
+    "position": [
+     -2.35,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_sparkling_water",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_sparkling_water",
+    "name": "收银台 · 气泡水结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_sparkling_water",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_sparkling_water_2",
+    "name": "饮品乳品架 · 气泡水（2号货位）货位",
+    "position": [
+     -1.75,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_sparkling_water_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_sparkling_water_2",
+    "name": "收银台 · 气泡水（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_sparkling_water_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_green_tea_bottle",
+    "name": "饮品乳品架 · 绿茶货位",
+    "position": [
+     -1.15,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_green_tea_bottle",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_green_tea_bottle",
+    "name": "收银台 · 绿茶结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_green_tea_bottle",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_green_tea_bottle_2",
+    "name": "饮品乳品架 · 绿茶（2号货位）货位",
+    "position": [
+     -0.55,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_green_tea_bottle_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_green_tea_bottle_2",
+    "name": "收银台 · 绿茶（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_green_tea_bottle_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_coffee_can",
+    "name": "饮品乳品架 · 咖啡货位",
+    "position": [
+     0.05,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_coffee_can",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_coffee_can",
+    "name": "收银台 · 咖啡结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_coffee_can",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_coffee_can_2",
+    "name": "饮品乳品架 · 咖啡（2号货位）货位",
+    "position": [
+     0.65,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_coffee_can_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_coffee_can_2",
+    "name": "收银台 · 咖啡（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_coffee_can_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_soda_can",
+    "name": "饮品乳品架 · 易拉罐货位",
+    "position": [
+     1.25,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_soda_can",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_soda_can",
+    "name": "收银台 · 易拉罐结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_soda_can",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_soda_can_2",
+    "name": "饮品乳品架 · 易拉罐（2号货位）货位",
+    "position": [
+     1.85,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_soda_can_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_soda_can_2",
+    "name": "收银台 · 易拉罐（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_soda_can_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick",
+    "name": "饮品乳品架 · 盒装牛奶货位",
+    "position": [
+     6.15,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop",
+    "name": "收银台 · 盒装牛奶结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_milk_2",
+    "name": "饮品乳品架 · 盒装牛奶（2号货位）货位",
+    "position": [
+     4.35,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_milk_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_milk_2",
+    "name": "收银台 · 盒装牛奶（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_milk_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_juice",
+    "name": "饮品乳品架 · 盒装果汁货位",
+    "position": [
+     5.25,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_juice",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_juice",
+    "name": "收银台 · 盒装果汁结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_juice",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_juice_2",
+    "name": "饮品乳品架 · 盒装果汁（2号货位）货位",
+    "position": [
+     3.65,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_juice_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_juice_2",
+    "name": "收银台 · 盒装果汁（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_juice_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_yogurt_cup",
+    "name": "饮品乳品架 · 酸奶货位",
+    "position": [
+     2.45,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_yogurt_cup",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_yogurt_cup",
+    "name": "收银台 · 酸奶结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_yogurt_cup",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_yogurt_cup_2",
+    "name": "饮品乳品架 · 酸奶（2号货位）货位",
+    "position": [
+     3.05,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_yogurt_cup_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_yogurt_cup_2",
+    "name": "收银台 · 酸奶（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_yogurt_cup_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_bread",
+    "name": "烘焙零食架 · 面包货位",
+    "position": [
+     -6.43,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_bread",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_bread",
+    "name": "收银台 · 面包结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_bread",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_bread_2",
+    "name": "烘焙零食架 · 面包（2号货位）货位",
+    "position": [
+     -6.07,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_bread_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_bread_2",
+    "name": "收银台 · 面包（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_bread_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_biscuit_box",
+    "name": "烘焙零食架 · 饼干盒货位",
+    "position": [
+     -5.71,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_biscuit_box",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_biscuit_box",
+    "name": "收银台 · 饼干盒结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_biscuit_box",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_biscuit_box_2",
+    "name": "烘焙零食架 · 饼干盒（2号货位）货位",
+    "position": [
+     -5.35,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_biscuit_box_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_biscuit_box_2",
+    "name": "收银台 · 饼干盒（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_biscuit_box_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_snack_bag",
+    "name": "烘焙零食架 · 零食袋货位",
+    "position": [
+     -4.99,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_snack_bag",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_snack_bag",
+    "name": "收银台 · 零食袋结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_snack_bag",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_snack_bag_2",
+    "name": "烘焙零食架 · 零食袋（2号货位）货位",
+    "position": [
+     -4.63,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_snack_bag_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_snack_bag_2",
+    "name": "收银台 · 零食袋（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_snack_bag_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_chocolate_bar",
+    "name": "烘焙零食架 · 巧克力货位",
+    "position": [
+     -4.27,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_chocolate_bar",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_chocolate_bar",
+    "name": "收银台 · 巧克力结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_chocolate_bar",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_chocolate_bar_2",
+    "name": "烘焙零食架 · 巧克力（2号货位）货位",
+    "position": [
+     -3.91,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_chocolate_bar_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_chocolate_bar_2",
+    "name": "收银台 · 巧克力（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_chocolate_bar_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_cereal_box",
+    "name": "烘焙零食架 · 早餐麦片货位",
+    "position": [
+     -3.55,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_cereal_box",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_cereal_box",
+    "name": "收银台 · 早餐麦片结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_cereal_box",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_cereal_box_2",
+    "name": "烘焙零食架 · 早餐麦片（2号货位）货位",
+    "position": [
+     -3.19,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_cereal_box_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_cereal_box_2",
+    "name": "收银台 · 早餐麦片（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_cereal_box_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_crackers_box",
+    "name": "烘焙零食架 · 苏打饼干货位",
+    "position": [
+     -2.83,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_crackers_box",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_crackers_box",
+    "name": "收银台 · 苏打饼干结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_crackers_box",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_crackers_box_2",
+    "name": "烘焙零食架 · 苏打饼干（2号货位）货位",
+    "position": [
+     -2.47,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_crackers_box_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_crackers_box_2",
+    "name": "收银台 · 苏打饼干（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_crackers_box_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_tissue_pack",
+    "name": "日化用品架 · 纸巾货位",
+    "position": [
+     2.24,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_tissue_pack",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_tissue_pack",
+    "name": "收银台 · 纸巾结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_tissue_pack",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_tissue_pack_2",
+    "name": "日化用品架 · 纸巾（2号货位）货位",
+    "position": [
+     2.61,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_tissue_pack_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_tissue_pack_2",
+    "name": "收银台 · 纸巾（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_tissue_pack_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_detergent",
+    "name": "日化用品架 · 洗涤剂货位",
+    "position": [
+     2.98,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_detergent",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_detergent",
+    "name": "收银台 · 洗涤剂结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_detergent",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_detergent_2",
+    "name": "日化用品架 · 洗涤剂（2号货位）货位",
+    "position": [
+     3.35,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_detergent_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_detergent_2",
+    "name": "收银台 · 洗涤剂（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_detergent_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_hand_soap",
+    "name": "日化用品架 · 洗手液货位",
+    "position": [
+     3.72,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_hand_soap",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_hand_soap",
+    "name": "收银台 · 洗手液结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_hand_soap",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_hand_soap_2",
+    "name": "日化用品架 · 洗手液（2号货位）货位",
+    "position": [
+     4.09,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_hand_soap_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_hand_soap_2",
+    "name": "收银台 · 洗手液（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_hand_soap_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_shampoo",
+    "name": "日化用品架 · 洗发水货位",
+    "position": [
+     4.46,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_shampoo",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_shampoo",
+    "name": "收银台 · 洗发水结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_shampoo",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_shampoo_2",
+    "name": "日化用品架 · 洗发水（2号货位）货位",
+    "position": [
+     4.83,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_shampoo_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_shampoo_2",
+    "name": "收银台 · 洗发水（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_shampoo_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_toothpaste_box",
+    "name": "日化用品架 · 牙膏货位",
+    "position": [
+     5.2,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_toothpaste_box",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_toothpaste_box",
+    "name": "收银台 · 牙膏结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_toothpaste_box",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_toothpaste_box_2",
+    "name": "日化用品架 · 牙膏（2号货位）货位",
+    "position": [
+     5.57,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_toothpaste_box_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_toothpaste_box_2",
+    "name": "收银台 · 牙膏（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_toothpaste_box_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_dish_soap",
+    "name": "日化用品架 · 洗洁精货位",
+    "position": [
+     5.94,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_dish_soap",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_dish_soap",
+    "name": "收银台 · 洗洁精结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_dish_soap",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_dish_soap_2",
+    "name": "日化用品架 · 洗洁精（2号货位）货位",
+    "position": [
+     6.31,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_dish_soap_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_dish_soap_2",
+    "name": "收银台 · 洗洁精（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_dish_soap_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_cup_noodles",
+    "name": "方便食品与粮油架 · 泡面货位",
+    "position": [
+     -6.28,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_cup_noodles",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_cup_noodles",
+    "name": "收银台 · 泡面结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_cup_noodles",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_cup_noodles_2",
+    "name": "方便食品与粮油架 · 泡面（2号货位）货位",
+    "position": [
+     -5.43,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_cup_noodles_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_cup_noodles_2",
+    "name": "收银台 · 泡面（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_cup_noodles_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_instant_rice",
+    "name": "方便食品与粮油架 · 自热米饭货位",
+    "position": [
+     -4.58,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_instant_rice",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_instant_rice",
+    "name": "收银台 · 自热米饭结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_instant_rice",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_instant_rice_2",
+    "name": "方便食品与粮油架 · 自热米饭（2号货位）货位",
+    "position": [
+     -3.73,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_instant_rice_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_instant_rice_2",
+    "name": "收银台 · 自热米饭（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_instant_rice_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_rice_bag",
+    "name": "方便食品与粮油架 · 大米货位",
+    "position": [
+     -2.88,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_rice_bag",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_rice_bag",
+    "name": "收银台 · 大米结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_rice_bag",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_rice_bag_2",
+    "name": "方便食品与粮油架 · 大米（2号货位）货位",
+    "position": [
+     -2.03,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_rice_bag_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_rice_bag_2",
+    "name": "收银台 · 大米（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_rice_bag_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_canned_beans",
+    "name": "方便食品与粮油架 · 罐装豆货位",
+    "position": [
+     -1.18,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_canned_beans",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_canned_beans",
+    "name": "收银台 · 罐装豆结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_canned_beans",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_canned_beans_2",
+    "name": "方便食品与粮油架 · 罐装豆（2号货位）货位",
+    "position": [
+     -0.33,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_canned_beans_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_canned_beans_2",
+    "name": "收银台 · 罐装豆（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_canned_beans_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_soy_sauce",
+    "name": "方便食品与粮油架 · 酱油货位",
+    "position": [
+     0.52,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_soy_sauce",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_soy_sauce",
+    "name": "收银台 · 酱油结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_soy_sauce",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_soy_sauce_2",
+    "name": "方便食品与粮油架 · 酱油（2号货位）货位",
+    "position": [
+     1.37,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_soy_sauce_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_soy_sauce_2",
+    "name": "收银台 · 酱油（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_soy_sauce_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_oatmeal_box",
+    "name": "方便食品与粮油架 · 燕麦片货位",
+    "position": [
+     2.22,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_oatmeal_box",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_oatmeal_box",
+    "name": "收银台 · 燕麦片结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_oatmeal_box",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_pick_oatmeal_box_2",
+    "name": "方便食品与粮油架 · 燕麦片（2号货位）货位",
+    "position": [
+     3.07,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_pick_oatmeal_box_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "store_f1:course_drop_oatmeal_box_2",
+    "name": "收银台 · 燕麦片（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec",
+    "local_id": "course_drop_oatmeal_box_2",
+    "scene_name": "邻里超市 · 1F 食品与生鲜"
+   },
+   {
+    "location_id": "outdoor:house_-1_0",
+    "name": "南侧1号住宅",
+    "position": [
+     -18,
+     -5
+    ],
+    "aliases": [
+     "南1号房屋"
+    ],
+    "kind": "zone",
+    "scene_id": "outdoor",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "584769c2252615bd",
+    "local_id": "house_-1_0",
+    "scene_name": "枫林街 · 室外住宅区"
+   },
+   {
+    "location_id": "outdoor:house_1_0",
+    "name": "北侧1号住宅",
+    "position": [
+     -18,
+     5
+    ],
+    "aliases": [
+     "北1号房屋"
+    ],
+    "kind": "zone",
+    "scene_id": "outdoor",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "584769c2252615bd",
+    "local_id": "house_1_0",
+    "scene_name": "枫林街 · 室外住宅区"
+   },
+   {
+    "location_id": "outdoor:house_-1_1",
+    "name": "南侧2号住宅",
+    "position": [
+     -6,
+     -5
+    ],
+    "aliases": [
+     "南2号房屋"
+    ],
+    "kind": "zone",
+    "scene_id": "outdoor",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "584769c2252615bd",
+    "local_id": "house_-1_1",
+    "scene_name": "枫林街 · 室外住宅区"
+   },
+   {
+    "location_id": "outdoor:house_1_1",
+    "name": "北侧2号住宅",
+    "position": [
+     -6,
+     5
+    ],
+    "aliases": [
+     "北2号房屋"
+    ],
+    "kind": "zone",
+    "scene_id": "outdoor",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "584769c2252615bd",
+    "local_id": "house_1_1",
+    "scene_name": "枫林街 · 室外住宅区"
+   },
+   {
+    "location_id": "outdoor:house_-1_2",
+    "name": "南侧3号住宅",
+    "position": [
+     6,
+     -5
+    ],
+    "aliases": [
+     "南3号房屋"
+    ],
+    "kind": "zone",
+    "scene_id": "outdoor",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "584769c2252615bd",
+    "local_id": "house_-1_2",
+    "scene_name": "枫林街 · 室外住宅区"
+   },
+   {
+    "location_id": "outdoor:house_1_2",
+    "name": "北侧3号住宅",
+    "position": [
+     6,
+     5
+    ],
+    "aliases": [
+     "北3号房屋"
+    ],
+    "kind": "zone",
+    "scene_id": "outdoor",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "584769c2252615bd",
+    "local_id": "house_1_2",
+    "scene_name": "枫林街 · 室外住宅区"
+   },
+   {
+    "location_id": "outdoor:house_-1_3",
+    "name": "南侧4号住宅",
+    "position": [
+     18,
+     -5
+    ],
+    "aliases": [
+     "南4号房屋"
+    ],
+    "kind": "zone",
+    "scene_id": "outdoor",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "584769c2252615bd",
+    "local_id": "house_-1_3",
+    "scene_name": "枫林街 · 室外住宅区"
+   },
+   {
+    "location_id": "outdoor:street_start",
+    "name": "街区起点",
+    "position": [
+     0,
+     -5
+    ],
+    "aliases": [
+     "室外起点"
+    ],
+    "kind": "zone",
+    "scene_id": "outdoor",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "584769c2252615bd",
+    "local_id": "street_start",
+    "scene_name": "枫林街 · 室外住宅区"
+   },
+   {
+    "location_id": "outdoor:crosswalk",
+    "name": "中央斑马线",
+    "position": [
+     0,
+     0
+    ],
+    "aliases": [
+     "斑马线",
+     "人行横道"
+    ],
+    "kind": "zone",
+    "scene_id": "outdoor",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "584769c2252615bd",
+    "local_id": "crosswalk",
+    "scene_name": "枫林街 · 室外住宅区"
+   },
+   {
+    "location_id": "outdoor:west_plaza",
+    "name": "西侧休息长椅",
+    "position": [
+     -22,
+     -5
+    ],
+    "aliases": [
+     "西侧长椅",
+     "休息区"
+    ],
+    "kind": "zone",
+    "scene_id": "outdoor",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "584769c2252615bd",
+    "local_id": "west_plaza",
+    "scene_name": "枫林街 · 室外住宅区"
+   },
+   {
+    "location_id": "outdoor:east_plaza",
+    "name": "东侧休息长椅",
+    "position": [
+     22,
+     -5
+    ],
+    "aliases": [
+     "东侧长椅"
+    ],
+    "kind": "zone",
+    "scene_id": "outdoor",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "584769c2252615bd",
+    "local_id": "east_plaza",
+    "scene_name": "枫林街 · 室外住宅区"
+   },
+   {
+    "location_id": "outdoor:market_entrance",
+    "name": "超市入口",
+    "position": [
+     18,
+     6.4
+    ],
+    "aliases": [
+     "进入超市",
+     "超市门",
+     "超市大门"
+    ],
+    "kind": "portal",
+    "scene_id": "outdoor",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "584769c2252615bd",
+    "local_id": "market_entrance",
+    "scene_name": "枫林街 · 室外住宅区"
+   },
+   {
+    "location_id": "outdoor:parcel_house_-1_0",
+    "name": "南侧1号住宅门旁收货架",
+    "position": [
+     -16.75,
+     -7.1
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "outdoor",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "584769c2252615bd",
+    "local_id": "parcel_house_-1_0",
+    "scene_name": "枫林街 · 室外住宅区"
+   },
+   {
+    "location_id": "outdoor:parcel_house_1_0",
+    "name": "北侧1号住宅门旁收货架",
+    "position": [
+     -16.75,
+     7.1
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "outdoor",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "584769c2252615bd",
+    "local_id": "parcel_house_1_0",
+    "scene_name": "枫林街 · 室外住宅区"
+   },
+   {
+    "location_id": "outdoor:parcel_house_-1_1",
+    "name": "南侧2号住宅门旁收货架",
+    "position": [
+     -4.75,
+     -7.1
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "outdoor",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "584769c2252615bd",
+    "local_id": "parcel_house_-1_1",
+    "scene_name": "枫林街 · 室外住宅区"
+   },
+   {
+    "location_id": "outdoor:parcel_house_1_1",
+    "name": "北侧2号住宅门旁收货架",
+    "position": [
+     -4.75,
+     7.1
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "outdoor",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "584769c2252615bd",
+    "local_id": "parcel_house_1_1",
+    "scene_name": "枫林街 · 室外住宅区"
+   },
+   {
+    "location_id": "outdoor:parcel_house_-1_2",
+    "name": "南侧3号住宅门旁收货架",
+    "position": [
+     7.25,
+     -7.1
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "outdoor",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "584769c2252615bd",
+    "local_id": "parcel_house_-1_2",
+    "scene_name": "枫林街 · 室外住宅区"
+   },
+   {
+    "location_id": "outdoor:parcel_house_1_2",
+    "name": "北侧3号住宅门旁收货架",
+    "position": [
+     7.25,
+     7.1
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "outdoor",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "584769c2252615bd",
+    "local_id": "parcel_house_1_2",
+    "scene_name": "枫林街 · 室外住宅区"
+   },
+   {
+    "location_id": "outdoor:parcel_house_-1_3",
+    "name": "南侧4号住宅门旁收货架",
+    "position": [
+     19.25,
+     -7.1
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "outdoor",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "584769c2252615bd",
+    "local_id": "parcel_house_-1_3",
+    "scene_name": "枫林街 · 室外住宅区"
+   },
+   {
+    "location_id": "store_f2:upper_lobby",
+    "name": "二层大厅",
+    "position": [
+     0,
+     0
+    ],
+    "aliases": [
+     "二楼大厅",
+     "二层",
+     "二楼"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f2",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "ea096223782a4f20",
+    "local_id": "upper_lobby",
+    "scene_name": "邻里超市 · 2F 生活与休闲"
+   },
+   {
+    "location_id": "store_f2:homeware",
+    "name": "家居用品区",
+    "position": [
+     -7,
+     1.55
+    ],
+    "aliases": [
+     "家居用品"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f2",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "ea096223782a4f20",
+    "local_id": "homeware",
+    "scene_name": "邻里超市 · 2F 生活与休闲"
+   },
+   {
+    "location_id": "store_f2:electronics",
+    "name": "小家电区",
+    "position": [
+     0,
+     1.55
+    ],
+    "aliases": [
+     "小家电"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f2",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "ea096223782a4f20",
+    "local_id": "electronics",
+    "scene_name": "邻里超市 · 2F 生活与休闲"
+   },
+   {
+    "location_id": "store_f2:sports",
+    "name": "运动用品区",
+    "position": [
+     7,
+     1.55
+    ],
+    "aliases": [
+     "运动用品"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f2",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "ea096223782a4f20",
+    "local_id": "sports",
+    "scene_name": "邻里超市 · 2F 生活与休闲"
+   },
+   {
+    "location_id": "store_f2:books",
+    "name": "图书文具区",
+    "position": [
+     -7,
+     -4.45
+    ],
+    "aliases": [
+     "图书文具"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f2",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "ea096223782a4f20",
+    "local_id": "books",
+    "scene_name": "邻里超市 · 2F 生活与休闲"
+   },
+   {
+    "location_id": "store_f2:toys",
+    "name": "玩具区",
+    "position": [
+     0,
+     -4.45
+    ],
+    "aliases": [
+     "玩具"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f2",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "ea096223782a4f20",
+    "local_id": "toys",
+    "scene_name": "邻里超市 · 2F 生活与休闲"
+   },
+   {
+    "location_id": "store_f2:cafe",
+    "name": "咖啡休息区",
+    "position": [
+     7,
+     -4.45
+    ],
+    "aliases": [
+     "咖啡休息"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f2",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "ea096223782a4f20",
+    "local_id": "cafe",
+    "scene_name": "邻里超市 · 2F 生活与休闲"
+   },
+   {
+    "location_id": "store_f2:elevator_down",
+    "name": "2楼电梯",
+    "position": [
+     9,
+     -7.3
+    ],
+    "aliases": [
+     "下楼",
+     "去一楼"
+    ],
+    "kind": "portal",
+    "scene_id": "store_f2",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "ea096223782a4f20",
+    "local_id": "elevator_down",
+    "scene_name": "邻里超市 · 2F 生活与休闲"
+   }
+  ],
+  "active_scene": "store_f1"
+ },
+ "map": {
+  "schema_version": 2,
+  "scene_id": "store_f1",
+  "scene_name": "邻里超市 · 1F 食品与生鲜",
+  "map_version": "e764c990b3977fec",
+  "world_name": "classroom",
+  "bounds_m": {
+   "min_x": -12,
+   "max_x": 12,
+   "min_y": -10,
+   "max_y": 10
+  },
+  "resolution_m": 0.1,
+  "robot": {
+   "radius_m": 0.26,
+   "safety_margin_m": 0.04,
+   "required_clearance_m": 0.3,
+   "execution_backend": "joint_policy"
+  },
+  "counter": {
+   "position": [
+    5.05,
+    -4.35
+   ]
+  },
+  "racks": {},
+  "spawn": [
+   0,
+   -8,
+   1.5707963267948966
+  ],
+  "camera": {
+   "az": -1.5707963267948966,
+   "el": 1.12,
+   "radius": 25,
+   "target": [
+    0,
+    0,
+    0
+   ]
+  },
+  "portals": [
+   {
+    "portal_id": "exit_market",
+    "name": "超市出口",
+    "position": [
+     0,
+     -8
+    ],
+    "target_scene": "outdoor",
+    "arrival": [
+     18,
+     5.4,
+     -1.5707963267948966
+    ],
+    "radius": 1.05
+   },
+   {
+    "portal_id": "elevator_up",
+    "name": "1楼电梯",
+    "position": [
+     9,
+     -7.3
+    ],
+    "target_scene": "store_f2",
+    "arrival": [
+     8.7,
+     -7.3,
+     3.141592653589793
+    ],
+    "radius": 1.05
+   }
+  ],
+  "npcs": [
+   {
+    "id": "shopper_1",
+    "position": [
+     -7.4,
+     -5.9
+    ]
+   },
+   {
+    "id": "aisle_1",
+    "position": [
+     -7,
+     1.85
+    ]
+   },
+   {
+    "id": "produce_browser",
+    "position": [
+     -9.8,
+     -5.4
+    ]
+   },
+   {
+    "id": "north_shopper",
+    "position": [
+     -7,
+     5.15
+    ]
+   },
+   {
+    "id": "east_browser",
+    "position": [
+     9.3,
+     -4
+    ]
+   }
+  ],
+  "semantics": {
+   "scene": "邻里超市 · 1F 食品与生鲜",
+   "floor": 1
+  },
+  "planner": {
+   "version": "bounded_clearance_crosswalk_v2",
+   "objective": "distance + strong obstacle proximity penalty",
+   "clearance_weight": 40.0,
+   "decay_m": 0.4
+  },
+  "coordinate_system": {
+   "frame": "gazebo_world_ground_truth",
+   "x_forward_at_spawn": true,
+   "y_left_at_spawn": true,
+   "origin": "G1 navigation model spawn",
+   "units": "metres"
+  },
+  "legend": {
+   "white": "reachable free space after robot clearance inflation",
+   "black": "inflated obstacle or outside navigable bounds",
+   "red_green_dot": "green=spawn, red=counter dock"
+  },
+  "named_locations": [
+   {
+    "location_id": "start",
+    "name": "起点",
+    "kind": "waypoint",
+    "position": [
+     0.0,
+     0.0
+    ],
+    "aliases": [
+     "出生点",
+     "初始位置",
+     "原点"
+    ],
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "checkout_front",
+    "name": "收银台前",
+    "kind": "waypoint",
+    "position": [
+     5.05,
+     -4.35
+    ],
+    "aliases": [
+     "收银台",
+     "结账处",
+     "收银台前停靠点",
+     "counter"
+    ],
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "beverages_dairy",
+    "name": "饮品·乳品区停靠点",
+    "kind": "zone",
+    "position": [
+     1.3,
+     2.15
+    ],
+    "aliases": [
+     "饮品·乳品",
+     "饮品区",
+     "乳品区",
+     "饮品乳品",
+     "上排货架",
+     "rack_A"
+    ],
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "bakery_snacks",
+    "name": "烘培·零食区停靠点",
+    "kind": "zone",
+    "position": [
+     -4.45,
+     -0.65
+    ],
+    "aliases": [
+     "烘培·零食",
+     "烘焙·零食",
+     "烘培区",
+     "烘焙区",
+     "零食区",
+     "中排左侧",
+     "rack_B"
+    ],
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "household_cleaning",
+    "name": "日化·清洁区停靠点",
+    "kind": "zone",
+    "position": [
+     4.3,
+     -0.65
+    ],
+    "aliases": [
+     "日化·清洁",
+     "日化区",
+     "清洁区",
+     "中排右侧",
+     "rack_C"
+    ],
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "convenience_staples",
+    "name": "方便食品·粮油区停靠点",
+    "kind": "zone",
+    "position": [
+     -1.35,
+     -1.55
+    ],
+    "aliases": [
+     "方便食品·粮油",
+     "方便食品区",
+     "粮油区",
+     "下排货架",
+     "rack_D"
+    ],
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "exit_market",
+    "name": "超市出口",
+    "position": [
+     0,
+     -8
+    ],
+    "aliases": [
+     "出超市",
+     "室外",
+     "回街道"
+    ],
+    "kind": "portal",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "produce",
+    "name": "蔬果区",
+    "position": [
+     -9,
+     2.55
+    ],
+    "aliases": [
+     "蔬果"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "seafood",
+    "name": "生鲜冷藏区",
+    "position": [
+     9,
+     2.55
+    ],
+    "aliases": [
+     "生鲜冷藏"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "deli",
+    "name": "熟食区",
+    "position": [
+     -5,
+     5.55
+    ],
+    "aliases": [
+     "熟食"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "flowers",
+    "name": "鲜花区",
+    "position": [
+     5,
+     5.55
+    ],
+    "aliases": [
+     "鲜花"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "service",
+    "name": "服务台",
+    "position": [
+     -8,
+     -8.45
+    ],
+    "aliases": [
+     "服务台"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "elevator_up",
+    "name": "1楼电梯",
+    "position": [
+     9,
+     -7.3
+    ],
+    "aliases": [
+     "上楼",
+     "去二楼"
+    ],
+    "kind": "portal",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_mineral_water",
+    "name": "饮品乳品架 · 矿泉水货位",
+    "position": [
+     -3.55,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_mineral_water",
+    "name": "收银台 · 矿泉水结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_mineral_water_2",
+    "name": "饮品乳品架 · 矿泉水（2号货位）货位",
+    "position": [
+     -2.95,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_mineral_water_2",
+    "name": "收银台 · 矿泉水（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_sparkling_water",
+    "name": "饮品乳品架 · 气泡水货位",
+    "position": [
+     -2.35,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_sparkling_water",
+    "name": "收银台 · 气泡水结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_sparkling_water_2",
+    "name": "饮品乳品架 · 气泡水（2号货位）货位",
+    "position": [
+     -1.75,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_sparkling_water_2",
+    "name": "收银台 · 气泡水（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_green_tea_bottle",
+    "name": "饮品乳品架 · 绿茶货位",
+    "position": [
+     -1.15,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_green_tea_bottle",
+    "name": "收银台 · 绿茶结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_green_tea_bottle_2",
+    "name": "饮品乳品架 · 绿茶（2号货位）货位",
+    "position": [
+     -0.55,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_green_tea_bottle_2",
+    "name": "收银台 · 绿茶（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_coffee_can",
+    "name": "饮品乳品架 · 咖啡货位",
+    "position": [
+     0.05,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_coffee_can",
+    "name": "收银台 · 咖啡结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_coffee_can_2",
+    "name": "饮品乳品架 · 咖啡（2号货位）货位",
+    "position": [
+     0.65,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_coffee_can_2",
+    "name": "收银台 · 咖啡（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_soda_can",
+    "name": "饮品乳品架 · 易拉罐货位",
+    "position": [
+     1.25,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_soda_can",
+    "name": "收银台 · 易拉罐结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_soda_can_2",
+    "name": "饮品乳品架 · 易拉罐（2号货位）货位",
+    "position": [
+     1.85,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_soda_can_2",
+    "name": "收银台 · 易拉罐（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick",
+    "name": "饮品乳品架 · 盒装牛奶货位",
+    "position": [
+     6.15,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop",
+    "name": "收银台 · 盒装牛奶结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_milk_2",
+    "name": "饮品乳品架 · 盒装牛奶（2号货位）货位",
+    "position": [
+     4.35,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_milk_2",
+    "name": "收银台 · 盒装牛奶（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_juice",
+    "name": "饮品乳品架 · 盒装果汁货位",
+    "position": [
+     5.25,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_juice",
+    "name": "收银台 · 盒装果汁结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_juice_2",
+    "name": "饮品乳品架 · 盒装果汁（2号货位）货位",
+    "position": [
+     3.65,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_juice_2",
+    "name": "收银台 · 盒装果汁（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_yogurt_cup",
+    "name": "饮品乳品架 · 酸奶货位",
+    "position": [
+     2.45,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_yogurt_cup",
+    "name": "收银台 · 酸奶结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_yogurt_cup_2",
+    "name": "饮品乳品架 · 酸奶（2号货位）货位",
+    "position": [
+     3.05,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_yogurt_cup_2",
+    "name": "收银台 · 酸奶（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_bread",
+    "name": "烘焙零食架 · 面包货位",
+    "position": [
+     -6.43,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_bread",
+    "name": "收银台 · 面包结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_bread_2",
+    "name": "烘焙零食架 · 面包（2号货位）货位",
+    "position": [
+     -6.07,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_bread_2",
+    "name": "收银台 · 面包（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_biscuit_box",
+    "name": "烘焙零食架 · 饼干盒货位",
+    "position": [
+     -5.71,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_biscuit_box",
+    "name": "收银台 · 饼干盒结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_biscuit_box_2",
+    "name": "烘焙零食架 · 饼干盒（2号货位）货位",
+    "position": [
+     -5.35,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_biscuit_box_2",
+    "name": "收银台 · 饼干盒（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_snack_bag",
+    "name": "烘焙零食架 · 零食袋货位",
+    "position": [
+     -4.99,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_snack_bag",
+    "name": "收银台 · 零食袋结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_snack_bag_2",
+    "name": "烘焙零食架 · 零食袋（2号货位）货位",
+    "position": [
+     -4.63,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_snack_bag_2",
+    "name": "收银台 · 零食袋（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_chocolate_bar",
+    "name": "烘焙零食架 · 巧克力货位",
+    "position": [
+     -4.27,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_chocolate_bar",
+    "name": "收银台 · 巧克力结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_chocolate_bar_2",
+    "name": "烘焙零食架 · 巧克力（2号货位）货位",
+    "position": [
+     -3.91,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_chocolate_bar_2",
+    "name": "收银台 · 巧克力（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_cereal_box",
+    "name": "烘焙零食架 · 早餐麦片货位",
+    "position": [
+     -3.55,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_cereal_box",
+    "name": "收银台 · 早餐麦片结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_cereal_box_2",
+    "name": "烘焙零食架 · 早餐麦片（2号货位）货位",
+    "position": [
+     -3.19,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_cereal_box_2",
+    "name": "收银台 · 早餐麦片（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_crackers_box",
+    "name": "烘焙零食架 · 苏打饼干货位",
+    "position": [
+     -2.83,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_crackers_box",
+    "name": "收银台 · 苏打饼干结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_crackers_box_2",
+    "name": "烘焙零食架 · 苏打饼干（2号货位）货位",
+    "position": [
+     -2.47,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_crackers_box_2",
+    "name": "收银台 · 苏打饼干（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_tissue_pack",
+    "name": "日化用品架 · 纸巾货位",
+    "position": [
+     2.24,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_tissue_pack",
+    "name": "收银台 · 纸巾结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_tissue_pack_2",
+    "name": "日化用品架 · 纸巾（2号货位）货位",
+    "position": [
+     2.61,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_tissue_pack_2",
+    "name": "收银台 · 纸巾（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_detergent",
+    "name": "日化用品架 · 洗涤剂货位",
+    "position": [
+     2.98,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_detergent",
+    "name": "收银台 · 洗涤剂结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_detergent_2",
+    "name": "日化用品架 · 洗涤剂（2号货位）货位",
+    "position": [
+     3.35,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_detergent_2",
+    "name": "收银台 · 洗涤剂（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_hand_soap",
+    "name": "日化用品架 · 洗手液货位",
+    "position": [
+     3.72,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_hand_soap",
+    "name": "收银台 · 洗手液结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_hand_soap_2",
+    "name": "日化用品架 · 洗手液（2号货位）货位",
+    "position": [
+     4.09,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_hand_soap_2",
+    "name": "收银台 · 洗手液（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_shampoo",
+    "name": "日化用品架 · 洗发水货位",
+    "position": [
+     4.46,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_shampoo",
+    "name": "收银台 · 洗发水结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_shampoo_2",
+    "name": "日化用品架 · 洗发水（2号货位）货位",
+    "position": [
+     4.83,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_shampoo_2",
+    "name": "收银台 · 洗发水（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_toothpaste_box",
+    "name": "日化用品架 · 牙膏货位",
+    "position": [
+     5.2,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_toothpaste_box",
+    "name": "收银台 · 牙膏结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_toothpaste_box_2",
+    "name": "日化用品架 · 牙膏（2号货位）货位",
+    "position": [
+     5.57,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_toothpaste_box_2",
+    "name": "收银台 · 牙膏（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_dish_soap",
+    "name": "日化用品架 · 洗洁精货位",
+    "position": [
+     5.94,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_dish_soap",
+    "name": "收银台 · 洗洁精结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_dish_soap_2",
+    "name": "日化用品架 · 洗洁精（2号货位）货位",
+    "position": [
+     6.31,
+     -0.355
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_dish_soap_2",
+    "name": "收银台 · 洗洁精（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_cup_noodles",
+    "name": "方便食品与粮油架 · 泡面货位",
+    "position": [
+     -6.28,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_cup_noodles",
+    "name": "收银台 · 泡面结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_cup_noodles_2",
+    "name": "方便食品与粮油架 · 泡面（2号货位）货位",
+    "position": [
+     -5.43,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_cup_noodles_2",
+    "name": "收银台 · 泡面（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_instant_rice",
+    "name": "方便食品与粮油架 · 自热米饭货位",
+    "position": [
+     -4.58,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_instant_rice",
+    "name": "收银台 · 自热米饭结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_instant_rice_2",
+    "name": "方便食品与粮油架 · 自热米饭（2号货位）货位",
+    "position": [
+     -3.73,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_instant_rice_2",
+    "name": "收银台 · 自热米饭（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_rice_bag",
+    "name": "方便食品与粮油架 · 大米货位",
+    "position": [
+     -2.88,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_rice_bag",
+    "name": "收银台 · 大米结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_rice_bag_2",
+    "name": "方便食品与粮油架 · 大米（2号货位）货位",
+    "position": [
+     -2.03,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_rice_bag_2",
+    "name": "收银台 · 大米（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_canned_beans",
+    "name": "方便食品与粮油架 · 罐装豆货位",
+    "position": [
+     -1.18,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_canned_beans",
+    "name": "收银台 · 罐装豆结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_canned_beans_2",
+    "name": "方便食品与粮油架 · 罐装豆（2号货位）货位",
+    "position": [
+     -0.33,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_canned_beans_2",
+    "name": "收银台 · 罐装豆（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_soy_sauce",
+    "name": "方便食品与粮油架 · 酱油货位",
+    "position": [
+     0.52,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_soy_sauce",
+    "name": "收银台 · 酱油结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_soy_sauce_2",
+    "name": "方便食品与粮油架 · 酱油（2号货位）货位",
+    "position": [
+     1.37,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_soy_sauce_2",
+    "name": "收银台 · 酱油（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_oatmeal_box",
+    "name": "方便食品与粮油架 · 燕麦片货位",
+    "position": [
+     2.22,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_oatmeal_box",
+    "name": "收银台 · 燕麦片结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_oatmeal_box_2",
+    "name": "方便食品与粮油架 · 燕麦片（2号货位）货位",
+    "position": [
+     3.07,
+     -3.455
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_oatmeal_box_2",
+    "name": "收银台 · 燕麦片（2号货位）结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   }
+  ]
+ },
+ "local": {
+  "locations": [
+   {
+    "location_id": "start",
+    "name": "起点",
+    "kind": "waypoint",
+    "position": [
+     0.0,
+     0.0
+    ],
+    "aliases": [
+     "出生点",
+     "初始位置",
+     "原点"
+    ],
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "checkout_front",
+    "name": "收银台前",
+    "kind": "waypoint",
+    "position": [
+     5.05,
+     -4.35
+    ],
+    "aliases": [
+     "收银台",
+     "结账处",
+     "收银台前停靠点",
+     "counter"
+    ],
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "beverages_dairy",
+    "name": "饮品·乳品区停靠点",
+    "kind": "zone",
+    "position": [
+     1.3,
+     2.15
+    ],
+    "aliases": [
+     "饮品·乳品",
+     "饮品区",
+     "乳品区",
+     "饮品乳品",
+     "上排货架",
+     "rack_A"
+    ],
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "bakery_snacks",
+    "name": "烘培·零食区停靠点",
+    "kind": "zone",
+    "position": [
+     -4.45,
+     -0.65
+    ],
+    "aliases": [
+     "烘培·零食",
+     "烘焙·零食",
+     "烘培区",
+     "烘焙区",
+     "零食区",
+     "中排左侧",
+     "rack_B"
+    ],
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "household_cleaning",
+    "name": "日化·清洁区停靠点",
+    "kind": "zone",
+    "position": [
+     4.3,
+     -0.65
+    ],
+    "aliases": [
+     "日化·清洁",
+     "日化区",
+     "清洁区",
+     "中排右侧",
+     "rack_C"
+    ],
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "convenience_staples",
+    "name": "方便食品·粮油区停靠点",
+    "kind": "zone",
+    "position": [
+     -1.35,
+     -1.55
+    ],
+    "aliases": [
+     "方便食品·粮油",
+     "方便食品区",
+     "粮油区",
+     "下排货架",
+     "rack_D"
+    ],
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "exit_market",
+    "name": "超市出口",
+    "position": [
+     0,
+     -8
+    ],
+    "aliases": [
+     "出超市",
+     "室外",
+     "回街道"
+    ],
+    "kind": "portal",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "produce",
+    "name": "蔬果区",
+    "position": [
+     -9,
+     2.55
+    ],
+    "aliases": [
+     "蔬果"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "seafood",
+    "name": "生鲜冷藏区",
+    "position": [
+     9,
+     2.55
+    ],
+    "aliases": [
+     "生鲜冷藏"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "deli",
+    "name": "熟食区",
+    "position": [
+     -5,
+     5.55
+    ],
+    "aliases": [
+     "熟食"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "flowers",
+    "name": "鲜花区",
+    "position": [
+     5,
+     5.55
+    ],
+    "aliases": [
+     "鲜花"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "service",
+    "name": "服务台",
+    "position": [
+     -8,
+     -8.45
+    ],
+    "aliases": [
+     "服务台"
+    ],
+    "kind": "zone",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "elevator_up",
+    "name": "1楼电梯",
+    "position": [
+     9,
+     -7.3
+    ],
+    "aliases": [
+     "上楼",
+     "去二楼"
+    ],
+    "kind": "portal",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_mineral_water",
+    "name": "饮品乳品架 · 矿泉水货位",
+    "position": [
+     -3.55,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_mineral_water",
+    "name": "收银台 · 矿泉水结账位",
+    "position": [
+     4.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_mineral_water_2",
+    "name": "饮品乳品架 · 矿泉水（2号货位）货位",
+    "position": [
+     -2.95,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_mineral_water_2",
+    "name": "收银台 · 矿泉水（2号货位）结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_sparkling_water",
+    "name": "饮品乳品架 · 气泡水货位",
+    "position": [
+     -2.35,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_drop_sparkling_water",
+    "name": "收银台 · 气泡水结账位",
+    "position": [
+     5.73,
+     -6.27
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   },
+   {
+    "location_id": "course_pick_sparkling_water_2",
+    "name": "饮品乳品架 · 气泡水（2号货位）货位",
+    "position": [
+     -1.75,
+     2.495
+    ],
+    "aliases": [],
+    "kind": "manipulation",
+    "scene_id": "store_f1",
+    "reachable": true,
+    "frame": "gazebo_world_ground_truth",
+    "units": "metres",
+    "coordinate_role": "可通行区域的停靠坐标，不是货架或商品实体中心",
+    "map_version": "e764c990b3977fec"
+   }
+  ],
+  "map_version": "e764c990b3977fec"
+ },
+ "detector": {
+  "id": "DET-01",
+  "sha256": "3b4b4f2959ece72ec79b094fb3c90c9fd712f8081b82fe4cc643ef91150b2e14",
+  "result_sha256": "b44b54be4025cc32e7908b4d8420497f21dee549ae7d40572eecfd5720483393",
+  "raw": "DET-01-raw.jpg",
+  "result": "DET-01-result.png",
+  "header": "{\"frame\":\"DET-01\",\"size\":[1280,960],\"total\":3,\"products\":[{\"id\":\"course_detergent_2\",\"name\":\"\\u6d17\\u6da4\\u5242\\uff082\\u53f7\\u8d27\\u4f4d\\uff09\",\"faces\":[\"front\",\"top\"],\"center_camera_m\":[0.38929593641441923,0.05493389814579049,0.6043209242565571],\"bbox\":[931,423,1274,644],\"quality\":0.915,\"reprojection_px\":0.385,\"short_edge_px\":63.03},{\"id\":\"course_tissue_pack_2\",\"name\":\"\\u7eb8\\u5dfe\\uff082\\u53f7\\u8d27\\u4f4d\\uff09\",\"faces\":[\"top\",\"front\"],\"center_camera_m\":[-0.35448583141795176,0.06312797093098556,0.6438715168956459],\"bbox\":[90,447,401,643],\"quality\":0.915,\"reprojection_px\":0.386,\"short_edge_px\":64.76},{\"id\":\"course_detergent\",\"name\":\"\\u6d17\\u6da4\\u5242\",\"faces\":[\"front\",\"top\"],\"center_camera_m\":[0.017610365132494293,0.05490638136500943,0.6042063970444608],\"bbox\":[549,423,777,644],\"quality\":0.909,\"reprojection_px\":0.416,\"short_edge_px\":52.04}],\"people\":[]}",
+  "size": [
+   1280,
+   960
+  ],
+  "products": [
+   {
+    "id": "course_detergent_2",
+    "name": "洗涤剂（2号货位）",
+    "faces": [
+     "front",
+     "top"
+    ],
+    "center_camera_m": [
+     0.38929593641441923,
+     0.05493389814579049,
+     0.6043209242565571
+    ],
+    "bbox": [
+     931,
+     423,
+     1274,
+     644
+    ],
+    "quality": 0.915,
+    "reprojection_px": 0.385,
+    "short_edge_px": 63.03
+   },
+   {
+    "id": "course_tissue_pack_2",
+    "name": "纸巾（2号货位）",
+    "faces": [
+     "top",
+     "front"
+    ],
+    "center_camera_m": [
+     -0.35448583141795176,
+     0.06312797093098556,
+     0.6438715168956459
+    ],
+    "bbox": [
+     90,
+     447,
+     401,
+     643
+    ],
+    "quality": 0.915,
+    "reprojection_px": 0.386,
+    "short_edge_px": 64.76
+   },
+   {
+    "id": "course_detergent",
+    "name": "洗涤剂",
+    "faces": [
+     "front",
+     "top"
+    ],
+    "center_camera_m": [
+     0.017610365132494293,
+     0.05490638136500943,
+     0.6042063970444608
+    ],
+    "bbox": [
+     549,
+     423,
+     777,
+     644
+    ],
+    "quality": 0.909,
+    "reprojection_px": 0.416,
+    "short_edge_px": 52.04
+   }
+  ],
+  "people": [],
+  "source": "evidence/market-v2/after/course_detergent.jpg",
+  "stamp_s": 6.14,
+  "title": "日化架 · 双面定位",
+  "caption": "观察 1 号与 2 号洗涤剂的独立编号。包装正面与顶面的 ArUco 标签用于求解商品中心。Q 由角点大小与重投影误差计算，距离采用相机坐标。",
+  "inference": "Gazebo 仿真存档原图 · 当前检测模块 CPU 离线重推",
+  "evidence_key": "sha256:3b4b4f2959ece72ec79b094fb3c90c9fd712f8081b82fe4cc643ef91150b2e14",
+  "camera_hfov": 1.518,
+  "source_record": "evidence/market-v2/after/shelf-camera.json"
+ }
+}

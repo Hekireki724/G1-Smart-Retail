@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G1 · 智慧商超</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/console/motion.css">
+<link rel="stylesheet" href="/console/console.css">
+<link rel="stylesheet" href="/console/frost.css">
+<link rel="stylesheet" href="/console/detection.css">
+</head>
+<body data-course-busy="true" data-finish="clear">
+<header class="top">
+  <div class="identity"><div class="brand">G1<i></i></div><h1>智慧商超</h1><span class="div"></span>
+    <span class="loc"><i data-lucide="map-pin"></i><span id="scene-title">连接场景中</span><b data-floor>—</b></span>
+  </div>
+  <div class="seg modes" id="mode" role="group" aria-label="工作模式">
+    <button data-key="dev" aria-pressed="true"><i data-lucide="sliders-horizontal"></i>科研调试</button>
+    <button data-key="show" aria-pressed="false"><i data-lucide="presentation"></i>成果展示</button>
+  </div>
+  <nav aria-label="对话与记录">
+    <div id="finish" class="seg finishes" role="group" aria-label="面板材质">
+      <button data-key="mist" title="银雾 · 柔和磨砂">银雾</button>
+      <button data-key="clear" title="清透 · 轻磨砂" aria-pressed="true">清透</button>
+      <button data-key="solid" title="实色 · 减少透明度和渲染开销">实色</button>
+    </div>
+    <span class="div"></span>
+    <button id="toggle-chat" data-open="chat-drawer" title="Codex 对话导航" aria-label="Codex 对话导航"><i data-lucide="messages-square"></i><span>Codex 对话</span></button>
+    <button data-open="records" aria-label="任务记录" title="任务记录"><i data-lucide="history"></i><span>任务记录</span></button>
+    <button data-open="settings" title="显示设置" aria-label="显示设置"><i data-lucide="settings-2"></i></button>
+    <button data-open="help" title="操作说明" aria-label="操作说明"><i data-lucide="circle-help"></i></button>
+  </nav>
+</header>
+<main>
+  <section class="stage" aria-label="Gazebo 场景相机">
+    CAMERA_ELEMENT
+    <span class="stream-alert" id="scene-status">等待 Gazebo 画面</span>
+    <section class="telemetry glass" aria-label="机器人状态">
+      <div class="subrow">
+        <h2><i data-lucide="activity"></i>机器人状态</h2>
+        <span class="local" id="connection"><i></i><span>连接中</span></span>
+      </div>
+      <div class="timeTitle"><span>任务用时</span><div class="ruler" aria-hidden="true"><i></i></div></div>
+      <div id="elapsed" role="timer" aria-label="任务用时">--<span>:</span>--<span>:</span>--</div>
+      <div class="readings">
+        <div><span>位置 X / Y</span><strong id="pos">—</strong></div>
+        <div><span>仿真速度</span><strong id="vel">—</strong></div>
+        <div><span>双臂</span><strong id="grip">—</strong></div>
+        <div><span>腿部</span><strong id="motion-actual">—</strong></div>
+      </div>
+      <footer>
+        <span class="fps"><i data-lucide="monitor"></i>场景 <em id="os">等待画面</em></span>
+        <span class="fps"><i data-lucide="video"></i>头机 <em id="cs">等待画面</em></span>
+      </footer>
+    </section>
+    <div class="cameraTools">
+      <div class="seg views glass" id="cams" role="group" aria-label="场景视角">
+        <button data-key="robot" title="看 G1"><i data-lucide="focus"></i>跟随 G1</button>
+        <button data-key="overview"><i data-lucide="box"></i>全景</button>
+        <button data-key="top"><i data-lucide="scan"></i>俯视</button>
+        <button data-key="hands" title="从右前方跟随双臂"><i data-lucide="hand"></i>双臂</button>
+      </div>
+      <div class="glass utility">
+        <button id="recenter" title="恢复默认视角（Home）" aria-label="恢复默认视角"><i data-lucide="rotate-ccw"></i></button>
+        <button id="layers" title="场景图层" aria-label="场景图层" aria-expanded="false"><i data-lucide="layers-2"></i></button>
+        <button id="full" title="全屏场景" aria-label="全屏场景" aria-pressed="false"><i data-lucide="maximize"></i><i data-lucide="minimize"></i></button>
+      </div>
+    </div>
+    <div class="layerMenu glass" hidden>
+      <label>第一人称相机<input type="checkbox" data-flag="miniEye" checked></label>
+      <label>二维地图<input type="checkbox" data-flag="miniMap" checked></label>
+      <label>完整画幅<input type="checkbox" data-fit></label>
+      <label>操作提示<input type="checkbox" data-flag="guide"></label>
+    </div>
+    <div class="zoom glass">
+      <button id="zoom-in" aria-label="放大场景" title="放大场景"><i data-lucide="plus"></i></button>
+      <button id="zoom-out" aria-label="缩小场景" title="缩小场景"><i data-lucide="minus"></i></button>
+    </div>
+    <div id="miniEye" class="float glass">
+      <button class="floatTop" aria-expanded="false" title="绿色为商品与几何质量 Q，橙色为行人与识别置信度"><i data-lucide="video"></i>第一人称相机<i data-lucide="expand"></i></button>
+      <div class="floatBody"><img id="cam" alt="G1 头机实时识别" draggable="false"><span class="stream-alert" id="head-status">等待头机画面</span></div>
+    </div>
+    <div id="miniMap" class="float glass">
+      <button class="floatTop" aria-expanded="false"><i data-lucide="map"></i>二维地图<small data-floor>—</small><i data-lucide="expand"></i></button>
+      <div class="floatBody"><img id="mini-map" draggable="false" alt="实时二维地图与命名停靠点"><span class="stream-alert" id="map-status" hidden></span></div>
+      <button class="coords normal" data-open="places"><i data-lucide="map-pin"></i>查看停靠点坐标</button>
+    </div>
+    <div id="guide" hidden><i data-lucide="mouse"></i>左键旋转<span>·</span>右键平移<span>·</span>滚轮缩放</div>
+    <div class="presentBar glass">
+      <div><strong id="showTitle"></strong><span id="showInfo"></span><div class="track"><i></i></div></div>
+      <button id="showAction" class="primary" disabled>开始购物取货</button>
+      <button class="stop" data-stop disabled><i data-lucide="square"></i>停止任务</button>
+    </div>
+    <div id="overlay" hidden></div>
+  </section>
+  <aside aria-label="控制与状态">
+    <article id="course-console" class="task">
+      <div class="heading"><h2><i data-lucide="list-checks"></i>任务控制</h2><span class="chip" id="course-phase" role="status">连接中</span></div>
+      <div id="tasks" class="seg tabs" role="group" aria-label="控制模式">
+        <button data-tab="pick" data-key="pick" aria-pressed="true"><i data-lucide="shopping-cart"></i>购物取货</button>
+        <button data-tab="nav" data-key="nav" aria-pressed="false"><i data-lucide="navigation"></i>独立导航</button>
+        <button data-tab="arm" data-key="arm" aria-pressed="false"><i data-lucide="hand"></i>手动双臂</button>
+      </div>
+      <form id="pick" data-section="pick" class="taskBody">
+        <label class="field"><span>购物任务</span><span class="selectBox"><select id="course-fulfilment">
+          <option value="fetch">货架取货 → 收银台</option><option value="delivery">模拟结账 → 住宅配送</option>
+        </select><i data-lucide="chevron-down"></i></span></label>
+        <div class="field"><span>目标商品</span>
+          <select id="course-product" aria-label="商品货位" hidden></select>
+          <button type="button" class="choose" data-open="products" disabled><span class="pack"></span>
+            <span><strong id="product-name">读取商品中</strong><small id="course-stock"></small></span><i data-lucide="chevron-right"></i>
+          </button>
+        </div>
+        <label class="field" id="course-drop-label"><span>交付位置</span><span class="selectBox dropText"><i data-lucide="map-pin"></i><select id="course-destination" required></select><i data-lucide="chevron-down"></i></span></label>
+        <label class="field" id="course-address-label" hidden><span>配送住宅</span><span class="selectBox"><select id="course-address" disabled></select><i data-lucide="chevron-down"></i></span></label>
+      </form>
+      <form id="nav" data-section="nav" class="taskBody" hidden>
+        <label class="field"><span>目的地</span><span class="selectBox"><select id="course-target" required><option value="">正在读取地点…</option></select><i data-lucide="chevron-down"></i></span></label>
+        <label class="field" id="course-custom-label" hidden><span>地点名称</span><input id="course-custom" maxlength="120" placeholder="例如 二楼咖啡休息区"></label>
+        <div class="job" id="nav-info"><div class="subrow"><strong>目标坐标</strong><span id="nav-position">—</span></div><small>Gazebo 世界坐标 · 米</small></div>
+        <button type="button" class="normal" data-open="places"><i data-lucide="map-pin"></i>查看停靠点坐标</button>
+      </form>
+      <form id="arm" data-section="arm" class="taskBody" hidden>
+        <label class="field"><span>双臂动作</span><span class="selectBox"><select id="course-action" required></select><i data-lucide="chevron-down"></i></span></label>
+        <label class="field" id="course-restock-label" hidden><span id="course-arm-product-label"></span><span class="selectBox"><select id="course-restock-product" disabled></select><i data-lucide="chevron-down"></i></span></label>
+        <div id="course-manual" hidden>
+          <label class="field"><span>关节</span><span class="selectBox"><select id="course-joint"></select><i data-lucide="chevron-down"></i></span></label>
+          <label class="field"><span class="subrow">目标角度（rad）<output id="course-angle-state"></output></span><input id="course-angle" type="number" step="0.01"></label>
+        </div>
+        <button type="button" class="normal" id="arm-view"><i data-lucide="hand"></i>近看双臂</button>
+        <small id="arm-note"></small>
+      </form>
+      <div class="taskBody" id="running" hidden>
+        <div class="job" id="job"><strong id="job-title"></strong>
+          <div class="subrow"><span id="job-stage"></span><span id="job-id"></span></div><div class="track"><i></i></div>
+        </div>
+        <ol class="stageList"></ol>
+      </div>
+      <div id="notice" role="status" hidden><span id="course-detail"></span><span id="course-message"></span></div>
+      <div class="actionRow">
+        <button id="go" type="submit" form="pick" class="primary" disabled><i data-lucide="play"></i><span>开始购物取货</span></button>
+        <button id="inspect" class="normal" data-open="records" hidden><i data-lucide="activity"></i>任务详情</button>
+        <button type="button" id="course-stop" class="stop" data-stop disabled><i data-lucide="square"></i>停止任务</button>
+      </div>
+    </article>
+    <article class="sceneOpts">
+      <div class="heading"><h2><i data-lucide="settings-2"></i>场景与交互</h2><button class="textAction" data-open="district">更多<i data-lucide="chevron-right"></i></button></div>
+      <div class="line"><label id="motion-title">腿部运动模式</label><div id="legs" class="seg legs" role="group" aria-labelledby="motion-title">
+        <button data-mode="articulated" data-key="articulated" disabled>可动</button><button data-mode="locked" data-key="locked" disabled>锁定</button>
+      </div></div>
+      <label class="line"><span><span id="npc-label">行人模拟</span><small id="npc-count">—</small></span><input id="npc-mode" type="checkbox" disabled></label>
+      <output id="motion-feedback" role="status"></output>
+      <button class="safe" data-open="recovery"><i data-lucide="refresh-cw"></i>机器人恢复与复位<i data-lucide="chevron-right"></i></button>
+    </article>
+  </aside>
+</main>
+<button class="stop popStop" data-stop disabled><i data-lucide="square"></i>停止任务</button>
+<dialog id="products" aria-label="选择商品">
+  <div class="heading"><h2>选择商品</h2></div>
+  <input type="search" id="product-filter" aria-label="筛选商品或货架" placeholder="搜索商品或货架" autofocus>
+  <div id="product-list"></div>
+</dialog>
+<dialog id="places" aria-label="命名停靠点">
+  <div class="heading"><h2>命名停靠点</h2></div>
+  <p id="place-note"></p>
+  <div class="scroll"><table id="location-table"><thead><tr><th>编号</th><th>位置</th><th>X</th><th>Y</th><th>操作</th></tr></thead><tbody></tbody></table></div>
+</dialog>
+<dialog id="district" aria-label="场景与交互">
+  <div class="heading"><h2>场景与交互</h2></div>
+  <p id="scene-detail">正在读取场景…</p>
+  <div id="portals"></div>
+  <p id="scene-action" role="status"></p>
+  <button class="rowChoice" data-open="places"><i data-lucide="map-pin"></i>命名停靠点<i data-lucide="chevron-right"></i></button>
+</dialog>
+<dialog id="recovery" aria-label="机器人恢复与复位">
+  <div class="heading"><h2>机器人恢复与复位</h2></div>
+  <p>以下操作均会中止当前任务和运动指令，释放持物。操作前须再次确认。</p>
+  <button class="rowChoice" data-recovery="spawn" disabled><i data-lucide="house"></i><span><strong>返回出生点</strong><small>回到一楼出生位置与朝向</small></span></button>
+  <button class="rowChoice" data-recovery="posture" disabled><i data-lucide="person-standing"></i><span><strong>原地姿态与关节复位</strong><small>保留位置与朝向，恢复标准站姿</small></span></button>
+  <button class="rowChoice" data-recovery="unstick" disabled><i data-lucide="move"></i><span><strong>脱困</strong><small>寻找附近可通行的位置，找不到时停留在原地</small></span></button>
+  <p id="recover-note" role="status"></p>
+</dialog>
+<dialog id="records" aria-label="任务记录">
+  <div class="heading"><h2>任务记录</h2></div>
+  <div class="job"><strong id="record-title"></strong><span id="record-status"></span><small id="course-observation"></small></div>
+  <details class="measurements"><summary>仿真测量与任务记录</summary><pre id="course-data"></pre></details>
+  <button id="export" class="normal" disabled><i data-lucide="download"></i>导出当前测量 JSON</button>
+  <h3>历史验收与回放</h3>
+  <nav><a href="/acceptance/replay.mp4" target="_blank" rel="noopener"><i data-lucide="film"></i>REPLAY_LABEL</a><a href="/acceptance/result.json" target="_blank" rel="noopener">验收记录 JSON</a></nav>
+  ARM_ACCEPTANCE
+</dialog>
+<dialog id="chat-drawer" aria-label="Codex 对话导航">
+  <div class="heading"><h2>Codex 对话导航</h2><span id="chat-status">连接中…</span></div>
+  <div id="chat-feed" role="log" aria-live="polite"></div>
+  <form id="chat-form" inert>
+    <textarea id="chat-input" aria-label="导航指令" placeholder="例如 去二楼咖啡休息区，然后出门去中央斑马线。" autofocus></textarea>
+    <div class="chat-actions"><small>Enter 发送 · Shift+Enter 换行</small><button id="chat-stop" type="button" class="stop">停止对话</button><button id="chat-send" class="primary">发送</button></div>
+  </form>
+</dialog>
+<dialog id="settings" aria-label="显示设置">
+  <div class="heading"><h2>显示设置</h2></div>
+  <label class="line">第一人称相机<input type="checkbox" data-flag="miniEye" checked></label>
+  <label class="line">二维地图<input type="checkbox" data-flag="miniMap" checked></label>
+  <label class="line">完整画幅<input type="checkbox" data-fit></label>
+  <label class="line">操作提示<input type="checkbox" data-flag="guide"></label>
+  <label class="line">减少动态效果<input type="checkbox" id="reduce"></label>
+  <button class="rowChoice" data-open="help"><i data-lucide="circle-help"></i>操作说明<i data-lucide="chevron-right"></i></button>
+</dialog>
+<dialog id="help" aria-label="操作说明">
+  <div class="heading"><h2>操作说明</h2></div>
+  <p>科研调试可配置任务。成果展示和全屏沿用当前任务、视角和选择。腿部模式独立控制，切换会重启课程仿真。</p>
+  <div class="job"><strong>场景相机</strong><p>左键拖动旋转，右键或 Shift 拖动平移。聚焦画面后可用方向键、Shift 加方向键、加减键。Home 恢复默认视角，Esc 依次退出浮层和全屏。</p></div>
+  <p>图层中开启「完整画幅」可让场景画面避开面板。任务用时采用任务起止与服务器采样时间，刻度表示当前任务阶段。手动启用实色可以减少渲染开销。</p>
+  <p>第一人称画面的绿色框表示商品与几何质量 Q，橙色框表示行人与置信度。点击小窗放大。地图选点后须点击开始导航。</p>
+  <p>在可用的门或电梯旁，按 E 可交互。任务异常时查看任务记录，停止后等待控制器回执。机器人恢复与复位会释放持物。</p>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="/console/lucide.min.js"></script>
+<script src="/console/motion.js"></script>
+<script src="/console/detection.js"></script>
+<script src="/camera-http.js"></script>RTC_SCRIPT
+<script src="/console/ui.js"></script>
+<script src="/console/chat.js"></script>
+<script src="/console/tasks.js"></script>
+<script src="/console/map.js"></script>
+<script src="/console/scene.js"></script>
+<script src="/console/verify.js"></script>
+</body>
+</html>

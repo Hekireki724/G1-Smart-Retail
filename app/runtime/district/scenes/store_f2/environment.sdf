@@ -1,0 +1,1516 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="scene_environment">
+    <static>true</static>
+    <link name="fixtures">
+      <visual name="wall_rear__body__wall_rear_visual">
+        <geometry>
+          <box>
+            <size>24 0.22 3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.86 0.84 1</ambient>
+          <diffuse>0.82 0.86 0.84 1</diffuse>
+        </material>
+        <pose>0.0 10.0 1.5 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="wall_rear__body__wall_rear_collision">
+        <geometry>
+          <box>
+            <size>24 0.22 3</size>
+          </box>
+        </geometry>
+        <pose>0.0 10.0 1.5 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="wall_west__body__wall_west_visual">
+        <geometry>
+          <box>
+            <size>0.22 20 3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.86 0.84 1</ambient>
+          <diffuse>0.82 0.86 0.84 1</diffuse>
+        </material>
+        <pose>-12.0 0.0 1.5 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="wall_west__body__wall_west_collision">
+        <geometry>
+          <box>
+            <size>0.22 20 3</size>
+          </box>
+        </geometry>
+        <pose>-12.0 0.0 1.5 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="wall_east__body__wall_east_visual">
+        <geometry>
+          <box>
+            <size>0.22 20 3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.86 0.84 1</ambient>
+          <diffuse>0.82 0.86 0.84 1</diffuse>
+        </material>
+        <pose>12.0 0.0 1.5 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="wall_east__body__wall_east_collision">
+        <geometry>
+          <box>
+            <size>0.22 20 3</size>
+          </box>
+        </geometry>
+        <pose>12.0 0.0 1.5 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="wall_front_left__body__wall_front_left_visual">
+        <geometry>
+          <box>
+            <size>10 0.22 3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.86 0.84 1</ambient>
+          <diffuse>0.82 0.86 0.84 1</diffuse>
+        </material>
+        <pose>-7.0 -10.0 1.5 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="wall_front_left__body__wall_front_left_collision">
+        <geometry>
+          <box>
+            <size>10 0.22 3</size>
+          </box>
+        </geometry>
+        <pose>-7.0 -10.0 1.5 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="wall_front_right__body__wall_front_right_visual">
+        <geometry>
+          <box>
+            <size>10 0.22 3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.86 0.84 1</ambient>
+          <diffuse>0.82 0.86 0.84 1</diffuse>
+        </material>
+        <pose>7.0 -10.0 1.5 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="wall_front_right__body__wall_front_right_collision">
+        <geometry>
+          <box>
+            <size>10 0.22 3</size>
+          </box>
+        </geometry>
+        <pose>7.0 -10.0 1.5 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="tile_x-11__body__tile_x-11_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>-11.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x-10__body__tile_x-10_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>-10.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x-9__body__tile_x-9_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>-9.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x-8__body__tile_x-8_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>-8.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x-7__body__tile_x-7_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>-7.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x-6__body__tile_x-6_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>-6.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x-5__body__tile_x-5_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>-5.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x-4__body__tile_x-4_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>-4.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x-3__body__tile_x-3_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>-3.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x-2__body__tile_x-2_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>-2.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x-1__body__tile_x-1_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>-1.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x0__body__tile_x0_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x1__body__tile_x1_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>1.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x2__body__tile_x2_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>2.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x3__body__tile_x3_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>3.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x4__body__tile_x4_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>4.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x5__body__tile_x5_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>5.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x6__body__tile_x6_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>6.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x7__body__tile_x7_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>7.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x8__body__tile_x8_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>8.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x9__body__tile_x9_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>9.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x10__body__tile_x10_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>10.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_x11__body__tile_x11_visual">
+        <geometry>
+          <box>
+            <size>0.012 20 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>11.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_y-9__body__tile_y-9_visual">
+        <geometry>
+          <box>
+            <size>24 0.012 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 -9.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_y-8__body__tile_y-8_visual">
+        <geometry>
+          <box>
+            <size>24 0.012 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 -8.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_y-7__body__tile_y-7_visual">
+        <geometry>
+          <box>
+            <size>24 0.012 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 -7.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_y-6__body__tile_y-6_visual">
+        <geometry>
+          <box>
+            <size>24 0.012 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 -6.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_y-5__body__tile_y-5_visual">
+        <geometry>
+          <box>
+            <size>24 0.012 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 -5.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_y-4__body__tile_y-4_visual">
+        <geometry>
+          <box>
+            <size>24 0.012 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 -4.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_y-3__body__tile_y-3_visual">
+        <geometry>
+          <box>
+            <size>24 0.012 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 -3.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_y-2__body__tile_y-2_visual">
+        <geometry>
+          <box>
+            <size>24 0.012 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 -2.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_y-1__body__tile_y-1_visual">
+        <geometry>
+          <box>
+            <size>24 0.012 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 -1.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_y0__body__tile_y0_visual">
+        <geometry>
+          <box>
+            <size>24 0.012 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 0.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_y1__body__tile_y1_visual">
+        <geometry>
+          <box>
+            <size>24 0.012 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 1.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_y2__body__tile_y2_visual">
+        <geometry>
+          <box>
+            <size>24 0.012 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 2.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_y3__body__tile_y3_visual">
+        <geometry>
+          <box>
+            <size>24 0.012 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 3.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_y4__body__tile_y4_visual">
+        <geometry>
+          <box>
+            <size>24 0.012 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 4.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_y5__body__tile_y5_visual">
+        <geometry>
+          <box>
+            <size>24 0.012 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 5.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_y6__body__tile_y6_visual">
+        <geometry>
+          <box>
+            <size>24 0.012 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 6.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_y7__body__tile_y7_visual">
+        <geometry>
+          <box>
+            <size>24 0.012 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 7.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_y8__body__tile_y8_visual">
+        <geometry>
+          <box>
+            <size>24 0.012 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 8.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="tile_y9__body__tile_y9_visual">
+        <geometry>
+          <box>
+            <size>24 0.012 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.67 0.71 0.68 1</ambient>
+          <diffuse>0.67 0.71 0.68 1</diffuse>
+        </material>
+        <pose>0.0 9.0 0.005 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="cafe_table__body__cafe_table_visual">
+        <geometry>
+          <box>
+            <size>1.5 1.2 0.12</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.50 0.34 0.21 1</ambient>
+          <diffuse>0.50 0.34 0.21 1</diffuse>
+        </material>
+        <pose>9.0 -5.5 0.72 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <collision name="cafe_table__body__cafe_table_collision">
+        <geometry>
+          <box>
+            <size>1.5 1.2 0.12</size>
+          </box>
+        </geometry>
+        <pose>9.0 -5.5 0.72 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="homeware_cabinet__body__homeware_cabinet_visual">
+        <geometry>
+          <box>
+            <size>3.4 1.1 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.65 0.46 0.28 1</ambient>
+          <diffuse>0.65 0.46 0.28 1</diffuse>
+        </material>
+        <pose>-7.0 3.0 0.65 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="homeware_cabinet__body__homeware_cabinet_collision">
+        <geometry>
+          <box>
+            <size>3.4 1.1 1.3</size>
+          </box>
+        </geometry>
+        <pose>-7.0 3.0 0.65 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="homeware_top__body__homeware_top_visual">
+        <geometry>
+          <box>
+            <size>3.55 1.2 0.08</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.93 0.91 0.80 1</ambient>
+          <diffuse>0.93 0.91 0.80 1</diffuse>
+        </material>
+        <pose>-7.0 3.0 1.34 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="homeware_goods0__body__homeware_goods0_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.25 0.18 1</ambient>
+          <diffuse>0.82 0.25 0.18 1</diffuse>
+        </material>
+        <pose>-8.4 3.0 1.52 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="homeware_goods1__body__homeware_goods1_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.90 0.76 0.22 1</ambient>
+          <diffuse>0.90 0.76 0.22 1</diffuse>
+        </material>
+        <pose>-7.94 3.0 1.52 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="homeware_goods2__body__homeware_goods2_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.30 0.60 0.36 1</ambient>
+          <diffuse>0.30 0.60 0.36 1</diffuse>
+        </material>
+        <pose>-7.48 3.0 1.52 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="homeware_goods3__body__homeware_goods3_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.25 0.18 1</ambient>
+          <diffuse>0.82 0.25 0.18 1</diffuse>
+        </material>
+        <pose>-7.0200000000000005 3.0 1.52 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="homeware_goods4__body__homeware_goods4_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.90 0.76 0.22 1</ambient>
+          <diffuse>0.90 0.76 0.22 1</diffuse>
+        </material>
+        <pose>-6.5600000000000005 3.0 1.52 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="homeware_goods5__body__homeware_goods5_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.30 0.60 0.36 1</ambient>
+          <diffuse>0.30 0.60 0.36 1</diffuse>
+        </material>
+        <pose>-6.1 3.0 1.52 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="homeware_goods6__body__homeware_goods6_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.25 0.18 1</ambient>
+          <diffuse>0.82 0.25 0.18 1</diffuse>
+        </material>
+        <pose>-5.640000000000001 3.0 1.52 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="homeware_sign__body__homeware_sign_visual">
+        <geometry>
+          <box>
+            <size>3.5 0.07 0.7</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/homeware_sign.png</albedo_map>
+              <roughness>0.85</roughness>
+            </metal>
+          </pbr>
+        </material>
+        <pose>-7.0 2.42 2.25 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="electronics_cabinet__body__electronics_cabinet_visual">
+        <geometry>
+          <box>
+            <size>3.4 1.1 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.20 0.43 0.64 1</ambient>
+          <diffuse>0.20 0.43 0.64 1</diffuse>
+        </material>
+        <pose>0.0 3.0 0.65 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="electronics_cabinet__body__electronics_cabinet_collision">
+        <geometry>
+          <box>
+            <size>3.4 1.1 1.3</size>
+          </box>
+        </geometry>
+        <pose>0.0 3.0 0.65 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="electronics_top__body__electronics_top_visual">
+        <geometry>
+          <box>
+            <size>3.55 1.2 0.08</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.93 0.91 0.80 1</ambient>
+          <diffuse>0.93 0.91 0.80 1</diffuse>
+        </material>
+        <pose>0.0 3.0 1.34 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="electronics_goods0__body__electronics_goods0_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.25 0.18 1</ambient>
+          <diffuse>0.82 0.25 0.18 1</diffuse>
+        </material>
+        <pose>-1.4 3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="electronics_goods1__body__electronics_goods1_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.90 0.76 0.22 1</ambient>
+          <diffuse>0.90 0.76 0.22 1</diffuse>
+        </material>
+        <pose>-0.94 3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="electronics_goods2__body__electronics_goods2_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.30 0.60 0.36 1</ambient>
+          <diffuse>0.30 0.60 0.36 1</diffuse>
+        </material>
+        <pose>-0.47999999999999987 3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="electronics_goods3__body__electronics_goods3_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.25 0.18 1</ambient>
+          <diffuse>0.82 0.25 0.18 1</diffuse>
+        </material>
+        <pose>-0.019999999999999796 3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="electronics_goods4__body__electronics_goods4_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.90 0.76 0.22 1</ambient>
+          <diffuse>0.90 0.76 0.22 1</diffuse>
+        </material>
+        <pose>0.44000000000000017 3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="electronics_goods5__body__electronics_goods5_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.30 0.60 0.36 1</ambient>
+          <diffuse>0.30 0.60 0.36 1</diffuse>
+        </material>
+        <pose>0.9000000000000004 3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="electronics_goods6__body__electronics_goods6_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.25 0.18 1</ambient>
+          <diffuse>0.82 0.25 0.18 1</diffuse>
+        </material>
+        <pose>1.3600000000000003 3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="electronics_sign__body__electronics_sign_visual">
+        <geometry>
+          <box>
+            <size>3.5 0.07 0.7</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/electronics_sign.png</albedo_map>
+              <roughness>0.85</roughness>
+            </metal>
+          </pbr>
+        </material>
+        <pose>0.0 2.42 2.25 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="sports_cabinet__body__sports_cabinet_visual">
+        <geometry>
+          <box>
+            <size>3.4 1.1 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.72 0.32 0.19 1</ambient>
+          <diffuse>0.72 0.32 0.19 1</diffuse>
+        </material>
+        <pose>7.0 3.0 0.65 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="sports_cabinet__body__sports_cabinet_collision">
+        <geometry>
+          <box>
+            <size>3.4 1.1 1.3</size>
+          </box>
+        </geometry>
+        <pose>7.0 3.0 0.65 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="sports_top__body__sports_top_visual">
+        <geometry>
+          <box>
+            <size>3.55 1.2 0.08</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.93 0.91 0.80 1</ambient>
+          <diffuse>0.93 0.91 0.80 1</diffuse>
+        </material>
+        <pose>7.0 3.0 1.34 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="sports_goods0__body__sports_goods0_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.25 0.18 1</ambient>
+          <diffuse>0.82 0.25 0.18 1</diffuse>
+        </material>
+        <pose>5.6 3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="sports_goods1__body__sports_goods1_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.90 0.76 0.22 1</ambient>
+          <diffuse>0.90 0.76 0.22 1</diffuse>
+        </material>
+        <pose>6.06 3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="sports_goods2__body__sports_goods2_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.30 0.60 0.36 1</ambient>
+          <diffuse>0.30 0.60 0.36 1</diffuse>
+        </material>
+        <pose>6.52 3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="sports_goods3__body__sports_goods3_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.25 0.18 1</ambient>
+          <diffuse>0.82 0.25 0.18 1</diffuse>
+        </material>
+        <pose>6.9799999999999995 3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="sports_goods4__body__sports_goods4_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.90 0.76 0.22 1</ambient>
+          <diffuse>0.90 0.76 0.22 1</diffuse>
+        </material>
+        <pose>7.4399999999999995 3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="sports_goods5__body__sports_goods5_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.30 0.60 0.36 1</ambient>
+          <diffuse>0.30 0.60 0.36 1</diffuse>
+        </material>
+        <pose>7.9 3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="sports_goods6__body__sports_goods6_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.25 0.18 1</ambient>
+          <diffuse>0.82 0.25 0.18 1</diffuse>
+        </material>
+        <pose>8.36 3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="sports_sign__body__sports_sign_visual">
+        <geometry>
+          <box>
+            <size>3.5 0.07 0.7</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/sports_sign.png</albedo_map>
+              <roughness>0.85</roughness>
+            </metal>
+          </pbr>
+        </material>
+        <pose>7.0 2.42 2.25 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="books_cabinet__body__books_cabinet_visual">
+        <geometry>
+          <box>
+            <size>3.4 1.1 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.30 0.51 0.39 1</ambient>
+          <diffuse>0.30 0.51 0.39 1</diffuse>
+        </material>
+        <pose>-7.0 -3.0 0.65 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="books_cabinet__body__books_cabinet_collision">
+        <geometry>
+          <box>
+            <size>3.4 1.1 1.3</size>
+          </box>
+        </geometry>
+        <pose>-7.0 -3.0 0.65 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="books_top__body__books_top_visual">
+        <geometry>
+          <box>
+            <size>3.55 1.2 0.08</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.93 0.91 0.80 1</ambient>
+          <diffuse>0.93 0.91 0.80 1</diffuse>
+        </material>
+        <pose>-7.0 -3.0 1.34 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="books_goods0__body__books_goods0_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.25 0.18 1</ambient>
+          <diffuse>0.82 0.25 0.18 1</diffuse>
+        </material>
+        <pose>-8.4 -3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="books_goods1__body__books_goods1_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.90 0.76 0.22 1</ambient>
+          <diffuse>0.90 0.76 0.22 1</diffuse>
+        </material>
+        <pose>-7.94 -3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="books_goods2__body__books_goods2_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.30 0.60 0.36 1</ambient>
+          <diffuse>0.30 0.60 0.36 1</diffuse>
+        </material>
+        <pose>-7.48 -3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="books_goods3__body__books_goods3_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.25 0.18 1</ambient>
+          <diffuse>0.82 0.25 0.18 1</diffuse>
+        </material>
+        <pose>-7.0200000000000005 -3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="books_goods4__body__books_goods4_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.90 0.76 0.22 1</ambient>
+          <diffuse>0.90 0.76 0.22 1</diffuse>
+        </material>
+        <pose>-6.5600000000000005 -3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="books_goods5__body__books_goods5_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.30 0.60 0.36 1</ambient>
+          <diffuse>0.30 0.60 0.36 1</diffuse>
+        </material>
+        <pose>-6.1 -3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="books_goods6__body__books_goods6_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.25 0.18 1</ambient>
+          <diffuse>0.82 0.25 0.18 1</diffuse>
+        </material>
+        <pose>-5.640000000000001 -3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="books_sign__body__books_sign_visual">
+        <geometry>
+          <box>
+            <size>3.5 0.07 0.7</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/books_sign.png</albedo_map>
+              <roughness>0.85</roughness>
+            </metal>
+          </pbr>
+        </material>
+        <pose>-7.0 -3.58 2.25 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="toys_cabinet__body__toys_cabinet_visual">
+        <geometry>
+          <box>
+            <size>3.4 1.1 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.73 0.53 0.17 1</ambient>
+          <diffuse>0.73 0.53 0.17 1</diffuse>
+        </material>
+        <pose>0.0 -3.0 0.65 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="toys_cabinet__body__toys_cabinet_collision">
+        <geometry>
+          <box>
+            <size>3.4 1.1 1.3</size>
+          </box>
+        </geometry>
+        <pose>0.0 -3.0 0.65 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="toys_top__body__toys_top_visual">
+        <geometry>
+          <box>
+            <size>3.55 1.2 0.08</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.93 0.91 0.80 1</ambient>
+          <diffuse>0.93 0.91 0.80 1</diffuse>
+        </material>
+        <pose>0.0 -3.0 1.34 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="toys_goods0__body__toys_goods0_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.25 0.18 1</ambient>
+          <diffuse>0.82 0.25 0.18 1</diffuse>
+        </material>
+        <pose>-1.4 -3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="toys_goods1__body__toys_goods1_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.90 0.76 0.22 1</ambient>
+          <diffuse>0.90 0.76 0.22 1</diffuse>
+        </material>
+        <pose>-0.94 -3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="toys_goods2__body__toys_goods2_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.30 0.60 0.36 1</ambient>
+          <diffuse>0.30 0.60 0.36 1</diffuse>
+        </material>
+        <pose>-0.47999999999999987 -3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="toys_goods3__body__toys_goods3_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.25 0.18 1</ambient>
+          <diffuse>0.82 0.25 0.18 1</diffuse>
+        </material>
+        <pose>-0.019999999999999796 -3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="toys_goods4__body__toys_goods4_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.90 0.76 0.22 1</ambient>
+          <diffuse>0.90 0.76 0.22 1</diffuse>
+        </material>
+        <pose>0.44000000000000017 -3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="toys_goods5__body__toys_goods5_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.30 0.60 0.36 1</ambient>
+          <diffuse>0.30 0.60 0.36 1</diffuse>
+        </material>
+        <pose>0.9000000000000004 -3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="toys_goods6__body__toys_goods6_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.25 0.18 1</ambient>
+          <diffuse>0.82 0.25 0.18 1</diffuse>
+        </material>
+        <pose>1.3600000000000003 -3.0 1.52 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="toys_sign__body__toys_sign_visual">
+        <geometry>
+          <box>
+            <size>3.5 0.07 0.7</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/toys_sign.png</albedo_map>
+              <roughness>0.85</roughness>
+            </metal>
+          </pbr>
+        </material>
+        <pose>0.0 -3.58 2.25 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="cafe_cabinet__body__cafe_cabinet_visual">
+        <geometry>
+          <box>
+            <size>3.4 1.1 1.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.50 0.31 0.22 1</ambient>
+          <diffuse>0.50 0.31 0.22 1</diffuse>
+        </material>
+        <pose>7.0 -3.0 0.65 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="cafe_cabinet__body__cafe_cabinet_collision">
+        <geometry>
+          <box>
+            <size>3.4 1.1 1.3</size>
+          </box>
+        </geometry>
+        <pose>7.0 -3.0 0.65 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="cafe_top__body__cafe_top_visual">
+        <geometry>
+          <box>
+            <size>3.55 1.2 0.08</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.93 0.91 0.80 1</ambient>
+          <diffuse>0.93 0.91 0.80 1</diffuse>
+        </material>
+        <pose>7.0 -3.0 1.34 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="cafe_goods0__body__cafe_goods0_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.25 0.18 1</ambient>
+          <diffuse>0.82 0.25 0.18 1</diffuse>
+        </material>
+        <pose>5.6 -3.0 1.52 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="cafe_goods1__body__cafe_goods1_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.90 0.76 0.22 1</ambient>
+          <diffuse>0.90 0.76 0.22 1</diffuse>
+        </material>
+        <pose>6.06 -3.0 1.52 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="cafe_goods2__body__cafe_goods2_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.30 0.60 0.36 1</ambient>
+          <diffuse>0.30 0.60 0.36 1</diffuse>
+        </material>
+        <pose>6.52 -3.0 1.52 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="cafe_goods3__body__cafe_goods3_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.25 0.18 1</ambient>
+          <diffuse>0.82 0.25 0.18 1</diffuse>
+        </material>
+        <pose>6.9799999999999995 -3.0 1.52 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="cafe_goods4__body__cafe_goods4_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.90 0.76 0.22 1</ambient>
+          <diffuse>0.90 0.76 0.22 1</diffuse>
+        </material>
+        <pose>7.4399999999999995 -3.0 1.52 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="cafe_goods5__body__cafe_goods5_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.30 0.60 0.36 1</ambient>
+          <diffuse>0.30 0.60 0.36 1</diffuse>
+        </material>
+        <pose>7.9 -3.0 1.52 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="cafe_goods6__body__cafe_goods6_visual">
+        <geometry>
+          <box>
+            <size>0.27 0.45 0.3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.82 0.25 0.18 1</ambient>
+          <diffuse>0.82 0.25 0.18 1</diffuse>
+        </material>
+        <pose>8.36 -3.0 1.52 0.0 -0.0 0.0</pose>
+      <visibility_flags>1</visibility_flags></visual>
+      <visual name="cafe_sign__body__cafe_sign_visual">
+        <geometry>
+          <box>
+            <size>3.5 0.07 0.7</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/cafe_sign.png</albedo_map>
+              <roughness>0.85</roughness>
+            </metal>
+          </pbr>
+        </material>
+        <pose>7.0 -3.58 2.25 0.0 -0.0 0.0</pose>
+      </visual>
+      <visual name="elevator_back__body__elevator_back_visual">
+        <geometry>
+          <box>
+            <size>3 0.15 3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.31 0.37 0.41 1</ambient>
+          <diffuse>0.31 0.37 0.41 1</diffuse>
+        </material>
+        <pose>9.0 -8.9 1.5 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="elevator_back__body__elevator_back_collision">
+        <geometry>
+          <box>
+            <size>3 0.15 3</size>
+          </box>
+        </geometry>
+        <pose>9.0 -8.9 1.5 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="elevator_side__body__elevator_side_visual">
+        <geometry>
+          <box>
+            <size>0.12 2.4 3</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.31 0.37 0.41 1</ambient>
+          <diffuse>0.31 0.37 0.41 1</diffuse>
+        </material>
+        <pose>10.45 -7.8 1.5 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="elevator_side__body__elevator_side_collision">
+        <geometry>
+          <box>
+            <size>0.12 2.4 3</size>
+          </box>
+        </geometry>
+        <pose>10.45 -7.8 1.5 0.0 -0.0 0.0</pose>
+      </collision>
+      <visual name="elevator_sign__body__elevator_sign_visual">
+        <geometry>
+          <box>
+            <size>2.8 0.07 0.7</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/elevator_sign.png</albedo_map>
+              <roughness>0.85</roughness>
+            </metal>
+          </pbr>
+        </material>
+        <pose>9.0 -8.75 2.55 0.0 -0.0 0.0</pose>
+      </visual>
+    <visual name="course_finish_store_f2"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/hall_finish.obj</uri></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/hall_materials.png</albedo_map><roughness>.93</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_signs"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/hall_signs.obj</uri></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/hall_materials.png</albedo_map><roughness>.93</roughness><metalness>0</metalness><emissive_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/sign_emission.png</emissive_map></metal></pbr><emissive>.35 .35 .35 1</emissive></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_cafe_table_top"><pose>9.0 -5.5 0 0 0 0</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/cafe_table_top.obj</uri><scale>1.6404199475065617 1.3123359580052494 1.0068413579450108</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/cafe_maple.jpg</albedo_map><roughness>.55</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_cafe_table_base"><pose>9.0 -5.5 0 0 0 0</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/cafe_table_base.obj</uri><scale>1.6404199475065617 1.3123359580052494 1.0068413579450108</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/pedestal.png</albedo_map><roughness>.55</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_cafe_0"><pose>5.7859 -3.414 1.381 0 0 0.0</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/bowl.obj</uri><scale>1.27 1.27 1.27</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_0.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_cafe_stock_0"><pose>5.793 -3.0 1.381 0 0 0.0</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/plastic_cup.obj</uri><scale>1.65 1.65 1.65</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_0.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_cafe_1"><pose>6.39295 -3.414 1.381 0 0 0.2</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/plastic_cup.obj</uri><scale>1.48 1.48 1.48</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_1.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_cafe_stock_1"><pose>6.3965 -3.0 1.381 0 0 0.42</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/bowl.obj</uri><scale>1.65 1.65 1.65</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_1.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_cafe_2"><pose>7.0 -3.414 1.381 0 0 0.4</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/bowl.obj</uri><scale>1.27 1.27 1.27</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_2.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_cafe_stock_2"><pose>7.0 -3.0 1.381 0 0 0.84</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/plastic_cup.obj</uri><scale>1.65 1.65 1.65</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_2.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_cafe_3"><pose>7.60705 -3.414 1.381 0 0 0.6000000000000001</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/plastic_cup.obj</uri><scale>1.48 1.48 1.48</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_0.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_cafe_stock_3"><pose>7.6035 -3.0 1.381 0 0 1.26</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/bowl.obj</uri><scale>1.65 1.65 1.65</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_0.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_cafe_4"><pose>8.2141 -3.414 1.381 0 0 0.8</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/bowl.obj</uri><scale>1.27 1.27 1.27</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_1.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_cafe_stock_4"><pose>8.207 -3.0 1.381 0 0 1.68</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/plastic_cup.obj</uri><scale>1.65 1.65 1.65</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_1.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_homeware_0"><pose>-8.2141 2.586 1.381 0 0 0.0</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/bowl.obj</uri><scale>1.27 1.27 1.27</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_0.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_homeware_stock_0"><pose>-8.207 3.0 1.381 0 0 0.0</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/plastic_cup.obj</uri><scale>1.65 1.65 1.65</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_0.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_homeware_1"><pose>-7.60705 2.586 1.381 0 0 0.2</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/plastic_cup.obj</uri><scale>1.48 1.48 1.48</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_1.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_homeware_stock_1"><pose>-7.6035 3.0 1.381 0 0 0.42</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/bowl.obj</uri><scale>1.65 1.65 1.65</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_1.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_homeware_2"><pose>-7.0 2.586 1.381 0 0 0.4</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/bowl.obj</uri><scale>1.27 1.27 1.27</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_2.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_homeware_stock_2"><pose>-7.0 3.0 1.381 0 0 0.84</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/plastic_cup.obj</uri><scale>1.65 1.65 1.65</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_2.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_homeware_3"><pose>-6.39295 2.586 1.381 0 0 0.6000000000000001</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/plastic_cup.obj</uri><scale>1.48 1.48 1.48</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_0.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_homeware_stock_3"><pose>-6.3965 3.0 1.381 0 0 1.26</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/bowl.obj</uri><scale>1.65 1.65 1.65</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_0.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_homeware_4"><pose>-5.7859 2.586 1.381 0 0 0.8</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/bowl.obj</uri><scale>1.27 1.27 1.27</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_1.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual><visual name="course_finish_homeware_stock_4"><pose>-5.793 3.0 1.381 0 0 1.68</pose><geometry><mesh><uri>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/plastic_cup.obj</uri><scale>1.65 1.65 1.65</scale></mesh></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>@G1_PROJECT@/app/runtime/district/scenes/store_f2/textures/glaze_1.png</albedo_map><roughness>.36</roughness><metalness>0</metalness></metal></pbr></material><visibility_flags>4</visibility_flags><cast_shadows>false</cast_shadows></visual></link>
+    <link name="floor">
+      <visual name="floor__body__floor_visual">
+        <geometry>
+          <box>
+            <size>25 21 0.2</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.84 0.86 0.81 1</ambient>
+          <diffuse>0.84 0.86 0.81 1</diffuse>
+        </material>
+        <pose>0.0 0.0 -0.1 0.0 -0.0 0.0</pose>
+      </visual>
+      <collision name="floor__body__floor_collision">
+        <geometry>
+          <box>
+            <size>25 21 0.2</size>
+          </box>
+        </geometry>
+        <pose>0.0 0.0 -0.1 0.0 -0.0 0.0</pose>
+      </collision>
+    </link>
+  </model>
+</sdf>

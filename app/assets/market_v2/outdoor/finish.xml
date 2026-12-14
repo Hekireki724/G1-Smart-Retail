@@ -1,0 +1,360 @@
+<?xml version='1.0' encoding='utf-8'?>
+<market layout="3741fd8e2ce47b5b0f7ae624223262a80e3aac7cb87334da91d6b67b80c2a36d" assets="045c33a5ce0f3b92225221786979ca0332d5a33fd65b10bedb8d0b7b2ec15d86">
+  <part link="fixtures">
+    <retire>main_road__body__main_road_visual
+sidewalk-1__body__sidewalk-1_visual
+curb-1__body__curb-1_visual
+paving_-1_-24__body__paving_-1_-24_visual
+paving_-1_-22__body__paving_-1_-22_visual
+paving_-1_-20__body__paving_-1_-20_visual
+paving_-1_-18__body__paving_-1_-18_visual
+paving_-1_-16__body__paving_-1_-16_visual
+paving_-1_-14__body__paving_-1_-14_visual
+paving_-1_-12__body__paving_-1_-12_visual
+paving_-1_-10__body__paving_-1_-10_visual
+paving_-1_-8__body__paving_-1_-8_visual
+paving_-1_-6__body__paving_-1_-6_visual
+paving_-1_-4__body__paving_-1_-4_visual
+paving_-1_-2__body__paving_-1_-2_visual
+paving_-1_0__body__paving_-1_0_visual
+paving_-1_2__body__paving_-1_2_visual
+paving_-1_4__body__paving_-1_4_visual
+paving_-1_6__body__paving_-1_6_visual
+paving_-1_8__body__paving_-1_8_visual
+paving_-1_10__body__paving_-1_10_visual
+paving_-1_12__body__paving_-1_12_visual
+paving_-1_14__body__paving_-1_14_visual
+paving_-1_16__body__paving_-1_16_visual
+paving_-1_18__body__paving_-1_18_visual
+paving_-1_20__body__paving_-1_20_visual
+paving_-1_22__body__paving_-1_22_visual
+paving_-1_24__body__paving_-1_24_visual
+sidewalk1__body__sidewalk1_visual
+curb1__body__curb1_visual
+paving_1_-24__body__paving_1_-24_visual
+paving_1_-22__body__paving_1_-22_visual
+paving_1_-20__body__paving_1_-20_visual
+paving_1_-18__body__paving_1_-18_visual
+paving_1_-16__body__paving_1_-16_visual
+paving_1_-14__body__paving_1_-14_visual
+paving_1_-12__body__paving_1_-12_visual
+paving_1_-10__body__paving_1_-10_visual
+paving_1_-8__body__paving_1_-8_visual
+paving_1_-6__body__paving_1_-6_visual
+paving_1_-4__body__paving_1_-4_visual
+paving_1_-2__body__paving_1_-2_visual
+paving_1_0__body__paving_1_0_visual
+paving_1_2__body__paving_1_2_visual
+paving_1_4__body__paving_1_4_visual
+paving_1_6__body__paving_1_6_visual
+paving_1_8__body__paving_1_8_visual
+paving_1_10__body__paving_1_10_visual
+paving_1_12__body__paving_1_12_visual
+paving_1_14__body__paving_1_14_visual
+paving_1_16__body__paving_1_16_visual
+paving_1_18__body__paving_1_18_visual
+paving_1_20__body__paving_1_20_visual
+paving_1_22__body__paving_1_22_visual
+paving_1_24__body__paving_1_24_visual
+road_dash-24__body__road_dash-24_visual
+road_dash-20__body__road_dash-20_visual
+road_dash-16__body__road_dash-16_visual
+road_dash-12__body__road_dash-12_visual
+road_dash-8__body__road_dash-8_visual
+road_dash-4__body__road_dash-4_visual
+road_dash0__body__road_dash0_visual
+road_dash4__body__road_dash4_visual
+road_dash8__body__road_dash8_visual
+road_dash12__body__road_dash12_visual
+road_dash16__body__road_dash16_visual
+road_dash20__body__road_dash20_visual
+road_dash24__body__road_dash24_visual
+crosswalk-3.0__body__crosswalk-3.0_visual
+crosswalk-2.2__body__crosswalk-2.2_visual
+crosswalk-1.4000000000000004__body__crosswalk-1.4000000000000004_visual
+crosswalk-0.6000000000000005__body__crosswalk-0.6000000000000005_visual
+crosswalk0.1999999999999993__body__crosswalk0.1999999999999993_visual
+crosswalk0.9999999999999991__body__crosswalk0.9999999999999991_visual
+crosswalk1.799999999999999__body__crosswalk1.799999999999999_visual
+crosswalk2.5999999999999988__body__crosswalk2.5999999999999988_visual
+driveway-1_0__body__driveway-1_0_visual
+driveway1_0__body__driveway1_0_visual
+driveway-1_1__body__driveway-1_1_visual
+driveway1_1__body__driveway1_1_visual
+driveway-1_2__body__driveway-1_2_visual
+driveway1_2__body__driveway1_2_visual
+driveway-1_3__body__driveway-1_3_visual
+house_1_3__body__house_1_3_visual
+house_1_3_roof-1__body__house_1_3_roof-1_visual
+house_1_3_roof1__body__house_1_3_roof1_visual
+house_1_3_garage__body__house_1_3_garage_visual
+house_1_3_garage_line0__body__house_1_3_garage_line0_visual
+house_1_3_garage_line1__body__house_1_3_garage_line1_visual
+house_1_3_garage_line2__body__house_1_3_garage_line2_visual
+house_1_3_garage_line3__body__house_1_3_garage_line3_visual
+house_1_3_garage_line4__body__house_1_3_garage_line4_visual
+house_1_3_garage_line5__body__house_1_3_garage_line5_visual
+house_1_3_window-2.5__body__house_1_3_window-2.5_visual
+house_1_3_trim-2.5__body__house_1_3_trim-2.5_visual
+house_1_3_window0__body__house_1_3_window0_visual
+house_1_3_trim0__body__house_1_3_trim0_visual
+house_1_3_window2.5__body__house_1_3_window2.5_visual
+house_1_3_trim2.5__body__house_1_3_trim2.5_visual
+house_1_3_door__body__house_1_3_door_visual
+house_1_3_awning__body__house_1_3_awning_visual
+house_1_3_sign__body__house_1_3_sign_visual
+driveway1_3__body__driveway1_3_visual
+course_finish_facade
+course_finish_tree_0_wood
+course_finish_tree_0_leaves
+course_finish_tree_1_wood
+course_finish_tree_1_leaves
+course_finish_tree_2_wood
+course_finish_tree_2_leaves
+course_finish_tree_3_wood
+course_finish_tree_3_leaves
+course_finish_tree_4_wood
+course_finish_tree_4_leaves
+course_finish_tree_5_wood
+course_finish_tree_5_leaves
+course_finish_residence_-1_0
+course_finish_residence_-1_1
+course_finish_residence_-1_2
+course_finish_residence_-1_3
+course_finish_residence_1_0
+course_finish_residence_1_1
+course_finish_residence_1_2
+course_finish_road
+course_finish_sidewalk
+course_finish_lawn</retire>
+    <visual name="market_asphalt">
+      <geometry>
+        <mesh>
+          <uri>market_asphalt.obj</uri>
+        </mesh>
+      </geometry>
+      <material>
+        <ambient>1 1 1 1</ambient>
+        <diffuse>1 1 1 1</diffuse>
+        <pbr>
+          <metal>
+            <roughness>0.94</roughness>
+            <metalness>0.0</metalness>
+            <albedo_map>street_asphalt.jpg</albedo_map>
+          </metal>
+        </pbr>
+      </material>
+      <visibility_flags>4</visibility_flags>
+      <cast_shadows>false</cast_shadows>
+    </visual>
+    <visual name="market_sidewalk_north">
+      <geometry>
+        <mesh>
+          <uri>market_sidewalk_north.obj</uri>
+        </mesh>
+      </geometry>
+      <material>
+        <ambient>1 1 1 1</ambient>
+        <diffuse>1 1 1 1</diffuse>
+        <pbr>
+          <metal>
+            <roughness>0.94</roughness>
+            <metalness>0.0</metalness>
+            <albedo_map>street_north.jpg</albedo_map>
+          </metal>
+        </pbr>
+      </material>
+      <visibility_flags>4</visibility_flags>
+      <cast_shadows>false</cast_shadows>
+    </visual>
+    <visual name="market_sidewalk_south">
+      <geometry>
+        <mesh>
+          <uri>market_sidewalk_south.obj</uri>
+        </mesh>
+      </geometry>
+      <material>
+        <ambient>1 1 1 1</ambient>
+        <diffuse>1 1 1 1</diffuse>
+        <pbr>
+          <metal>
+            <roughness>0.94</roughness>
+            <metalness>0.0</metalness>
+            <albedo_map>street_south.jpg</albedo_map>
+          </metal>
+        </pbr>
+      </material>
+      <visibility_flags>4</visibility_flags>
+      <cast_shadows>false</cast_shadows>
+    </visual>
+    <visual name="market_verge">
+      <geometry>
+        <mesh>
+          <uri>market_verge.obj</uri>
+        </mesh>
+      </geometry>
+      <material>
+        <ambient>1 1 1 1</ambient>
+        <diffuse>1 1 1 1</diffuse>
+        <pbr>
+          <metal>
+            <roughness>0.94</roughness>
+            <metalness>0.0</metalness>
+            <albedo_map>street_lawn.jpg</albedo_map>
+          </metal>
+        </pbr>
+      </material>
+      <visibility_flags>4</visibility_flags>
+      <cast_shadows>false</cast_shadows>
+    </visual>
+    <visual name="market_townhouses">
+      <geometry>
+        <mesh>
+          <uri>market_townhouses.obj</uri>
+        </mesh>
+      </geometry>
+      <material>
+        <ambient>1 1 1 1</ambient>
+        <diffuse>1 1 1 1</diffuse>
+        <pbr>
+          <metal>
+            <roughness>0.84</roughness>
+            <metalness>0.0</metalness>
+            <albedo_map>avenue.jpg</albedo_map>
+          </metal>
+        </pbr>
+      </material>
+      <visibility_flags>4</visibility_flags>
+      <cast_shadows>false</cast_shadows>
+    </visual>
+    <visual name="market_metalwork">
+      <geometry>
+        <mesh>
+          <uri>market_metalwork.obj</uri>
+        </mesh>
+      </geometry>
+      <material>
+        <ambient>1 1 1 1</ambient>
+        <diffuse>1 1 1 1</diffuse>
+        <pbr>
+          <metal>
+            <roughness>0.57</roughness>
+            <metalness>0.18</metalness>
+            <albedo_map>enamel.png</albedo_map>
+          </metal>
+        </pbr>
+      </material>
+      <visibility_flags>4</visibility_flags>
+      <cast_shadows>false</cast_shadows>
+    </visual>
+    <visual name="market_fenestration">
+      <geometry>
+        <mesh>
+          <uri>market_fenestration.obj</uri>
+        </mesh>
+      </geometry>
+      <material>
+        <ambient>1 1 1 1</ambient>
+        <diffuse>1 1 1 1</diffuse>
+        <pbr>
+          <metal>
+            <roughness>0.32</roughness>
+            <metalness>0.1</metalness>
+            <albedo_map>avenue.jpg</albedo_map>
+          </metal>
+        </pbr>
+      </material>
+      <visibility_flags>4</visibility_flags>
+      <cast_shadows>false</cast_shadows>
+    </visual>
+    <visual name="market_street_signs">
+      <geometry>
+        <mesh>
+          <uri>market_street_signs.obj</uri>
+        </mesh>
+      </geometry>
+      <material>
+        <ambient>1 1 1 1</ambient>
+        <diffuse>1 1 1 1</diffuse>
+        <pbr>
+          <metal>
+            <roughness>0.61</roughness>
+            <metalness>0.0</metalness>
+            <albedo_map>avenue_signs.png</albedo_map>
+            <emissive_map>avenue_signs.png</emissive_map>
+          </metal>
+        </pbr>
+        <emissive>.38 .38 .38 1</emissive>
+      </material>
+      <visibility_flags>4</visibility_flags>
+      <cast_shadows>false</cast_shadows>
+    </visual>
+    <visual name="market_tree_bark">
+      <geometry>
+        <mesh>
+          <uri>market_tree_bark.obj</uri>
+        </mesh>
+      </geometry>
+      <material>
+        <ambient>1 1 1 1</ambient>
+        <diffuse>1 1 1 1</diffuse>
+        <pbr>
+          <metal>
+            <roughness>0.94</roughness>
+            <metalness>0.0</metalness>
+            <albedo_map>avenue.jpg</albedo_map>
+          </metal>
+        </pbr>
+      </material>
+      <visibility_flags>4</visibility_flags>
+      <cast_shadows>false</cast_shadows>
+    </visual>
+    <visual name="market_canopy">
+      <geometry>
+        <mesh>
+          <uri>market_canopy.obj</uri>
+        </mesh>
+      </geometry>
+      <material>
+        <ambient>1 1 1 1</ambient>
+        <diffuse>1 1 1 1</diffuse>
+        <pbr>
+          <metal>
+            <roughness>0.92</roughness>
+            <metalness>0.0</metalness>
+            <albedo_map>canopy.png</albedo_map>
+          </metal>
+        </pbr>
+        <double_sided>true</double_sided>
+      </material>
+      <visibility_flags>4</visibility_flags>
+      <cast_shadows>false</cast_shadows>
+      <transparency>0.001</transparency>
+    </visual>
+    <visual name="market_avenue_sky">
+      <geometry>
+        <mesh>
+          <uri>market_avenue_sky.obj</uri>
+        </mesh>
+      </geometry>
+      <material>
+        <ambient>1 1 1 1</ambient>
+        <diffuse>1 1 1 1</diffuse>
+        <pbr>
+          <metal>
+            <roughness>1.0</roughness>
+            <metalness>0.0</metalness>
+            <albedo_map>maple_sky.jpg</albedo_map>
+            <emissive_map>maple_sky.jpg</emissive_map>
+          </metal>
+        </pbr>
+        <emissive>.38 .38 .38 1</emissive>
+      </material>
+      <visibility_flags>4</visibility_flags>
+      <cast_shadows>false</cast_shadows>
+    </visual>
+  </part>
+  <part link="floor">
+    <retire />
+  </part>
+</market>

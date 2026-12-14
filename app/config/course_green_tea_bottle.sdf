@@ -1,0 +1,181 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="course_green_tea_bottle">
+    <static>false</static>
+    <pose>-1.15 2.949 0.81 0 0 0</pose>
+    <link name="body">
+      <inertial>
+        <mass>0.37</mass>
+        <inertia>
+          <ixx>0.00151333</ixx>
+          <iyy>0.00151333</iyy>
+          <izz>0.00043512</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="graspable_body_collision">
+        <geometry>
+          <box>
+            <size>0.084 0.084 0.205</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="pet_body">
+        <pose>0 0 -0.014 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.039</radius>
+            <length>0.155</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.43 0.72 0.39 0.82</ambient>
+          <diffuse>0.43 0.72 0.39 0.82</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="sculpted_foot">
+        <pose>0 0 -0.09 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.041</radius>
+            <length>0.01</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.43 0.72 0.39 0.82</ambient>
+          <diffuse>0.43 0.72 0.39 0.82</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="shoulder">
+        <pose>0 0 0.067 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.031</radius>
+            <length>0.023</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.43 0.72 0.39 0.82</ambient>
+          <diffuse>0.43 0.72 0.39 0.82</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="neck">
+        <pose>0 0 0.08 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.018</radius>
+            <length>0.025</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.43 0.72 0.39 0.82</ambient>
+          <diffuse>0.43 0.72 0.39 0.82</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="cap">
+        <pose>0 0 0.095 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.022</radius>
+            <length>0.015</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.12 0.43 0.18 1</ambient>
+          <diffuse>0.12 0.43 0.18 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="wrap_band">
+        <pose>0 0 -0.018 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.04</radius>
+            <length>0.054</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.12 0.43 0.18 1</ambient>
+          <diffuse>0.12 0.43 0.18 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="moulded_grip_rib_0">
+        <pose>0 0 -0.066 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0405</radius>
+            <length>0.003</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.72 0.88 0.90 0.78</ambient>
+          <diffuse>0.72 0.88 0.90 0.78</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="moulded_grip_rib_1">
+        <pose>0 0 -0.08 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0405</radius>
+            <length>0.003</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.72 0.88 0.90 0.78</ambient>
+          <diffuse>0.72 0.88 0.90 0.78</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="cap_safety_ring">
+        <pose>0 0 0.082 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.022</radius>
+            <length>0.003</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.88 0.93 0.94 1</ambient>
+          <diffuse>0.88 0.93 0.94 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="printed_front_label">
+        <pose>0 -0.041 -0.018 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.064 0.002 0.052</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96 0.96 0.94 1</ambient>
+          <diffuse>0.96 0.96 0.94 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>@G1_SCENE@/materials/textures/labels/green_tea_bottle.png</albedo_map>
+              <roughness>0.85</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

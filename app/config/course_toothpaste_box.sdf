@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="course_toothpaste_box">
+    <static>false</static>
+    <pose>5.2 0.0845 0.7375 0 0 0</pose>
+    <link name="body">
+      <inertial>
+        <mass>0.14</mass>
+        <inertia>
+          <ixx>0.00007729</ixx>
+          <iyy>0.00042000</iyy>
+          <izz>0.00041329</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="graspable_body_collision">
+        <geometry>
+          <box>
+            <size>0.18 0.055 0.06</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="long_carton">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.178 0.053 0.058</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.91 0.95 0.96 1</ambient>
+          <diffuse>0.91 0.95 0.96 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="blue_side_stripe">
+        <pose>0 -0.028 -0.018 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.174 0.003 0.011</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.10 0.34 0.82 1</ambient>
+          <diffuse>0.10 0.34 0.82 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="crimp_end">
+        <pose>0.087 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.006 0.055 0.059</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.72 0.76 0.79 1</ambient>
+          <diffuse>0.72 0.76 0.79 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="printed_front_label">
+        <pose>0 -0.029 0.002 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.158 0.002 0.042</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96 0.96 0.94 1</ambient>
+          <diffuse>0.96 0.96 0.94 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>@G1_SCENE@/materials/textures/labels/toothpaste_box.png</albedo_map>
+              <roughness>0.85</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,31 @@
+{
+  "upstream": "HuaHungy/unitree_slam@080dcb3793ab9534a771bd6d4502e44ebea74c85",
+  "products": [
+    {"kind": "mineral_water", "name": "矿泉水", "source_item": "rack_A_placeholder_L1_f_1", "original": "good_rack_A_L1_f_1_mineral_water", "zone": "饮品乳品", "size": [0.084, 0.084, 0.205], "mass": 0.36, "x": [-3.55, -2.95]},
+    {"kind": "sparkling_water", "name": "气泡水", "source_item": "rack_A_placeholder_L1_f_2", "original": "good_rack_A_L1_f_2_sparkling_water", "zone": "饮品乳品", "size": [0.084, 0.084, 0.205], "mass": 0.36, "x": [-2.35, -1.75]},
+    {"kind": "green_tea_bottle", "name": "绿茶", "source_item": "rack_A_placeholder_L1_f_3", "original": "good_rack_A_L1_f_3_green_tea_bottle", "zone": "饮品乳品", "size": [0.084, 0.084, 0.205], "mass": 0.37, "x": [-1.15, -0.55]},
+    {"kind": "coffee_can", "name": "咖啡", "source_item": "rack_A_placeholder_L1_f_4", "original": "good_rack_A_L1_f_4_coffee_can", "zone": "饮品乳品", "size": [0.08, 0.08, 0.145], "mass": 0.27, "x": [0.05, 0.65]},
+    {"kind": "soda_can", "name": "易拉罐", "source_item": "rack_A_placeholder_L2_r_1", "original": "good_rack_A_L2_r_1_soda_can", "zone": "饮品乳品", "size": [0.08, 0.08, 0.125], "mass": 0.34, "x": [1.25, 1.85]},
+    {"kind": "milk_carton", "name": "盒装牛奶", "source_item": "rack_A_placeholder_L2_r_2", "original": "good_rack_A_L2_r_2_milk_carton", "zone": "饮品乳品", "size": [0.09, 0.08, 0.2], "mass": 0.32, "x": [6.15, 4.35]},
+    {"kind": "juice_box", "name": "盒装果汁", "source_item": "rack_A_placeholder_L2_r_3", "original": "good_rack_A_L2_r_3_juice_box", "zone": "饮品乳品", "size": [0.085, 0.08, 0.205], "mass": 0.23, "x": [5.25, 3.65]},
+    {"kind": "yogurt_cup", "name": "酸奶", "source_item": "rack_A_placeholder_L2_r_4", "original": "good_rack_A_L2_r_4_yogurt_cup", "zone": "饮品乳品", "size": [0.1, 0.1, 0.135], "mass": 0.19, "x": [2.45, 3.05]},
+    {"kind": "bread", "name": "面包", "source_item": "rack_B_placeholder_L1_f_1", "original": "good_rack_B_L1_f_1_bread", "zone": "烘焙零食", "size": [0.18, 0.11, 0.1], "mass": 0.24, "x": [-6.43, -6.07]},
+    {"kind": "biscuit_box", "name": "饼干盒", "source_item": "rack_B_placeholder_L1_f_2", "original": "good_rack_B_L1_f_2_biscuit_box", "zone": "烘焙零食", "size": [0.18, 0.065, 0.145], "mass": 0.27, "x": [-5.71, -5.35]},
+    {"kind": "snack_bag", "name": "零食袋", "source_item": "rack_B_placeholder_L1_f_3", "original": "good_rack_B_L1_f_3_snack_bag", "zone": "烘焙零食", "size": [0.15, 0.06, 0.185], "mass": 0.09, "x": [-4.99, -4.63]},
+    {"kind": "chocolate_bar", "name": "巧克力", "source_item": "rack_B_placeholder_L2_r_1", "original": "good_rack_B_L2_r_1_chocolate_bar", "zone": "烘焙零食", "size": [0.165, 0.045, 0.12], "mass": 0.09, "x": [-4.27, -3.91]},
+    {"kind": "cereal_box", "name": "早餐麦片", "source_item": "rack_B_placeholder_L2_r_2", "original": "good_rack_B_L2_r_2_cereal_box", "zone": "烘焙零食", "size": [0.165, 0.07, 0.205], "mass": 0.28, "x": [-3.55, -3.19]},
+    {"kind": "crackers_box", "name": "苏打饼干", "source_item": "rack_B_placeholder_L2_r_3", "original": "good_rack_B_L2_r_3_crackers_box", "zone": "烘焙零食", "size": [0.17, 0.065, 0.15], "mass": 0.23, "x": [-2.83, -2.47]},
+    {"kind": "tissue_pack", "name": "纸巾", "source_item": "rack_C_placeholder_L1_f_1", "original": "good_rack_C_L1_f_1_tissue_pack", "zone": "日化用品", "size": [0.188, 0.125, 0.14], "mass": 0.16, "x": [2.24, 2.61]},
+    {"kind": "detergent", "name": "洗涤剂", "source_item": "rack_C_placeholder_L1_f_2", "original": "good_rack_C_L1_f_2_detergent", "zone": "日化用品", "size": [0.17, 0.08, 0.205], "mass": 0.55, "x": [2.98, 3.35]},
+    {"kind": "hand_soap", "name": "洗手液", "source_item": "rack_C_placeholder_L1_f_3", "original": "good_rack_C_L1_f_3_hand_soap", "zone": "日化用品", "size": [0.1, 0.08, 0.2], "mass": 0.36, "x": [3.72, 4.09]},
+    {"kind": "shampoo", "name": "洗发水", "source_item": "rack_C_placeholder_L2_r_1", "original": "good_rack_C_L2_r_1_shampoo", "zone": "日化用品", "size": [0.105, 0.075, 0.205], "mass": 0.4, "x": [4.46, 4.83]},
+    {"kind": "toothpaste_box", "name": "牙膏", "source_item": "rack_C_placeholder_L2_r_2", "original": "good_rack_C_L2_r_2_toothpaste_box", "zone": "日化用品", "size": [0.18, 0.055, 0.06], "mass": 0.14, "x": [5.2, 5.57]},
+    {"kind": "dish_soap", "name": "洗洁精", "source_item": "rack_C_placeholder_L2_r_3", "original": "good_rack_C_L2_r_3_dish_soap", "zone": "日化用品", "size": [0.1, 0.08, 0.2], "mass": 0.37, "x": [5.94, 6.31]},
+    {"kind": "cup_noodles", "name": "泡面", "source_item": "rack_D_placeholder_L1_f_1", "original": "good_rack_D_L1_f_1_cup_noodles", "zone": "方便食品与粮油", "size": [0.158, 0.158, 0.145], "mass": 0.11, "x": [-6.28, -5.43]},
+    {"kind": "instant_rice", "name": "自热米饭", "source_item": "rack_D_placeholder_L1_f_2", "original": "good_rack_D_L1_f_2_instant_rice", "zone": "方便食品与粮油", "size": [0.165, 0.14, 0.11], "mass": 0.34, "x": [-4.58, -3.73]},
+    {"kind": "rice_bag", "name": "大米", "source_item": "rack_D_placeholder_L1_f_3", "original": "good_rack_D_L1_f_3_rice_bag", "zone": "方便食品与粮油", "size": [0.165, 0.095, 0.195], "mass": 0.54, "x": [-2.88, -2.03]},
+    {"kind": "canned_beans", "name": "罐装豆", "source_item": "rack_D_placeholder_L2_r_1", "original": "good_rack_D_L2_r_1_canned_beans", "zone": "方便食品与粮油", "size": [0.085, 0.085, 0.13], "mass": 0.38, "x": [-1.18, -0.33]},
+    {"kind": "soy_sauce", "name": "酱油", "source_item": "rack_D_placeholder_L2_r_2", "original": "good_rack_D_L2_r_2_soy_sauce", "zone": "方便食品与粮油", "size": [0.078, 0.078, 0.205], "mass": 0.39, "x": [0.52, 1.37]},
+    {"kind": "oatmeal_box", "name": "燕麦片", "source_item": "rack_D_placeholder_L2_r_3", "original": "good_rack_D_L2_r_3_oatmeal_box", "zone": "方便食品与粮油", "size": [0.165, 0.08, 0.19], "mass": 0.29, "x": [2.22, 3.07]}
+  ]
+}

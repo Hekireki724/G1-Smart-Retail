@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "initial_scene": "store_f1",
+  "speed_limits": {"outdoor": 1.0, "store_f1": 0.8, "store_f2": 0.8},
+  "scene_switch": "door_and_elevator_interaction",
+  "locomotion": "existing_29_joint_policy_physically_validated_fast_locomotion"
+}

@@ -1,0 +1,254 @@
+<?xml version='1.0' encoding='utf-8'?>
+<market layout="5cdffc71f1cc7316086658fc84b4aa104c7ca8f0773c889568831ca7625641dd" assets="210bb3112adf3eccc9ca6c706f14bc09641d44f8844397f1eade288ccb217e3c">
+  <part link="fixtures">
+    <retire>wall_rear__body__wall_rear_visual
+wall_west__body__wall_west_visual
+wall_east__body__wall_east_visual
+wall_front_left__body__wall_front_left_visual
+wall_front_right__body__wall_front_right_visual
+tile_x-11__body__tile_x-11_visual
+tile_x-10__body__tile_x-10_visual
+tile_x-9__body__tile_x-9_visual
+tile_x-8__body__tile_x-8_visual
+tile_x-7__body__tile_x-7_visual
+tile_x-6__body__tile_x-6_visual
+tile_x-5__body__tile_x-5_visual
+tile_x-4__body__tile_x-4_visual
+tile_x-3__body__tile_x-3_visual
+tile_x-2__body__tile_x-2_visual
+tile_x-1__body__tile_x-1_visual
+tile_x0__body__tile_x0_visual
+tile_x1__body__tile_x1_visual
+tile_x2__body__tile_x2_visual
+tile_x3__body__tile_x3_visual
+tile_x4__body__tile_x4_visual
+tile_x5__body__tile_x5_visual
+tile_x6__body__tile_x6_visual
+tile_x7__body__tile_x7_visual
+tile_x8__body__tile_x8_visual
+tile_x9__body__tile_x9_visual
+tile_x10__body__tile_x10_visual
+tile_x11__body__tile_x11_visual
+tile_y-9__body__tile_y-9_visual
+tile_y-8__body__tile_y-8_visual
+tile_y-7__body__tile_y-7_visual
+tile_y-6__body__tile_y-6_visual
+tile_y-5__body__tile_y-5_visual
+tile_y-4__body__tile_y-4_visual
+tile_y-3__body__tile_y-3_visual
+tile_y-2__body__tile_y-2_visual
+tile_y-1__body__tile_y-1_visual
+tile_y0__body__tile_y0_visual
+tile_y1__body__tile_y1_visual
+tile_y2__body__tile_y2_visual
+tile_y3__body__tile_y3_visual
+tile_y4__body__tile_y4_visual
+tile_y5__body__tile_y5_visual
+tile_y6__body__tile_y6_visual
+tile_y7__body__tile_y7_visual
+tile_y8__body__tile_y8_visual
+tile_y9__body__tile_y9_visual
+homeware_cabinet__body__homeware_cabinet_visual
+homeware_top__body__homeware_top_visual
+homeware_sign__body__homeware_sign_visual
+electronics_cabinet__body__electronics_cabinet_visual
+electronics_top__body__electronics_top_visual
+electronics_goods0__body__electronics_goods0_visual
+electronics_goods1__body__electronics_goods1_visual
+electronics_goods2__body__electronics_goods2_visual
+electronics_goods3__body__electronics_goods3_visual
+electronics_goods4__body__electronics_goods4_visual
+electronics_goods5__body__electronics_goods5_visual
+electronics_goods6__body__electronics_goods6_visual
+electronics_sign__body__electronics_sign_visual
+sports_cabinet__body__sports_cabinet_visual
+sports_top__body__sports_top_visual
+sports_goods0__body__sports_goods0_visual
+sports_goods1__body__sports_goods1_visual
+sports_goods2__body__sports_goods2_visual
+sports_goods3__body__sports_goods3_visual
+sports_goods4__body__sports_goods4_visual
+sports_goods5__body__sports_goods5_visual
+sports_goods6__body__sports_goods6_visual
+sports_sign__body__sports_sign_visual
+books_cabinet__body__books_cabinet_visual
+books_top__body__books_top_visual
+books_goods0__body__books_goods0_visual
+books_goods1__body__books_goods1_visual
+books_goods2__body__books_goods2_visual
+books_goods3__body__books_goods3_visual
+books_goods4__body__books_goods4_visual
+books_goods5__body__books_goods5_visual
+books_goods6__body__books_goods6_visual
+books_sign__body__books_sign_visual
+toys_cabinet__body__toys_cabinet_visual
+toys_top__body__toys_top_visual
+toys_goods0__body__toys_goods0_visual
+toys_goods1__body__toys_goods1_visual
+toys_goods2__body__toys_goods2_visual
+toys_goods3__body__toys_goods3_visual
+toys_goods4__body__toys_goods4_visual
+toys_goods5__body__toys_goods5_visual
+toys_goods6__body__toys_goods6_visual
+toys_sign__body__toys_sign_visual
+cafe_cabinet__body__cafe_cabinet_visual
+cafe_top__body__cafe_top_visual
+cafe_sign__body__cafe_sign_visual
+elevator_back__body__elevator_back_visual
+elevator_side__body__elevator_side_visual
+elevator_sign__body__elevator_sign_visual
+course_finish_store_f2
+course_finish_signs
+course_finish_cafe_table_top
+course_finish_cafe_table_base
+course_finish_cafe_0
+course_finish_cafe_stock_0
+course_finish_cafe_1
+course_finish_cafe_stock_1
+course_finish_cafe_2
+course_finish_cafe_stock_2
+course_finish_cafe_3
+course_finish_cafe_stock_3
+course_finish_cafe_4
+course_finish_cafe_stock_4
+course_finish_homeware_0
+course_finish_homeware_stock_0
+course_finish_homeware_1
+course_finish_homeware_stock_1
+course_finish_homeware_2
+course_finish_homeware_stock_2
+course_finish_homeware_3
+course_finish_homeware_stock_3
+course_finish_homeware_4
+course_finish_homeware_stock_4</retire>
+    <visual name="market_living_floor">
+      <geometry>
+        <mesh>
+          <uri>market_living_floor.obj</uri>
+        </mesh>
+      </geometry>
+      <material>
+        <ambient>1 1 1 1</ambient>
+        <diffuse>1 1 1 1</diffuse>
+        <pbr>
+          <metal>
+            <roughness>0.47</roughness>
+            <metalness>0.0</metalness>
+            <albedo_map>living_floor.jpg</albedo_map>
+          </metal>
+        </pbr>
+      </material>
+      <visibility_flags>4</visibility_flags>
+      <cast_shadows>false</cast_shadows>
+    </visual>
+    <visual name="market_living_canopy">
+      <geometry>
+        <mesh>
+          <uri>market_living_canopy.obj</uri>
+        </mesh>
+      </geometry>
+      <material>
+        <ambient>1 1 1 1</ambient>
+        <diffuse>1 1 1 1</diffuse>
+        <pbr>
+          <metal>
+            <roughness>0.85</roughness>
+            <metalness>0.0</metalness>
+            <albedo_map>living_ceiling.png</albedo_map>
+            <emissive_map>living_ceiling_light.png</emissive_map>
+          </metal>
+        </pbr>
+        <emissive>.38 .38 .38 1</emissive>
+      </material>
+      <visibility_flags>8</visibility_flags>
+      <cast_shadows>false</cast_shadows>
+    </visual>
+    <visual name="market_living_joinery">
+      <geometry>
+        <mesh>
+          <uri>market_living_joinery.obj</uri>
+        </mesh>
+      </geometry>
+      <material>
+        <ambient>1 1 1 1</ambient>
+        <diffuse>1 1 1 1</diffuse>
+        <pbr>
+          <metal>
+            <roughness>0.64</roughness>
+            <metalness>0.0</metalness>
+            <albedo_map>living_goods.png</albedo_map>
+          </metal>
+        </pbr>
+      </material>
+      <visibility_flags>4</visibility_flags>
+      <cast_shadows>false</cast_shadows>
+    </visual>
+    <visual name="market_living_fittings">
+      <geometry>
+        <mesh>
+          <uri>market_living_fittings.obj</uri>
+        </mesh>
+      </geometry>
+      <material>
+        <ambient>1 1 1 1</ambient>
+        <diffuse>1 1 1 1</diffuse>
+        <pbr>
+          <metal>
+            <roughness>0.32</roughness>
+            <metalness>0.46</metalness>
+            <albedo_map>living_goods.png</albedo_map>
+          </metal>
+        </pbr>
+      </material>
+      <visibility_flags>4</visibility_flags>
+      <cast_shadows>false</cast_shadows>
+    </visual>
+    <visual name="market_living_signage">
+      <geometry>
+        <mesh>
+          <uri>market_living_signage.obj</uri>
+        </mesh>
+      </geometry>
+      <material>
+        <ambient>1 1 1 1</ambient>
+        <diffuse>1 1 1 1</diffuse>
+        <pbr>
+          <metal>
+            <roughness>0.65</roughness>
+            <metalness>0.0</metalness>
+            <albedo_map>living_goods.png</albedo_map>
+            <emissive_map>living_goods.png</emissive_map>
+          </metal>
+        </pbr>
+        <emissive>.38 .38 .38 1</emissive>
+      </material>
+      <visibility_flags>4</visibility_flags>
+      <cast_shadows>false</cast_shadows>
+    </visual>
+    <visual name="market_living_lights">
+      <geometry>
+        <mesh>
+          <uri>market_living_lights.obj</uri>
+        </mesh>
+      </geometry>
+      <material>
+        <ambient>1 1 1 1</ambient>
+        <diffuse>1 1 1 1</diffuse>
+        <pbr>
+          <metal>
+            <roughness>0.76</roughness>
+            <metalness>0.0</metalness>
+            <albedo_map>living_led.png</albedo_map>
+            <emissive_map>living_led.png</emissive_map>
+          </metal>
+        </pbr>
+        <emissive>.38 .38 .38 1</emissive>
+      </material>
+      <visibility_flags>4</visibility_flags>
+      <cast_shadows>false</cast_shadows>
+    </visual>
+  </part>
+  <part link="floor">
+    <retire>floor__body__floor_visual</retire>
+  </part>
+</market>

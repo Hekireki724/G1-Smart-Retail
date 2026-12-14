@@ -1,0 +1,41 @@
+{
+  "assets": [
+    {
+      "file": "locomotion/policies/unitree_g1_29/policy.onnx",
+      "source": "https://raw.githubusercontent.com/unitreerobotics/unitree_rl_lab/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/deploy/robots/g1_29dof/config/policy/velocity/v0/exported/policy.onnx",
+      "revision": "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3",
+      "sha256": "610c27e463a8f666aa50a06346678c00b4df3859f10b54bcc1f817c28251406f"
+    },
+    {
+      "file": "locomotion/policies/unitree_g1_29/deploy.yaml",
+      "source": "https://raw.githubusercontent.com/unitreerobotics/unitree_rl_lab/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/deploy/robots/g1_29dof/config/policy/velocity/v0/params/deploy.yaml",
+      "revision": "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3",
+      "sha256": "64b04c0596a7010f39f8ac6e9ec46dc750141063cdcf2d42c83ecc444e57bc63"
+    },
+    {
+      "file": "locomotion/vendor/manager_term_cfg.h",
+      "source": "https://raw.githubusercontent.com/unitreerobotics/unitree_rl_lab/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/deploy/include/isaaclab/manager/manager_term_cfg.h",
+      "revision": "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3",
+      "sha256": "5c334bf97398acf8d940581f6a722490c248cd2d11f4875df5c29b79d946cd70"
+    },
+    {
+      "file": "locomotion/vendor/g1_29dof.xml",
+      "source": "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/g1/g1_29dof.xml",
+      "revision": "1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d",
+      "sha256": "423e28bd718b19f7a65cda539b6f794ddbb268b4b9bdbd85f4bd982b30729617"
+    },
+    {
+      "file": "locomotion/vendor/scene_29dof.xml",
+      "source": "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/unitree_robots/g1/scene_29dof.xml",
+      "revision": "1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d",
+      "sha256": "e254f11acce2ec6f6efa5bf9b15e288bbd0ca29aeeabb1e1d0fea92f65436bbf"
+    },
+    {
+      "file": "locomotion/vendor/unitree_mujoco_LICENSE",
+      "source": "https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d/LICENSE",
+      "revision": "1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d",
+      "sha256": "a5d73fc4aca9074e3e6fe0b1a0ba763cf9514b2249b7390ed20fe8d53630bf25"
+    }
+  ],
+  "policy_repository_license_note": "No root LICENSE exists at the pinned unitree_rl_lab revision; README license badge is not reproduced as a license grant. Original asset links retained."
+}

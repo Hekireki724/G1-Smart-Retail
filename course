@@ -1,0 +1,377 @@
+#!/usr/bin/python3
+"""Manage only the local course instance and the children bearing its launch identity."""
+import argparse
+import fcntl
+import json
+import logging
+import math
+from logging.handlers import RotatingFileHandler
+import os
+from pathlib import Path
+import signal
+import socket
+import subprocess
+import sys
+import time
+import threading
+import urllib.request
+import uuid
+
+ROOT = Path(__file__).resolve().parent
+if (ROOT / "tools/team/snapshot.json").is_file():
+    raise SystemExit("Use tools/readonly/replay.py for the sample or configure a separate instance.")
+RUN = ROOT / '.run'
+APP = ROOT / 'app'
+INSTANCE = RUN / 'instance.json'
+CLIENT = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+PORTS = (9280, 9281, 9283, 19381)
+COMMANDS = {
+    'stack': ['bash', str(APP / 'scripts/start_b.sh')],
+    'web': ['bash', '-c', 'source "$1"; exec python -B "$2"', 'web',
+            str(APP / 'scripts/use_b.sh'), str(APP / 'web/g1_live_view.py')],
+}
+
+
+def members(token, key='G1_COURSE_INSTANCE'):
+    marker = (key + '=' + token).encode()
+    result = []
+    for path in Path('/proc').glob('[0-9]*'):
+        try:
+            if path.stat().st_uid == os.getuid() and marker in (path / 'environ').read_bytes().split(b'\0'):
+                result.append(int(path.name))
+        except (OSError, ValueError):
+            continue
+    return result
+
+
+def probe(web=True, *, startup=False):
+    res = {}
+    for name, port, route in [('api', 9280, '/health'), ('observer', 9281, '/frame.jpg'),
+                              ('media', 9283, '/rtc/status'), ('web', 19381, '/')]:
+        if name == 'web' and not web:
+            continue
+        try:
+            with CLIENT.open(f'http://127.0.0.1:{port}{route}', timeout=2) as response:
+                if name == 'observer':
+                    image = response.read()
+                    ready = image.startswith(b'\xff\xd8') and image.endswith(b'\xff\xd9')
+                    with CLIENT.open(f'http://127.0.0.1:{port}/head.jpg', timeout=2) as head:
+                        head_image = head.read()
+                        ready = ready and head_image.startswith(b'\xff\xd8') and head_image.endswith(b'\xff\xd9')
+                elif name == 'api':
+                    ready = json.load(response).get('robot') in ('unitree_g1_29dof_joint_policy','unitree_g1_locked_joint_planar_proxy')
+                elif name == 'media':
+                    age = json.load(response).get('age_s')
+                    ready = age is not None and age < 10
+                else:
+                    ready = response.status == 200
+                res[name] = ready
+        except (OSError, ValueError):
+            res[name] = False
+    state = APP / 'runtime/locomotion/logs/state.json'
+    try:
+        state_data = json.loads(state.read_text())
+        fresh = time.time() - state.stat().st_mtime < 5
+        res['walking'] = fresh and not state_data['fault']
+        res['rear_lidar'] = fresh and state_data.get('rear_scan_valid') is True
+    except (OSError, ValueError, KeyError):
+        res['walking'] = res['rear_lidar'] = False
+    if web or startup:
+        try:
+            with CLIENT.open('http://127.0.0.1:9280/course/state', timeout=2) as response:
+                course_state = json.load(response)
+            arm = course_state['arm']
+            joints = arm['joints']
+            left = [j for j in joints if j.startswith('left_')]
+            right = [j for j in joints if j.startswith('right_')]
+            res['arms'] = bool(arm['available'] and len(left) == len(right) == 7
+                               and all(math.isfinite(v) for v in joints.values()))
+            position = arm.get('product_position')
+            res['product'] = (isinstance(position, list) and len(position) == 3 and
+                              all(isinstance(v, (float,int)) and math.isfinite(v) for v in position))
+            if course_state['scene_id'] != course_state.get('product_scene','store_f1') and not startup:
+                # Unloaded floors deliberately have no physical milk entity.
+                res.pop('product')
+        except (OSError, TypeError, ValueError, KeyError):
+            res.update(arms=False, product=False)
+    return res
+
+
+def supervise(component):
+    log = logging.getLogger(component)
+    log.setLevel(logging.INFO)
+    handler = RotatingFileHandler(RUN / (component + '.log'), maxBytes=4*1024*1024, backupCount=2)
+    log.addHandler(handler)
+    def launch(mode=None):
+        env = os.environ.copy()
+        tag = uuid.uuid4().hex
+        if component == 'stack':
+            env.update(G1_STACK_GENERATION=tag, G1_MOTION_MODE=mode)
+        child = subprocess.Popen(COMMANDS[component], cwd=ROOT, env=env,
+                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        def collect():
+            with child.stdout:
+                for line in child.stdout:
+                    log.info(line.decode(errors='replace').rstrip())
+        threading.Thread(target=collect, daemon=True).start()
+        return child, tag
+
+    if component != 'stack':
+        return launch()[0].wait()
+
+    sys.path.insert(0, str(APP))
+    from codex_g1.motion_operations import pending_switch, write_switch
+    selected = RUN / 'motion_mode'
+    mode = selected.read_text().strip() if selected.exists() else 'articulated'
+    if mode not in ('locked', 'articulated'):
+        raise RuntimeError('未知课程启动模式')
+    child, tag = launch(mode)
+
+    def stop_generation():
+        stop_members(tag, 'G1_STACK_GENERATION')
+        child.wait(timeout=5)
+
+    def await_mode(expected):
+        end = time.monotonic() + 145
+        while time.monotonic() < end and child.poll() is None:
+            time.sleep(1)
+            if not all(probe(web=read_instance().get("web", False), startup=True).values()):
+                continue
+            data = json.loads((APP/'runtime/locomotion/logs/state.json').read_text())
+            if data.get('motion_mode') == expected:
+                return
+        raise RuntimeError('未收到新控制器、传感器和步态的就绪反馈')
+
+    while child.poll() is None:
+        time.sleep(.25)
+        request = pending_switch(APP)
+        if not request or request['status'] != 'running':
+            continue
+        target = request['operation']
+        if target not in ('articulated','locked'):
+            raise RuntimeError('无效的课程运动模式')
+        try:
+            stop_generation()
+            child, tag = launch(target)
+            await_mode(target)
+            tmp = selected.with_suffix('.tmp')
+            tmp.write_text(target)
+            tmp.replace(selected)
+            mode = target
+            request.update(status='success', busy=False, mode=mode)
+        except Exception as exc:
+            log.exception('mode switch failed')
+            request.update(status='failed', error=str(exc), busy=False, mode=None)
+            try:
+                stop_generation()
+                child, tag = launch(mode)
+                await_mode(mode)
+                request.update(mode=mode, error=str(exc)+'，已恢复原模式')
+            except Exception as rollback:
+                request['error'] += '，恢复原模式失败：'+str(rollback)
+        write_switch(APP, request)
+    return child.wait()
+
+
+def namespaces():
+    return [os.readlink('/proc/self/ns/' + name) for name in ('pid','net')]
+
+
+def read_instance():
+    if not INSTANCE.exists():
+        return {}
+    instance = json.loads(INSTANCE.read_text())
+    current = namespaces()
+    if instance.get('namespaces') is None:
+        if not members(instance['token']):
+            raise RuntimeError('请在启动课程实例的宿主机终端执行本命令。')
+        # Upgrade records from an already running previous launcher.
+        instance['namespaces'] = current
+        tmp = INSTANCE.with_suffix('.tmp')
+        tmp.write_text(json.dumps(instance))
+        tmp.replace(INSTANCE)
+    if instance['namespaces'] != current:
+        raise RuntimeError('当前进程或网络命名空间与课程实例不匹配，请在原宿主机终端操作。')
+    return instance
+
+
+def stop():
+    instance = read_instance()
+    if not instance:
+        return
+    token = instance['token']
+    stop_members(token, 'G1_COURSE_INSTANCE')
+    (RUN / ('session-' + token + '.lock')).unlink(missing_ok=True)
+    INSTANCE.unlink(missing_ok=True)
+    print('课程实例已停止')
+
+
+def stop_members(token, key):
+    for sig, deadline in [(signal.SIGINT, 6), (signal.SIGTERM, 4), (signal.SIGKILL, 2)]:
+        for pid in members(token, key):
+            try:
+                pidfd = os.pidfd_open(pid)
+            except ProcessLookupError:
+                continue
+            try:
+                expected = (key + '=' + token).encode()
+                environ = Path('/proc',str(pid),'environ').read_bytes()
+                if expected in environ.split(b'\0'):
+                    signal.pidfd_send_signal(pidfd, sig)
+            except (FileNotFoundError, ProcessLookupError):
+                pass
+            finally:
+                os.close(pidfd)
+        end = time.monotonic() + deadline
+        while time.monotonic() < end:
+            if not members(token, key):
+                return
+            time.sleep(.3)
+    if members(token, key):
+        raise RuntimeError('无法停止所有课程实例进程，请检查 .run 记录')
+
+
+def start(stack_only, *, keep_session=False):
+    previous = read_instance()
+    running = bool(previous and members(previous['token']))
+    if keep_session and running:
+        with CLIENT.open('http://127.0.0.1:9280/course/state', timeout=4) as response:
+            status = json.load(response)
+        if status.get('busy') or status.get('motion',{}).get('busy'):
+            raise RuntimeError('课程正在执行任务，无法重新加载')
+        stack_only = not previous['web']
+        # The SSH leases belong to the instance token and their open lock file.
+        # Keep both while replacing just the course-tagged subprocesses.
+        stop_members(previous['token'], 'G1_COURSE_INSTANCE')
+        running = False
+    if running and (previous['web'] or stack_only):
+        ready = probe(previous['web'])
+        print(json.dumps(ready))
+        return 0 if all(ready.values()) else 1
+    adding_web = running
+    ports = [19381] if adding_web else [p for p in PORTS if not stack_only or p != 19381]
+    for port in ports:
+        with socket.socket() as tcp:
+            tcp.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+            tcp.bind(('127.0.0.1',port))
+    token = previous['token'] if adding_web or (keep_session and previous) else uuid.uuid4().hex
+    instance = {**(previous if keep_session else {}), 'token':token, 'web':not stack_only, 'namespaces':namespaces()}
+    tmp = INSTANCE.with_suffix('.tmp')
+    tmp.write_text(json.dumps(instance))
+    tmp.replace(INSTANCE)
+    try:
+        components = ['web'] if adding_web else ['stack'] if stack_only else ['stack', 'web']
+        for name in components:
+            subprocess.Popen([sys.executable, __file__, '_supervise', name], cwd=ROOT,
+                             env=dict(os.environ,G1_COURSE_INSTANCE=token),
+                             start_new_session=True, stdin=subprocess.DEVNULL,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        end = time.monotonic() + 150
+        while time.monotonic() < end:
+            time.sleep(2)
+            ready = probe(instance['web'], startup=not adding_web)
+            if all(ready.values()):
+                print(json.dumps(ready))
+                return 0
+            if not members(token):
+                break
+        raise RuntimeError('启动未就绪，请检查 .run/stack.log 和 .run/web.log')
+    except BaseException:
+        if not adding_web:
+            stop()
+        raise
+
+
+def session():
+    """Keep a session-started stack alive until its last SSH client leaves."""
+    closing = False
+    waiting = False
+    def disconnected(signum, frame):
+        nonlocal closing
+        closing = True
+        if waiting:
+            raise SystemExit(0)
+
+    for sig in (signal.SIGHUP, signal.SIGINT, signal.SIGTERM):
+        signal.signal(sig, disconnected)
+    lease = None
+    token = None
+    with (RUN/'management.lock').open('a') as management:
+        try:
+            fcntl.flock(management, fcntl.LOCK_EX)
+            prior = read_instance()
+            if closing:
+                return 0
+            already_running = bool(prior and members(prior['token']))
+            if start(False):
+                return 1
+            token = read_instance()['token']
+            path = RUN / ('session-' + token + '.lock')
+            if not already_running or path.exists():
+                lease = path.open('a')
+                fcntl.flock(lease, fcntl.LOCK_SH)
+            fcntl.flock(management, fcntl.LOCK_UN)
+            print('G1 ready. Keep this window open. Press Enter to disconnect.', flush=True)
+            print('The last session stops the simulator.' if lease else
+                  'Attached to a separately started simulator. Its owner controls shutdown.', flush=True)
+            waiting = True
+            if not closing:
+                sys.stdin.readline()
+        finally:
+            for sig in (signal.SIGHUP, signal.SIGINT, signal.SIGTERM):
+                signal.signal(sig, signal.SIG_IGN)
+            if lease:
+                fcntl.flock(management, fcntl.LOCK_EX)
+                try:
+                    fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    pass  # Another SSH session is still displaying this instance.
+                else:
+                    if read_instance().get('token') == token:
+                        stop()
+                finally:
+                    lease.close()
+    return 0
+
+
+def main():
+    os.umask(0o077)
+    RUN.mkdir(exist_ok=True)
+    if len(sys.argv) == 3 and sys.argv[1] == '_supervise':
+        return supervise(sys.argv[2])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action',choices=['start','session','stop','recover','reload','status'])
+    parser.add_argument('--stack-only',action='store_true',help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if args.action == 'session':
+        return session()
+    with (RUN/'management.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if args.action == 'status':
+            inst = read_instance()
+            active = bool(inst and members(inst['token']))
+            checks = probe(inst['web']) if active else {}
+            mode = None
+            if active:
+                try:
+                    with CLIENT.open('http://127.0.0.1:9280/course/state', timeout=2) as response:
+                        mode = json.load(response)['motion']['mode']
+                except (OSError, ValueError, KeyError):
+                    pass
+            print(json.dumps(dict(running=active, motion_mode=mode, checks=checks),ensure_ascii=False))
+            return 0 if active and all(checks.values()) else 1
+        if args.action == 'reload':
+            return start(args.stack_only, keep_session=True)
+        if args.action in ('stop','recover'):
+            stop()
+        if args.action in ('start','recover'):
+            return start(args.stack_only)
+    return 0
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (RuntimeError,OSError) as exc:
+        print(exc,file=sys.stderr)
+        sys.exit(1)

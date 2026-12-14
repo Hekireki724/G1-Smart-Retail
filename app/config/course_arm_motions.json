@@ -1,0 +1,95 @@
+{
+  "home": {
+    "joint_names": [
+      "left_shoulder_pitch_joint",
+      "left_shoulder_roll_joint",
+      "left_shoulder_yaw_joint",
+      "left_elbow_joint",
+      "left_wrist_roll_joint",
+      "right_shoulder_pitch_joint",
+      "right_shoulder_roll_joint",
+      "right_shoulder_yaw_joint",
+      "right_elbow_joint",
+      "right_wrist_roll_joint"
+    ],
+    "points": [
+      {
+        "positions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "time_from_start": 4.0
+      }
+    ]
+  },
+  "symmetric_raise": {
+    "joint_names": [
+      "left_shoulder_pitch_joint",
+      "left_shoulder_roll_joint",
+      "left_shoulder_yaw_joint",
+      "left_elbow_joint",
+      "left_wrist_roll_joint",
+      "right_shoulder_pitch_joint",
+      "right_shoulder_roll_joint",
+      "right_shoulder_yaw_joint",
+      "right_elbow_joint",
+      "right_wrist_roll_joint"
+    ],
+    "points": [
+      {
+        "positions": [
+          -0.65,
+          0.25,
+          0.0,
+          0.65,
+          0.0,
+          -0.65,
+          -0.25,
+          0.0,
+          0.65,
+          0.0
+        ],
+        "time_from_start": 4.0
+      }
+    ]
+  },
+  "wrist_scan": {
+    "joint_names": [
+      "left_shoulder_pitch_joint",
+      "left_shoulder_roll_joint",
+      "left_shoulder_yaw_joint",
+      "left_elbow_joint",
+      "left_wrist_roll_joint",
+      "right_shoulder_pitch_joint",
+      "right_shoulder_roll_joint",
+      "right_shoulder_yaw_joint",
+      "right_elbow_joint",
+      "right_wrist_roll_joint"
+    ],
+    "points": [
+      {
+        "positions": [
+          0.0,
+          0.0,
+          0.0,
+          0.2,
+          0.6,
+          0.0,
+          0.0,
+          0.0,
+          0.2,
+          -0.6
+        ],
+        "time_from_start": 4.0
+      }
+    ]
+  }
+}

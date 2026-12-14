@@ -1,0 +1,263 @@
+{
+  "schema_version": 2,
+  "scene_id": "store_f2",
+  "scene_name": "邻里超市 · 2F 生活与休闲",
+  "map_version": "ea096223782a4f20",
+  "world_name": "classroom",
+  "bounds_m": {
+    "min_x": -12,
+    "max_x": 12,
+    "min_y": -10,
+    "max_y": 10
+  },
+  "resolution_m": 0.1,
+  "robot": {
+    "radius_m": 0.26,
+    "safety_margin_m": 0.04,
+    "required_clearance_m": 0.3,
+    "execution_backend": "joint_policy"
+  },
+  "counter": {
+    "position": [
+      0,
+      0
+    ]
+  },
+  "racks": {},
+  "spawn": [
+    0,
+    -8,
+    1.5707963267948966
+  ],
+  "camera": {
+    "az": -1.5707963267948966,
+    "el": 1.12,
+    "radius": 25,
+    "target": [
+      0,
+      0,
+      0
+    ]
+  },
+  "source_sdf": "@G1_PROJECT@/app/runtime/district/scenes/store_f2/geometry.sdf",
+  "portals": [
+    {
+      "portal_id": "elevator_down",
+      "name": "2楼电梯",
+      "position": [
+        9,
+        -7.3
+      ],
+      "target_scene": "store_f1",
+      "arrival": [
+        8.7,
+        -7.3,
+        3.141592653589793
+      ],
+      "radius": 1.05
+    }
+  ],
+  "npcs": [
+    {
+      "id": "shopper_2",
+      "route": [
+        [
+          -8,
+          -5.6
+        ],
+        [
+          -4,
+          -5.8
+        ],
+        [
+          1.4,
+          -6
+        ],
+        [
+          2,
+          -4.55
+        ],
+        [
+          -1,
+          -4.2
+        ],
+        [
+          -7.4,
+          -4.3
+        ],
+        [
+          -8.7,
+          -4.9
+        ]
+      ],
+      "speed": 0.45,
+      "phase": 3.2,
+      "dwell": 2.1,
+      "loop": true
+    },
+    {
+      "id": "aisle_2",
+      "route": [
+        [
+          -8.6,
+          -1.2
+        ],
+        [
+          -2,
+          -1.35
+        ],
+        [
+          2,
+          -0.85
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7.3,
+          1.25
+        ],
+        [
+          2,
+          1.55
+        ],
+        [
+          -3,
+          1.15
+        ],
+        [
+          -8.45,
+          0.65
+        ]
+      ],
+      "speed": 0.54,
+      "phase": 4.6,
+      "dwell": 1.9,
+      "loop": true
+    },
+    {
+      "id": "homeware_browser",
+      "route": [
+        [
+          -10.05,
+          2.1
+        ],
+        [
+          -9.55,
+          2.1
+        ],
+        [
+          -9.25,
+          3.6
+        ],
+        [
+          -8.4,
+          4.45
+        ],
+        [
+          -3.6,
+          4.5
+        ],
+        [
+          -2.8,
+          5.7
+        ],
+        [
+          -5.1,
+          6.15
+        ],
+        [
+          -9.8,
+          5.7
+        ],
+        [
+          -10.5,
+          4.4
+        ]
+      ],
+      "speed": 0.39,
+      "phase": 1.2,
+      "dwell": 4.0,
+      "loop": true
+    },
+    {
+      "id": "sports_browser",
+      "route": [
+        [
+          0.25,
+          4.7
+        ],
+        [
+          3.3,
+          4.4
+        ],
+        [
+          7,
+          4.6
+        ],
+        [
+          9.5,
+          5.7
+        ],
+        [
+          8.4,
+          6.4
+        ],
+        [
+          4.2,
+          6.05
+        ],
+        [
+          1.05,
+          5.95
+        ]
+      ],
+      "speed": 0.46,
+      "phase": 4.3,
+      "dwell": 2.6,
+      "loop": true
+    },
+    {
+      "id": "cafe_visitor",
+      "route": [
+        [
+          3.8,
+          -6.2
+        ],
+        [
+          4.35,
+          -4.1
+        ],
+        [
+          4.2,
+          -2.65
+        ],
+        [
+          3.55,
+          -1.95
+        ],
+        [
+          3,
+          -2.45
+        ],
+        [
+          2.85,
+          -4.4
+        ],
+        [
+          2.85,
+          -5.85
+        ]
+      ],
+      "speed": 0.48,
+      "phase": 0.8,
+      "dwell": 2.9,
+      "loop": true
+    }
+  ],
+  "semantics": {
+    "scene": "邻里超市 · 2F 生活与休闲",
+    "floor": 2
+  }
+}

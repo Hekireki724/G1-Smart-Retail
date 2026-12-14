@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="course_bread">
+    <static>false</static>
+    <pose>-6.43 0.112 0.7575 0 0 0</pose>
+    <link name="body">
+      <inertial>
+        <mass>0.24</mass>
+        <inertia>
+          <ixx>0.00044200</ixx>
+          <iyy>0.00084800</iyy>
+          <izz>0.00089000</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="graspable_body_collision">
+        <geometry>
+          <box>
+            <size>0.18 0.11 0.1</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="loaf">
+        <pose>0 0 -0.005 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.168 0.102 0.084</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.72 0.39 0.16 1</ambient>
+          <diffuse>0.72 0.39 0.16 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="raised_slice_0">
+        <pose>-0.051 0 0.033 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.045 0.098 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.84 0.54 0.25 1</ambient>
+          <diffuse>0.84 0.54 0.25 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="raised_slice_1">
+        <pose>0 0 0.033 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.045 0.098 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.84 0.54 0.25 1</ambient>
+          <diffuse>0.84 0.54 0.25 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="raised_slice_2">
+        <pose>0.051 0 0.033 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.045 0.098 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.84 0.54 0.25 1</ambient>
+          <diffuse>0.84 0.54 0.25 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="slice_mark_0">
+        <pose>-0.047 -0.053 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.009 0.003 0.07</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.92 0.70 0.37 1</ambient>
+          <diffuse>0.92 0.70 0.37 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="slice_mark_1">
+        <pose>0 -0.053 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.009 0.003 0.07</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.92 0.70 0.37 1</ambient>
+          <diffuse>0.92 0.70 0.37 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="slice_mark_2">
+        <pose>0.047 -0.053 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.009 0.003 0.07</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.92 0.70 0.37 1</ambient>
+          <diffuse>0.92 0.70 0.37 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="wrapper_band">
+        <pose>0 0 0.045 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.177 0.109 0.01</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96 0.81 0.42 1</ambient>
+          <diffuse>0.96 0.81 0.42 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="wrapper_neck">
+        <pose>0.078 0 0.016 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.009 0.07 0.026</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.90 0.84 0.66 0.7</ambient>
+          <diffuse>0.90 0.84 0.66 0.7</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="bag_clip">
+        <pose>0.084 0 0.016 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.004 0.028 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.19 0.46 0.71 1</ambient>
+          <diffuse>0.19 0.46 0.71 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="printed_front_label">
+        <pose>0 -0.056 -0.006 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.151 0.002 0.056</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96 0.96 0.94 1</ambient>
+          <diffuse>0.96 0.96 0.94 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>@G1_SCENE@/materials/textures/labels/bread.png</albedo_map>
+              <roughness>0.85</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="course_dish_soap">
+    <static>false</static>
+    <pose>5.94 0.097 0.8075 0 0 0</pose>
+    <link name="body">
+      <inertial>
+        <mass>0.37</mass>
+        <inertia>
+          <ixx>0.00143067</ixx>
+          <iyy>0.00154167</iyy>
+          <izz>0.00050567</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="graspable_body_collision">
+        <geometry>
+          <box>
+            <size>0.1 0.08 0.2</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="bottle_body">
+        <pose>0 0 -0.014 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.088 0.07 0.157</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.35 0.71 0.48 1</ambient>
+          <diffuse>0.35 0.71 0.48 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="rounded_shoulder">
+        <pose>0 0 0.068 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.033</radius>
+            <length>0.026</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.35 0.71 0.48 1</ambient>
+          <diffuse>0.35 0.71 0.48 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="flip_cap">
+        <pose>0 0 0.095 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.025</radius>
+            <length>0.018</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.11 0.52 0.28 1</ambient>
+          <diffuse>0.11 0.52 0.28 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="cap_hinge">
+        <pose>0.018 0 0.097 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.009 0.025 0.011</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96 0.96 0.94 1</ambient>
+          <diffuse>0.96 0.96 0.94 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="moulded_bottle_base">
+        <pose>0 0 -0.095 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.085 0.066 0.009</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.23 0.31 0.35 0.35</ambient>
+          <diffuse>0.23 0.31 0.35 0.35</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+        </material>
+      </visual>
+      <visual name="printed_front_label">
+        <pose>0 -0.037 -0.015 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.079 0.002 0.103</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96 0.96 0.94 1</ambient>
+          <diffuse>0.96 0.96 0.94 1</diffuse>
+          <specular>0.16 0.16 0.16 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>@G1_SCENE@/materials/textures/labels/dish_soap.png</albedo_map>
+              <roughness>0.85</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

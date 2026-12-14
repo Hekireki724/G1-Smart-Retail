@@ -63,7 +63,7 @@ class ProductVisionTests(unittest.TestCase):
                 np.testing.assert_allclose(found[0]['center_camera_m'],expected,atol=.012)
 
     def test_real_camera_sample_and_same_frame_annotation(self):
-        sample=ROOT.parent/'evidence/shop-vision/course_detergent.jpg'
+        sample=ROOT/'tests/samples/course_detergent.jpg'
         image=cv2.cvtColor(cv2.imread(str(sample)),cv2.COLOR_BGR2RGB)
         matches=self.detector.detect(image,selected='course_detergent')
         self.assertEqual(len(matches),1)
@@ -77,7 +77,7 @@ class ProductVisionTests(unittest.TestCase):
         frames = GazeboFrames(92, economy_width=480)
         frames.overlay = HeadOverlay(STOCK)
         frames.overlay.annotate = Mock(wraps=frames.overlay.annotate)
-        sample = ROOT.parent/'evidence/shop-vision/course_detergent.jpg'
+        sample = ROOT/'tests/samples/course_detergent.jpg'
         raw = cv2.cvtColor(cv2.imread(str(sample)), cv2.COLOR_BGR2RGB)
         h,w = raw.shape[:2]
         def put(frame, n):
@@ -138,7 +138,7 @@ class ProductVisionTests(unittest.TestCase):
         from camera_frames import GazeboFrames
         frames=GazeboFrames(91,economy_width=480)
         frames.overlay=Mock(wraps=HeadOverlay(STOCK))
-        source=cv2.imread(str(ROOT.parent/'evidence/shop-vision/course_detergent.jpg'))
+        source=cv2.imread(str(ROOT/'tests/samples/course_detergent.jpg'))
         rgb=cv2.cvtColor(source,cv2.COLOR_BGR2RGB)
         def put(image,ns):
             h,w=image.shape[:2]

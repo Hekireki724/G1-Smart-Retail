@@ -1,0 +1,11 @@
+{
+  "id": "623d7c4e35a9439c81854fe6a07c5d08",
+  "mode": "fetch",
+  "product": "course_milk",
+  "destination": "course_delivery",
+  "action": null,
+  "status": "success",
+  "stage": "placed",
+  "scene_id": "store_f1",
+  "collision_events": 0
+}

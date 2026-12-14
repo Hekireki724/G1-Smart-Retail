@@ -1,0 +1,344 @@
+{
+  "repo": "HuaHungy/unitree_slam",
+  "commit": "080dcb3793ab9534a771bd6d4502e44ebea74c85",
+  "products": [
+    {
+      "name": "good_rack_A_L1_f_1_mineral_water",
+      "sku": "mineral_water",
+      "source_item": "rack_A_placeholder_L1_f_1",
+      "zone": "饮品乳品",
+      "size": [
+        0.084,
+        0.084,
+        0.205
+      ],
+      "mass": 0.36,
+      "label": "矿泉水"
+    },
+    {
+      "name": "good_rack_A_L1_f_2_sparkling_water",
+      "sku": "sparkling_water",
+      "source_item": "rack_A_placeholder_L1_f_2",
+      "zone": "饮品乳品",
+      "size": [
+        0.084,
+        0.084,
+        0.205
+      ],
+      "mass": 0.36,
+      "label": "气泡水"
+    },
+    {
+      "name": "good_rack_A_L1_f_3_green_tea_bottle",
+      "sku": "green_tea_bottle",
+      "source_item": "rack_A_placeholder_L1_f_3",
+      "zone": "饮品乳品",
+      "size": [
+        0.084,
+        0.084,
+        0.205
+      ],
+      "mass": 0.37,
+      "label": "绿茶"
+    },
+    {
+      "name": "good_rack_A_L1_f_4_coffee_can",
+      "sku": "coffee_can",
+      "source_item": "rack_A_placeholder_L1_f_4",
+      "zone": "饮品乳品",
+      "size": [
+        0.08,
+        0.08,
+        0.145
+      ],
+      "mass": 0.27,
+      "label": "咖啡"
+    },
+    {
+      "name": "good_rack_A_L2_r_1_soda_can",
+      "sku": "soda_can",
+      "source_item": "rack_A_placeholder_L2_r_1",
+      "zone": "饮品乳品",
+      "size": [
+        0.08,
+        0.08,
+        0.125
+      ],
+      "mass": 0.34,
+      "label": "易拉罐"
+    },
+    {
+      "name": "good_rack_A_L2_r_2_milk_carton",
+      "sku": "milk_carton",
+      "source_item": "rack_A_placeholder_L2_r_2",
+      "zone": "饮品乳品",
+      "size": [
+        0.09,
+        0.08,
+        0.2
+      ],
+      "mass": 0.32,
+      "label": "牛奶盒"
+    },
+    {
+      "name": "good_rack_A_L2_r_3_juice_box",
+      "sku": "juice_box",
+      "source_item": "rack_A_placeholder_L2_r_3",
+      "zone": "饮品乳品",
+      "size": [
+        0.085,
+        0.08,
+        0.205
+      ],
+      "mass": 0.23,
+      "label": "果汁盒"
+    },
+    {
+      "name": "good_rack_A_L2_r_4_yogurt_cup",
+      "sku": "yogurt_cup",
+      "source_item": "rack_A_placeholder_L2_r_4",
+      "zone": "饮品乳品",
+      "size": [
+        0.1,
+        0.1,
+        0.135
+      ],
+      "mass": 0.19,
+      "label": "酸奶"
+    },
+    {
+      "name": "good_rack_B_L1_f_1_bread",
+      "sku": "bread",
+      "source_item": "rack_B_placeholder_L1_f_1",
+      "zone": "烘焙零食",
+      "size": [
+        0.18,
+        0.11,
+        0.1
+      ],
+      "mass": 0.24,
+      "label": "面包"
+    },
+    {
+      "name": "good_rack_B_L1_f_2_biscuit_box",
+      "sku": "biscuit_box",
+      "source_item": "rack_B_placeholder_L1_f_2",
+      "zone": "烘焙零食",
+      "size": [
+        0.18,
+        0.065,
+        0.145
+      ],
+      "mass": 0.27,
+      "label": "饼干盒"
+    },
+    {
+      "name": "good_rack_B_L1_f_3_snack_bag",
+      "sku": "snack_bag",
+      "source_item": "rack_B_placeholder_L1_f_3",
+      "zone": "烘焙零食",
+      "size": [
+        0.15,
+        0.06,
+        0.185
+      ],
+      "mass": 0.09,
+      "label": "零食袋"
+    },
+    {
+      "name": "good_rack_B_L2_r_1_chocolate_bar",
+      "sku": "chocolate_bar",
+      "source_item": "rack_B_placeholder_L2_r_1",
+      "zone": "烘焙零食",
+      "size": [
+        0.165,
+        0.045,
+        0.12
+      ],
+      "mass": 0.09,
+      "label": "巧克力"
+    },
+    {
+      "name": "good_rack_B_L2_r_2_cereal_box",
+      "sku": "cereal_box",
+      "source_item": "rack_B_placeholder_L2_r_2",
+      "zone": "烘焙零食",
+      "size": [
+        0.165,
+        0.07,
+        0.205
+      ],
+      "mass": 0.28,
+      "label": "早餐麦片"
+    },
+    {
+      "name": "good_rack_B_L2_r_3_crackers_box",
+      "sku": "crackers_box",
+      "source_item": "rack_B_placeholder_L2_r_3",
+      "zone": "烘焙零食",
+      "size": [
+        0.17,
+        0.065,
+        0.15
+      ],
+      "mass": 0.23,
+      "label": "苏打饼干"
+    },
+    {
+      "name": "good_rack_C_L1_f_1_tissue_pack",
+      "sku": "tissue_pack",
+      "source_item": "rack_C_placeholder_L1_f_1",
+      "zone": "日化用品",
+      "size": [
+        0.188,
+        0.125,
+        0.14
+      ],
+      "mass": 0.16,
+      "label": "纸巾"
+    },
+    {
+      "name": "good_rack_C_L1_f_2_detergent",
+      "sku": "detergent",
+      "source_item": "rack_C_placeholder_L1_f_2",
+      "zone": "日化用品",
+      "size": [
+        0.17,
+        0.08,
+        0.205
+      ],
+      "mass": 0.55,
+      "label": "洗涤剂"
+    },
+    {
+      "name": "good_rack_C_L1_f_3_hand_soap",
+      "sku": "hand_soap",
+      "source_item": "rack_C_placeholder_L1_f_3",
+      "zone": "日化用品",
+      "size": [
+        0.1,
+        0.08,
+        0.2
+      ],
+      "mass": 0.36,
+      "label": "洗手液"
+    },
+    {
+      "name": "good_rack_C_L2_r_1_shampoo",
+      "sku": "shampoo",
+      "source_item": "rack_C_placeholder_L2_r_1",
+      "zone": "日化用品",
+      "size": [
+        0.105,
+        0.075,
+        0.205
+      ],
+      "mass": 0.4,
+      "label": "洗发水"
+    },
+    {
+      "name": "good_rack_C_L2_r_2_toothpaste_box",
+      "sku": "toothpaste_box",
+      "source_item": "rack_C_placeholder_L2_r_2",
+      "zone": "日化用品",
+      "size": [
+        0.18,
+        0.055,
+        0.06
+      ],
+      "mass": 0.14,
+      "label": "牙膏"
+    },
+    {
+      "name": "good_rack_C_L2_r_3_dish_soap",
+      "sku": "dish_soap",
+      "source_item": "rack_C_placeholder_L2_r_3",
+      "zone": "日化用品",
+      "size": [
+        0.1,
+        0.08,
+        0.2
+      ],
+      "mass": 0.37,
+      "label": "洗洁精"
+    },
+    {
+      "name": "good_rack_D_L1_f_1_cup_noodles",
+      "sku": "cup_noodles",
+      "source_item": "rack_D_placeholder_L1_f_1",
+      "zone": "方便食品与粮油",
+      "size": [
+        0.158,
+        0.158,
+        0.145
+      ],
+      "mass": 0.11,
+      "label": "泡面"
+    },
+    {
+      "name": "good_rack_D_L1_f_2_instant_rice",
+      "sku": "instant_rice",
+      "source_item": "rack_D_placeholder_L1_f_2",
+      "zone": "方便食品与粮油",
+      "size": [
+        0.165,
+        0.14,
+        0.11
+      ],
+      "mass": 0.34,
+      "label": "自热米饭"
+    },
+    {
+      "name": "good_rack_D_L1_f_3_rice_bag",
+      "sku": "rice_bag",
+      "source_item": "rack_D_placeholder_L1_f_3",
+      "zone": "方便食品与粮油",
+      "size": [
+        0.165,
+        0.095,
+        0.195
+      ],
+      "mass": 0.54,
+      "label": "大米"
+    },
+    {
+      "name": "good_rack_D_L2_r_1_canned_beans",
+      "sku": "canned_beans",
+      "source_item": "rack_D_placeholder_L2_r_1",
+      "zone": "方便食品与粮油",
+      "size": [
+        0.085,
+        0.085,
+        0.13
+      ],
+      "mass": 0.38,
+      "label": "罐装豆"
+    },
+    {
+      "name": "good_rack_D_L2_r_2_soy_sauce",
+      "sku": "soy_sauce",
+      "source_item": "rack_D_placeholder_L2_r_2",
+      "zone": "方便食品与粮油",
+      "size": [
+        0.078,
+        0.078,
+        0.205
+      ],
+      "mass": 0.39,
+      "label": "酱油"
+    },
+    {
+      "name": "good_rack_D_L2_r_3_oatmeal_box",
+      "sku": "oatmeal_box",
+      "source_item": "rack_D_placeholder_L2_r_3",
+      "zone": "方便食品与粮油",
+      "size": [
+        0.165,
+        0.08,
+        0.19
+      ],
+      "mass": 0.29,
+      "label": "燕麦片"
+    }
+  ]
+}

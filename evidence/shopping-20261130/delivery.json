@@ -1,0 +1,27 @@
+{
+  "id": "5a6c1d33a3104507a70e28193cd62352",
+  "product": "course_juice",
+  "address": "outdoor:house_-1_3",
+  "mode": "locked",
+  "passed": true,
+  "checks": {
+    "completed": true,
+    "chronological": true,
+    "on_named_shelf": true,
+    "both_palms": true,
+    "at_checkout": true,
+    "checkout_scanned": true,
+    "same_robot_and_carton": true,
+    "continuously_held": true,
+    "street_transit": true,
+    "released_at_address": true,
+    "settled": true
+  },
+  "recorded_held_samples": 898,
+  "held_travel_m": {
+    "store_f1": 25.27,
+    "outdoor": 12.741
+  },
+  "settled_seconds": 7.3799999999999955,
+  "collision_events": 0
+}

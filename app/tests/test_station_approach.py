@@ -1,5 +1,4 @@
 """Measured-pose regressions for the course tables' final approach. No live commands."""
-import gzip
 import json
 import math
 import threading
@@ -320,9 +319,8 @@ class StationApproach(unittest.TestCase):
         self.assertEqual(self.commands,[])
 
     def test_measured_failed_trajectory_still_hits_the_blocked_cell(self):
-        path = ROOT.parent/'evidence/visual-20261129/delivery-stop-d7de-gait.jsonl.gz'
-        with gzip.open(path,'rt') as recorded:
-            rows = [json.loads(line) for line in recorded]
+        path = ROOT/'tests/samples/delivery-braking.json'
+        rows = json.loads(path.read_text())
         braking_speeds = []
         for longitudinal_offset in (-.04, 0., .04):
             # Repeat the same recorded stride across the allowed docking tolerance.
@@ -360,9 +358,8 @@ class StationApproach(unittest.TestCase):
 
     def test_loaded_hold_limits_feedback_on_the_recorded_runaway(self):
         from codex_g1.locomotion_policy import VelocityTracker
-        path = ROOT.parent/'evidence/visual-20261129/delivery-stop-d7de-gait.jsonl.gz'
-        with gzip.open(path,'rt') as recorded:
-            rows = [r for l in recorded if 160.4 <= (r:=json.loads(l))['t'] <= 165.5]
+        path = ROOT/'tests/samples/delivery-braking.json'
+        rows = [r for r in json.loads(path.read_text()) if 160.4 <= r['t'] <= 165.5]
         tracker=VelocityTracker()
         limited=[]
         for r in rows:

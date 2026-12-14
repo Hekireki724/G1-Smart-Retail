@@ -37,5 +37,5 @@
       "sha256": "a5d73fc4aca9074e3e6fe0b1a0ba763cf9514b2249b7390ed20fe8d53630bf25"
     }
   ],
-  "policy_repository_license_note": "No root LICENSE exists at the pinned unitree_rl_lab revision; README license badge is not reproduced as a license grant. Original asset links retained."
+  "policy_repository_license_note": "Apache-2.0, unitree_rl_lab at 4960b84732b0c2ec593dccbfe963fda1bcd7b1e3, LICENCE (simulation/UNITREE_RL_LICENCE)."
 }

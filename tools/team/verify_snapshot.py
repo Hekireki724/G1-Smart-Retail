@@ -26,6 +26,8 @@ def main():
         check(file.resolve() == file and file.is_relative_to(ROOT) and file.is_file(), "Missing or linked: "+rel)
         check(digest(file)==reference, "Changed: "+rel)
         total += file.stat().st_size
+    from configure_instance import unpack
+    unpack()
     sample = ROOT/"tools/readonly/sample"
     record = json.loads((sample/"state.json").read_text(encoding="utf-8"))
     det = record["detector"]

@@ -1,0 +1,14 @@
+{
+  "trace": "ab7abb2de23b46d696c5de3f1c878903/joint-trace.jsonl.gz",
+  "passed": true,
+  "missing_phases": [],
+  "counts": {
+    "samples": 2092,
+    "whole_body_samples": 2092,
+    "mesh_hit_frames": 0,
+    "crossed_elbows": 0,
+    "folded_inward": 0,
+    "limit_frames": 0,
+    "reversed_or_inward_branch": 0
+  }
+}

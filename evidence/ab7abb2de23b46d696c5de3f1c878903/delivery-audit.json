@@ -1,0 +1,20 @@
+{
+  "id": "ab7abb2de23b46d696c5de3f1c878903",
+  "task_status": "success",
+  "task_stage": "placed",
+  "passed": true,
+  "checks": {
+    "fetch_succeeded_at_placed": true,
+    "original_unheld_box_on_shelf": true,
+    "both_measured_palms_at_pick_and_box_held": true,
+    "arrived_while_held_with_measured_displacement": true,
+    "place_command_done_and_acknowledged": true,
+    "single_observed_held_to_free_transition": true,
+    "final_free_and_both_palm_points_outside_carton": true,
+    "complete_footprint_and_bottom_over_checkout": true,
+    "far_from_original_shelf_position": true,
+    "controller_settled_position_velocity_and_duration": true,
+    "independent_sampled_steady_interval_on_counter": true,
+    "released_and_within_task_center_tolerance": true
+  }
+}

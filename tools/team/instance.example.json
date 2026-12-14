@@ -1,8 +1,5 @@
 {
-  "conda_prefix": "../resources/conda-g1",
-  "scene_dir": "../resources/supermarket_scene_bundle_updated",
-  "mesh_dir": "../resources/g1_description/meshes",
-  "external_root": "../resources/overlay",
+  "conda_prefix": "",
   "api_port": 10280,
   "observer_port": 10281,
   "media_port": 10283,

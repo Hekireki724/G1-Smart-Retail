@@ -1,0 +1,101 @@
+{
+  "map_version": "b21e765437c051a3",
+  "locations": [
+    {
+      "location_id": "start",
+      "name": "起点",
+      "kind": "waypoint",
+      "position": [
+        0.0,
+        0.0
+      ],
+      "aliases": [
+        "出生点",
+        "初始位置",
+        "原点"
+      ]
+    },
+    {
+      "location_id": "checkout_front",
+      "name": "收银台前",
+      "kind": "waypoint",
+      "position": [
+        5.05,
+        -4.65
+      ],
+      "aliases": [
+        "收银台",
+        "结账处",
+        "收银台前停靠点",
+        "counter"
+      ]
+    },
+    {
+      "location_id": "beverages_dairy",
+      "name": "饮品·乳品区停靠点",
+      "kind": "zone",
+      "position": [
+        1.3,
+        2.45
+      ],
+      "aliases": [
+        "饮品·乳品",
+        "饮品区",
+        "乳品区",
+        "饮品乳品",
+        "上排货架",
+        "rack_A"
+      ]
+    },
+    {
+      "location_id": "bakery_snacks",
+      "name": "烘培·零食区停靠点",
+      "kind": "zone",
+      "position": [
+        -4.45,
+        -0.4
+      ],
+      "aliases": [
+        "烘培·零食",
+        "烘焙·零食",
+        "烘培区",
+        "烘焙区",
+        "零食区",
+        "中排左侧",
+        "rack_B"
+      ]
+    },
+    {
+      "location_id": "household_cleaning",
+      "name": "日化·清洁区停靠点",
+      "kind": "zone",
+      "position": [
+        4.3,
+        -0.4
+      ],
+      "aliases": [
+        "日化·清洁",
+        "日化区",
+        "清洁区",
+        "中排右侧",
+        "rack_C"
+      ]
+    },
+    {
+      "location_id": "convenience_staples",
+      "name": "方便食品·粮油区停靠点",
+      "kind": "zone",
+      "position": [
+        -1.35,
+        -1.85
+      ],
+      "aliases": [
+        "方便食品·粮油",
+        "方便食品区",
+        "粮油区",
+        "下排货架",
+        "rack_D"
+      ]
+    }
+  ]
+}

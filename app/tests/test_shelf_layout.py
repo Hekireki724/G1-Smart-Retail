@@ -27,13 +27,10 @@ class ShelfLayout(unittest.TestCase):
         cls.oracle = SupermarketMapOracle(ROOT,SCENES/'store_f1')
 
     def test_assortment_matches_the_pinned_upstream_if_available(self):
-        source = ROOT.parent/'vendor/unitree_slam'
-        if not (source/'SOURCE.json').is_file():
-            self.skipTest('upstream source tree is optional in a runtime installation')
-        reference = json.loads((source/'SOURCE.json').read_text())
+        reference = json.loads((ROOT/'tests/samples/assortment.json').read_text())
         local = json.loads((ROOT/'config/shelf_assortment.json').read_text())
         self.assertEqual(local['upstream'],reference['repo']+'@'+reference['commit'])
-        products = json.loads((source/'g1_course/worlds/supermarket/products.json').read_text())
+        products = reference['products']
         original = {row['name']:row for row in products if '_placeholder_' in row['source_item']
                     and row['name'].startswith('good_rack_')}
         self.assertEqual({item['original'] for item in local['products']}, set(original))

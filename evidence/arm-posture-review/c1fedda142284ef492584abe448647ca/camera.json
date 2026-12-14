@@ -1,0 +1,27 @@
+{
+  "id": "c1fedda142284ef492584abe448647ca",
+  "mode": "articulated",
+  "task_status": "success",
+  "task_stage": "placed",
+  "missing": [],
+  "frames": {
+    "approach": {
+      "image": "approach.jpg"
+    },
+    "grasp": {
+      "image": "grasp.jpg"
+    },
+    "lift": {
+      "image": "lift.jpg"
+    },
+    "carry": {
+      "image": "carry.jpg"
+    },
+    "release": {
+      "image": "release.jpg"
+    },
+    "after": {
+      "image": "after.jpg"
+    }
+  }
+}

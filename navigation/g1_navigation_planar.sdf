@@ -1,0 +1,806 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.11">
+  <model name="g1_29dof_mode_11">
+    <link name="pelvis">
+      <inertial>
+        <pose>0.020332693413198811 8.2263438123767743e-05 -0.088668598738527823 0 0 0</pose>
+        <mass>33.340142020000002</mass>
+        <inertia>
+          <ixx>3.6948077123690259</ixx>
+          <ixy>9.2323893328940068e-05</ixy>
+          <ixz>-0.018780246876548602</ixz>
+          <iyy>3.4213805001951951</iyy>
+          <iyz>-0.00087260557768498322</iyz>
+          <izz>0.46959449694978889</izz>
+        </inertia>
+      </inertial>
+      <collision name="pelvis_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>1.3500000000000001</length>
+            <radius>0.25</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <visual name="pelvis_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/pelvis_ver0529.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.25 0.25 0.25 1</diffuse>
+          <ambient>0.25 0.25 0.25 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__left_hip_pitch_link_visual_1">
+        <pose>0 0.064451999999999995 -0.1027 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/left_hip_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.25 0.25 0.25 1</diffuse>
+          <ambient>0.25 0.25 0.25 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__left_hip_roll_link_visual_2">
+        <pose>0 0.116452 -0.13316500000000001 0 -0.17490000000000003 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/left_hip_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__left_hip_yaw_link_visual_3">
+        <pose>0.046217662868105677 0.116452 -0.25104100281656189 0 -0.17490000000000003 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/left_hip_yaw_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__left_knee_link_visual_4">
+        <pose>-2.3260967810099409e-06 0.1186009 -0.43929575242221142 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/left_knee_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__left_ankle_pitch_link_visual_5">
+        <pose>-2.3260967809998578e-06 0.118506455 -0.73930575242221142 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/left_ankle_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__left_ankle_roll_link_visual_6">
+        <pose>-2.326096781019808e-06 0.118506455 -0.75686375242221127 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/left_ankle_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.25 0.25 0.25 1</diffuse>
+          <ambient>0.25 0.25 0.25 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__right_hip_pitch_link_visual_7">
+        <pose>0 -0.064451999999999995 -0.1027 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/right_hip_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.25 0.25 0.25 1</diffuse>
+          <ambient>0.25 0.25 0.25 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__right_hip_roll_link_visual_8">
+        <pose>0 -0.116452 -0.13316500000000001 0 -0.17490000000000003 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/right_hip_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__right_hip_yaw_link_visual_9">
+        <pose>0.046217662868105677 -0.116452 -0.25104100281656189 0 -0.17490000000000003 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/right_hip_yaw_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__right_knee_link_visual_10">
+        <pose>-2.3260967810099409e-06 -0.1186009 -0.43929575242221142 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/right_knee_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__right_ankle_pitch_link_visual_11">
+        <pose>-2.3260967809998578e-06 -0.118506455 -0.73930575242221142 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/right_ankle_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__right_ankle_roll_link_visual_12">
+        <pose>-2.326096781019808e-06 -0.118506455 -0.75686375242221127 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/right_ankle_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.25 0.25 0.25 1</diffuse>
+          <ambient>0.25 0.25 0.25 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__waist_yaw_link_visual_13">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/waist_yaw_link_rev_1_0.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__waist_roll_link_visual_14">
+        <pose>-0.0039635 0 0.043999999999999997 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/waist_roll_link_rev_1_0.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__torso_link_visual_15">
+        <pose>-0.0039635 0 0.043999999999999997 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/torso_link_rev_1_0.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__head_link_visual_16">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/head_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.25 0.25 0.25 1</diffuse>
+          <ambient>0.25 0.25 0.25 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__left_shoulder_pitch_link_visual_17">
+        <pose>-7.1999999999997413e-06 0.10022 0.29177999999999998 0.27931000000000011 5.4949000000000032e-05 -0.00019159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/left_shoulder_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__left_shoulder_roll_link_visual_18">
+        <pose>3.7394249525774659e-07 0.140560445635286 0.28896132130565888 6.0000000000005233e-05 5.4949000000000019e-05 -0.00019159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/left_shoulder_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__left_shoulder_yaw_link_visual_19">
+        <pose>-4.1000656988933112e-06 0.1468066385958641 0.18576169604721879 6.0000000000005233e-05 5.4949000000000019e-05 -0.00019159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/left_shoulder_yaw_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__left_elbow_link_visual_20">
+        <pose>0.01577447616289843 0.1468084466584933 0.1052428290536423 6.0000000000005233e-05 5.4949000000000019e-05 -0.00019159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/left_elbow_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__left_wrist_roll_link_visual_21">
+        <pose>0.1157742865124561 0.1486777977258559 0.095237447461341815 6.0000000000005233e-05 5.4949000000000019e-05 -0.00019159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/left_wrist_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__left_wrist_pitch_link_visual_22">
+        <pose>0.15377428575765981 0.14867051730591149 0.09523535939934287 6.0000000000005233e-05 5.4949000000000019e-05 -0.00019159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/left_wrist_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__left_wrist_yaw_link_visual_23">
+        <pose>0.19977428484395901 0.14866170416597871 0.095232831745344124 6.0000000000005233e-05 5.4949000000000019e-05 -0.00019159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/left_wrist_yaw_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__left_rubber_hand_visual_24">
+        <pose>0.24127485879952831 0.1516537531205773 0.095230731361844886 6.0000000000005233e-05 5.4949000000000019e-05 -0.00019159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/left_rubber_hand.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__logo_link_visual_25">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/logo_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.25 0.25 0.25 1</diffuse>
+          <ambient>0.25 0.25 0.25 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__right_shoulder_pitch_link_visual_26">
+        <pose>-7.1999999999997413e-06 -0.10020999999999999 0.29177999999999998 -0.27931000000000011 5.4949000000000032e-05 0.00019159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/right_shoulder_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__right_shoulder_roll_link_visual_27">
+        <pose>3.7394249525774659e-07 -0.14055044563528599 0.28896132130565888 -6.0000000000005233e-05 5.4949000000000019e-05 0.00019159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/right_shoulder_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__right_shoulder_yaw_link_visual_28">
+        <pose>-4.1000656988933112e-06 -0.14679663859586409 0.18576169604721879 -6.0000000000005233e-05 5.4949000000000019e-05 0.00019159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/right_shoulder_yaw_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__right_elbow_link_visual_29">
+        <pose>0.01577447616289843 -0.14679844665849329 0.1052428290536423 -6.0000000000005233e-05 5.4949000000000019e-05 0.00019159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/right_elbow_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__right_wrist_roll_link_visual_30">
+        <pose>0.1157742865124561 -0.14866779772585589 0.095237447461341815 -6.0000000000005233e-05 5.4949000000000019e-05 0.00019159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/right_wrist_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__right_wrist_pitch_link_visual_31">
+        <pose>0.15377428575765981 -0.14866051730591151 0.09523535939934287 -6.0000000000005233e-05 5.4949000000000019e-05 0.00019159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/right_wrist_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__right_wrist_yaw_link_visual_32">
+        <pose>0.19977428484395901 -0.1486517041659787 0.095232831745344124 -6.0000000000005233e-05 5.4949000000000019e-05 0.00019159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/right_wrist_yaw_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <visual name="pelvis_fixed_joint_lump__right_rubber_hand_visual_33">
+        <pose>0.24127485879952831 -0.15164375312057729 0.095230731361844886 -6.0000000000005233e-05 5.4949000000000019e-05 0.00019159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file://@G1_MESH@/right_rubber_hand.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+    <sensor name="navigation_contact" type="contact"><always_on>true</always_on><update_rate>50</update_rate><topic>/model/g1/contacts</topic><contact><collision>pelvis_collision</collision><topic>/model/g1/contacts</topic></contact></sensor><sensor name="navigation_lidar" type="gpu_lidar"><pose>0 0 -0.40 0 0 0</pose><always_on>true</always_on><update_rate>15</update_rate><topic>/model/g1/nav_scan</topic><lidar><scan><horizontal><samples>360</samples><resolution>1</resolution><min_angle>-3.14159265359</min_angle><max_angle>3.14159265359</max_angle></horizontal></scan><range><min>0.05</min><max>5.0</max><resolution>0.01</resolution></range></lidar></sensor></link>
+    <joint name="d435_joint" type="revolute">
+      <pose relative_to="pelvis">0.053659999999999999 0.01753 0.47387000000000001 0 0 0</pose>
+      <parent>pelvis</parent>
+      <child>d435_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.0471975512</lower>
+          <upper>1.0471975512</upper>
+          <effort>10</effort>
+          <velocity>1.2</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="d435_link">
+      <pose relative_to="d435_joint">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.050000000000000003</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <sensor name="rgbd_camera" type="rgbd_camera">
+        <always_on>true</always_on>
+        <update_rate>15</update_rate>
+        <visualize>false</visualize>
+        <topic>camera</topic>
+        <camera>
+          <horizontal_fov>1.518</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+          </image>
+          <clip>
+            <near>0.10000000000000001</near>
+            <far>8</far>
+          </clip>
+        </camera>
+      </sensor>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+    </link>
+    <plugin name="gz::sim::systems::OdometryPublisher" filename="gz-sim-odometry-publisher-system">
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>pelvis</robot_base_frame>
+      <dimensions>3</dimensions>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <odom_topic>/model/g1/odometry</odom_topic>
+      <tf_topic>/model/g1/tf</tf_topic>
+    </plugin>
+    <plugin name="gz::sim::systems::JointPositionController" filename="gz-sim-joint-position-controller-system">
+      <joint_name>d435_joint</joint_name>
+      <topic>/model/g1/camera_tilt_cmd</topic>
+      <p_gain>8</p_gain>
+    </plugin>
+    <plugin name="gz::sim::systems::JointStatePublisher" filename="gz-sim-joint-state-publisher-system">
+      <joint_name>d435_joint</joint_name>
+      <topic>/model/g1/camera_joint_state</topic>
+    </plugin>
+    <frame name="imu_in_pelvis_joint" attached_to="pelvis">
+      <pose>0.045249999999999999 0 -0.083390000000000006 0 0 0</pose>
+    </frame>
+    <frame name="imu_in_pelvis" attached_to="imu_in_pelvis_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="left_ankle_roll_joint" attached_to="left_ankle_pitch_link">
+      <pose>0 0 -0.017558000000000001 0 0 0</pose>
+    </frame>
+    <frame name="left_ankle_roll_link" attached_to="left_ankle_roll_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="left_ankle_pitch_joint" attached_to="left_knee_link">
+      <pose>0 -9.4444999999999994e-05 -0.30001 0 0 0</pose>
+    </frame>
+    <frame name="left_ankle_pitch_link" attached_to="left_ankle_pitch_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="left_knee_joint" attached_to="left_hip_yaw_link">
+      <pose>-0.078272999999999995 0.0021489 -0.17734 0 0.17490000000000014 0</pose>
+    </frame>
+    <frame name="left_knee_link" attached_to="left_knee_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="left_hip_yaw_joint" attached_to="left_hip_roll_link">
+      <pose>0.025000999999999999 0 -0.12411999999999999 0 0 0</pose>
+    </frame>
+    <frame name="left_hip_yaw_link" attached_to="left_hip_yaw_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="left_hip_roll_joint" attached_to="left_hip_pitch_link">
+      <pose>0 0.051999999999999998 -0.030464999999999999 0 -0.17490000000000014 0</pose>
+    </frame>
+    <frame name="left_hip_roll_link" attached_to="left_hip_roll_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="left_hip_pitch_joint" attached_to="pelvis">
+      <pose>0 0.064451999999999995 -0.1027 0 0 0</pose>
+    </frame>
+    <frame name="left_hip_pitch_link" attached_to="left_hip_pitch_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="right_ankle_roll_joint" attached_to="right_ankle_pitch_link">
+      <pose>0 0 -0.017558000000000001 0 0 0</pose>
+    </frame>
+    <frame name="right_ankle_roll_link" attached_to="right_ankle_roll_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="right_ankle_pitch_joint" attached_to="right_knee_link">
+      <pose>0 9.4444999999999994e-05 -0.30001 0 0 0</pose>
+    </frame>
+    <frame name="right_ankle_pitch_link" attached_to="right_ankle_pitch_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="right_knee_joint" attached_to="right_hip_yaw_link">
+      <pose>-0.078272999999999995 -0.0021489 -0.17734 0 0.17490000000000014 0</pose>
+    </frame>
+    <frame name="right_knee_link" attached_to="right_knee_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="right_hip_yaw_joint" attached_to="right_hip_roll_link">
+      <pose>0.025000999999999999 0 -0.12411999999999999 0 0 0</pose>
+    </frame>
+    <frame name="right_hip_yaw_link" attached_to="right_hip_yaw_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="right_hip_roll_joint" attached_to="right_hip_pitch_link">
+      <pose>0 -0.051999999999999998 -0.030464999999999999 0 -0.17490000000000014 0</pose>
+    </frame>
+    <frame name="right_hip_roll_link" attached_to="right_hip_roll_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="right_hip_pitch_joint" attached_to="pelvis">
+      <pose>0 -0.064451999999999995 -0.1027 0 0 0</pose>
+    </frame>
+    <frame name="right_hip_pitch_link" attached_to="right_hip_pitch_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="head_joint" attached_to="torso_link">
+      <pose>0.0039635 0 -0.043999999999999997 0 0 0</pose>
+    </frame>
+    <frame name="head_link" attached_to="head_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="imu_in_torso_joint" attached_to="torso_link">
+      <pose>-0.03959 -0.0022399999999999998 0.14792 0 0 0</pose>
+    </frame>
+    <frame name="imu_in_torso" attached_to="imu_in_torso_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="left_hand_palm_joint" attached_to="left_wrist_yaw_link">
+      <pose>0.041500000000000002 0.0030000000000000001 0 0 0 0</pose>
+    </frame>
+    <frame name="left_rubber_hand" attached_to="left_hand_palm_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="left_wrist_yaw_joint" attached_to="left_wrist_pitch_link">
+      <pose>0.045999999999999999 0 0 0 0 0</pose>
+    </frame>
+    <frame name="left_wrist_yaw_link" attached_to="left_wrist_yaw_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="left_wrist_pitch_joint" attached_to="left_wrist_roll_link">
+      <pose>0.037999999999999999 0 0 0 0 0</pose>
+    </frame>
+    <frame name="left_wrist_pitch_link" attached_to="left_wrist_pitch_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="left_wrist_roll_joint" attached_to="left_elbow_link">
+      <pose>0.10000000000000001 0.00188791 -0.01 0 0 0</pose>
+    </frame>
+    <frame name="left_wrist_roll_link" attached_to="left_wrist_roll_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="left_elbow_joint" attached_to="left_shoulder_yaw_link">
+      <pose>0.015782999999999998 0 -0.080518000000000006 0 0 0</pose>
+    </frame>
+    <frame name="left_elbow_link" attached_to="left_elbow_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="left_shoulder_yaw_joint" attached_to="left_shoulder_roll_link">
+      <pose>0 0.0062399999999999999 -0.1032 0 0 0</pose>
+    </frame>
+    <frame name="left_shoulder_yaw_link" attached_to="left_shoulder_yaw_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="left_shoulder_roll_joint" attached_to="left_shoulder_pitch_link">
+      <pose>0 0.037999999999999999 -0.013831 -0.27925000000000011 0 0</pose>
+    </frame>
+    <frame name="left_shoulder_roll_link" attached_to="left_shoulder_roll_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="left_shoulder_pitch_joint" attached_to="torso_link">
+      <pose>0.0039563000000000003 0.10022 0.24778 0.27931000000000011 5.494900000000006e-05 -0.00019159000000000011</pose>
+    </frame>
+    <frame name="left_shoulder_pitch_link" attached_to="left_shoulder_pitch_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="logo_joint" attached_to="torso_link">
+      <pose>0.0039635 0 -0.043999999999999997 0 0 0</pose>
+    </frame>
+    <frame name="logo_link" attached_to="logo_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="mid360_joint" attached_to="torso_link">
+      <pose>0.00028350000000000001 3.0000000000000001e-05 0.42843399999999998 3.1415926535897931 0.051120693790913913 0</pose>
+    </frame>
+    <frame name="mid360_link" attached_to="mid360_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="right_hand_palm_joint" attached_to="right_wrist_yaw_link">
+      <pose>0.041500000000000002 -0.0030000000000000001 0 0 0 0</pose>
+    </frame>
+    <frame name="right_rubber_hand" attached_to="right_hand_palm_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="right_wrist_yaw_joint" attached_to="right_wrist_pitch_link">
+      <pose>0.045999999999999999 0 0 0 0 0</pose>
+    </frame>
+    <frame name="right_wrist_yaw_link" attached_to="right_wrist_yaw_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="right_wrist_pitch_joint" attached_to="right_wrist_roll_link">
+      <pose>0.037999999999999999 0 0 0 0 0</pose>
+    </frame>
+    <frame name="right_wrist_pitch_link" attached_to="right_wrist_pitch_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="right_wrist_roll_joint" attached_to="right_elbow_link">
+      <pose>0.10000000000000001 -0.00188791 -0.01 0 0 0</pose>
+    </frame>
+    <frame name="right_wrist_roll_link" attached_to="right_wrist_roll_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="right_elbow_joint" attached_to="right_shoulder_yaw_link">
+      <pose>0.015782999999999998 0 -0.080518000000000006 0 0 0</pose>
+    </frame>
+    <frame name="right_elbow_link" attached_to="right_elbow_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="right_shoulder_yaw_joint" attached_to="right_shoulder_roll_link">
+      <pose>0 -0.0062399999999999999 -0.1032 0 0 0</pose>
+    </frame>
+    <frame name="right_shoulder_yaw_link" attached_to="right_shoulder_yaw_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="right_shoulder_roll_joint" attached_to="right_shoulder_pitch_link">
+      <pose>0 -0.037999999999999999 -0.013831 0.27925000000000011 0 0</pose>
+    </frame>
+    <frame name="right_shoulder_roll_link" attached_to="right_shoulder_roll_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="right_shoulder_pitch_joint" attached_to="torso_link">
+      <pose>0.0039563000000000003 -0.10020999999999999 0.24778 -0.27931000000000011 5.494900000000006e-05 0.00019159000000000011</pose>
+    </frame>
+    <frame name="right_shoulder_pitch_link" attached_to="right_shoulder_pitch_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="waist_pitch_joint" attached_to="waist_roll_link">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="torso_link" attached_to="waist_pitch_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="d435_optical_joint" attached_to="d435_link">
+      <pose>0 0 0 -1.57079632679 -5.5511151231257827e-17 -1.57079632679</pose>
+    </frame>
+    <frame name="d435_optical_frame" attached_to="d435_optical_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="waist_roll_joint" attached_to="waist_yaw_link">
+      <pose>-0.0039635 0 0.043999999999999997 0 0 0</pose>
+    </frame>
+    <frame name="waist_roll_link" attached_to="waist_roll_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="waist_yaw_joint" attached_to="pelvis">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="waist_yaw_link" attached_to="waist_yaw_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+  <link name="planar_x"><gravity>false</gravity><inertial><mass>0.1</mass><inertia><ixx>0.01</ixx><iyy>0.01</iyy><izz>0.01</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial></link><link name="planar_y"><gravity>false</gravity><inertial><mass>0.1</mass><inertia><ixx>0.01</ixx><iyy>0.01</iyy><izz>0.01</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial></link><joint name="world_to_x" type="prismatic"><parent>world</parent><child>planar_x</child><axis><xyz expressed_in="planar_x">1 0 0</xyz><limit><lower>-100</lower><upper>100</upper></limit></axis></joint><joint name="x_to_y" type="prismatic"><parent>planar_x</parent><child>planar_y</child><axis><xyz expressed_in="planar_x">0 1 0</xyz><limit><lower>-100</lower><upper>100</upper></limit></axis></joint><joint name="y_to_pelvis" type="revolute"><parent>planar_y</parent><child>pelvis</child><axis><xyz expressed_in="planar_y">0 0 1</xyz></axis></joint><plugin name="gz::sim::systems::JointController" filename="gz-sim-joint-controller-system"><joint_name>world_to_x</joint_name><topic>/model/g1/planar_x_cmd</topic><use_force_commands>true</use_force_commands><p_gain>300</p_gain><cmd_max>60</cmd_max><cmd_min>-60</cmd_min></plugin><plugin name="gz::sim::systems::JointController" filename="gz-sim-joint-controller-system"><joint_name>x_to_y</joint_name><topic>/model/g1/planar_y_cmd</topic><use_force_commands>true</use_force_commands><p_gain>300</p_gain><cmd_max>60</cmd_max><cmd_min>-60</cmd_min></plugin><plugin name="gz::sim::systems::JointController" filename="gz-sim-joint-controller-system"><joint_name>y_to_pelvis</joint_name><topic>/model/g1/planar_yaw_cmd</topic><use_force_commands>true</use_force_commands><p_gain>30</p_gain><cmd_max>15</cmd_max><cmd_min>-15</cmd_min></plugin></model>
+</sdf>

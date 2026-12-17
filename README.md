@@ -62,6 +62,27 @@ cd ../g1-live
 
 主相机 local 档为 2304×1728，头机为 1280×960。负载过高时可在启动前选择 `export G1_MEDIA_PROFILE=local_smooth`。采样参数不等于实测帧率。自然语言入口另需本机已登录的 Codex CLI，启动前设置 G1_CODEX_BIN 为可执行文件绝对路径和 G1_CODEX_MODEL 为本人可用模型。无需为普通购物和导航按钮配置聊天账号。
 
+### 可选的服务器仿真加速
+
+在已经生成的独立实例里使用 Linux x86-64、Python 3.12、zstd 和 taskset。首次为实例准备 [Gazebo Rendering 8.3.0](https://github.com/gazebosim/gz-rendering/pull/1302)，仅写入实例的 `app/runtime/cache/render-8.3.0`，保留许可证。下载包和关键库均校验 SHA-256，不更改共享 Conda 环境。离线时可用 `--package /path/to/libgz-rendering8-8.3.0-hee9eb32_0.conda` 替换 `--download`。
+
+```bash
+source app/scripts/use_b.sh
+python -B app/scripts/prepare_fast_renderer.py --download
+G1_SIM_CPUS=24-39 bash app/scripts/start_fast.sh start
+./course status
+```
+
+示例 CPU 列表适用于测试服务器的 GPU 3。其他机器先用 `nvidia-smi topo -m` 和 `grep Cpus_allowed_list /proc/self/status` 查看本地性和允许范围，选同一 NUMA 节点的一组物理核心。已有实例用 `start` 只检查状态。空闲时将 `start` 换成 `reload` 可应用新配置并重建场景，库存与机器人位置将重置。恢复原画质和调度可在空闲时执行 `G1_MEDIA_PROFILE=local_smooth ./course reload`。
+
+快速档将观察画面调至 1440×1080，头机保留 1280×960，两者按仿真时间采样 10 Hz。合并行人骨骼更新，保留独立碰撞体、路线和步态。物理步长仍是 2 毫秒，行走、持货、避障和制动限值不变。快速档按现实时间每轮导航等待 7 毫秒，靠台和持货等待 12 毫秒，配合更快的仿真反馈。普通档仍分别等待 20 和 40 毫秒。服务器负载、行人位置、抓取重试都会影响实际耗时。任务记录中用 `legs[0].execution.actual_path_length_m / wall_seconds` 比较首段导航速度，用 `finished_at - started_at` 比较整单时间。
+
+松手后页面提示正在确认放稳和收臂，完成时自动解除任务占用。商品会保留在收银台。重复演示前，在一楼「手动双臂」中选「商品归位（重置演示）」并选择占台商品。
+
+### 行人和街区交通
+
+[行人资源与验收方法](app/assets/crowd/SOURCES.md)涵盖六套人物外观、步态重建、选点和测试。正式顾客按实际区域自主选点、浏览和让行，街区行人走人行道和斑马线。在启动实例前可用 `export G1_CROWD_SEED=31415` 固定选点种子。网页原有的行人开关继续生效。
+
 ### 3. 离线回归
 
 在生成的 Linux 实例中，使用以下命令。双臂网格测试还需要支持 C++17 的编译器。测试使用固定输入或进程内模拟接口，未向控制端下单。
@@ -75,7 +96,7 @@ python -B app/scripts/check_market.py
 (cd navigation && python -B -m unittest test_navigation_session test_mcp_session)
 ```
 
-本次在原 Linux 依赖环境和全新实例目录验证了 243 个测试、锁腿与关节腿模型装配、三个场景、16 名行人、52 个货位、CPU 步态与识别推理、历史回放入口。未在新笔记本从网络安装整个环境，未重跑整机 Gazebo 订单。实例版本与本机环境不符时先检查 conda_prefix、图形驱动和依赖版本。改完代码后生成新的实例。新增源码需同步更新 tools/team/snapshot.json 中的路径和摘要。
+原交付版在原 Linux 依赖环境和全新实例目录验证了 243 个测试、锁腿与关节腿模型装配、三个场景、16 名行人、52 个货位、CPU 步态与识别推理、历史回放入口。未在新笔记本从网络安装整个环境，未重跑整机 Gazebo 订单。实例版本与本机环境不符时先检查 conda_prefix、图形驱动和依赖版本。改完代码后生成新的实例。新增源码需同步更新 tools/team/snapshot.json 中的路径和摘要。
 
 ## 文件与素材
 

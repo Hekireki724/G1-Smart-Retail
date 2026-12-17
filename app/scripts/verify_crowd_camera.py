@@ -48,7 +48,7 @@ def run(output, circuit=False):
         spec.update(route=[[3,-1.4],[3,1.35],[4.6,1.55],[5,-.8],[4.25,-1.5]],loop=True,dwell=.45)
     tree = ET.fromstring(WORLD)
     world = tree.find('world')
-    add_walking_skins(world, {'fixture':[spec]})
+    add_walking_skins(world, {'fixture':[spec]}, batch=os.environ.get('G1_FAST_SIM') == '1')
     world.append(ET.fromstring(npc_sdf(spec)).find('model'))
     output.mkdir(parents=True, exist_ok=True)
     node = Node()

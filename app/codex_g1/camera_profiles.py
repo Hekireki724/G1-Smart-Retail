@@ -47,8 +47,8 @@ def head_display_model(robot_path, profile):
     for key in ('width','height'):
         sensor.find('camera/image/'+key).text = str(profile['head'][key])
     far = sensor.find('camera/clip/far')
-    # The display RGB also supplies picking. Keep its original near/focal
-    # calibration and sampling rate. Only this camera sees the ceiling layer.
+    # The display RGB also supplies picking. Keep the original near/focal
+    # calibration across frame rates. Only this camera sees the ceiling layer.
     market = market_enabled()
     if far is not None:
         far.text = '80' if market else '35'
@@ -79,7 +79,7 @@ def world_with_head_display(world_path, robot_path, *, crowd=None):
                 element.text=str((source.parent/value).resolve())
     if crowd:
         from .pedestrians import add_walking_skins
-        add_walking_skins(tree.find('world'), crowd)
+        add_walking_skins(tree.find('world'), crowd, batch=name == 'local_fast')
     if name != 'legacy':
         tree.find('world').append(head_display_model(robot_path,profile))
     data=ET.tostring(tree.getroot(),encoding='utf-8',xml_declaration=True)

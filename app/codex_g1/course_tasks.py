@@ -594,7 +594,9 @@ class CourseMissions:
     def require_free_checkout(arm, sku):
         for ident, measured in arm.get('inventory',{}).items():
             if ident != sku['id'] and math.dist(measured['position'],sku['drop_center']) < .22:
-                raise RuntimeError("该商品的结账区域已被占用，请先清台")
+                name = STOCK.get(ident, {}).get("name", ident)
+                raise RuntimeError(f"收银台上已有「{name}」。请在一楼的「手动双臂」中选择「商品归位」，"
+                                   f"将「{name}」放回货架后再下单。")
 
     def run(self, target):
         try:

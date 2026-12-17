@@ -11,6 +11,7 @@ from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument,
     ExecuteProcess,
+    GroupAction,
     IncludeLaunchDescription,
     OpaqueFunction,
     SetEnvironmentVariable,
@@ -105,14 +106,27 @@ def _setup(context):
         "G1_ARRIVAL_RADIUS_M": str(arrival_radius),
         "G1_TURN_IN_PLACE_DEG": str(turn_in_place_deg),
     }
+    gazebo = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(str(
+            Path(get_package_share_directory("ros_gz_sim")) / "launch" / "gz_sim.launch.py")),
+        launch_arguments={"gz_args": gz_args}.items(),
+    )
+    if os.environ.get("G1_FAST_SIM") == "1":
+        # Gazebo's conda RPATH otherwise picks up the shared renderer. Scope the
+        # private copy to Gazebo so the ROS bridge and web stack keep their ABI.
+        renderer = RUNTIME / "cache/render-8.3.0"
+        paths = [str(Path(os.environ["CONDA_PREFIX"]) / "lib"), os.environ.get("LD_LIBRARY_PATH")]
+        gazebo = GroupAction(scoped=True, actions=[
+            SetEnvironmentVariable("LD_LIBRARY_PATH", os.pathsep.join(filter(None, paths))),
+            SetEnvironmentVariable("LD_PRELOAD", str(renderer / "lib/libgz-rendering8.so.8")),
+            SetEnvironmentVariable("GZ_RENDERING_PLUGIN_PATH", str(renderer / "lib/gz-rendering-8/engine-plugins")),
+            SetEnvironmentVariable("GZ_RENDERING_RESOURCE_PATH", str(renderer / "share/gz/gz-rendering8")),
+            SetEnvironmentVariable("GZ_RENDERING_OGRE2_WORKER_THREADS", "0"),
+            gazebo,
+        ])
     actions = [
         SetEnvironmentVariable("GZ_SIM_RESOURCE_PATH", resource_paths),
-        IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(str(
-                Path(get_package_share_directory("ros_gz_sim"))
-                / "launch" / "gz_sim.launch.py")),
-            launch_arguments={"gz_args": gz_args}.items(),
-        ),
+        gazebo,
         Node(
             package="ros_gz_sim",
             executable="create",

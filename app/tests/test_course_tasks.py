@@ -32,6 +32,15 @@ class CourseTests(unittest.TestCase):
         self.enterContext(patch.dict(os.environ, {"G1_RUNTIME_DIR": str(self.env.root / "isolated-arms")}))
         self.m = CourseMissions(self.env)
 
+    def test_checkout_message_identifies_the_occupant(self):
+        from codex_g1.course_arms import STOCK
+        milk = STOCK["course_milk"]
+        arm = {"inventory": {"course_mineral_water": {"position": milk["drop_center"]}}}
+        with self.assertRaisesRegex(RuntimeError, "矿泉水.*手动双臂.*商品归位"):
+            self.m.require_free_checkout(arm, milk)
+        self.m.require_free_checkout(arm, STOCK["course_milk_2"])
+        self.m.require_free_checkout(arm, STOCK["course_mineral_water"])
+
     def test_new_destination_after_failed_start_execution_and_same_goal(self):
         self.env.district.resolve = lambda dest: {
             "local_id":dest.split(":")[1],"name":dest,"position":[0,0],"scene_id":"store_f1"}

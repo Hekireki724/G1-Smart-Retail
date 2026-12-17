@@ -386,7 +386,12 @@
     chip.dataset.state = phase;
     chip.classList.toggle('busy', locked);
     const title = taskTitle(task);
-    const stage = stages[task.stage] || task.stage || label;
+    const executing = online && task.status === 'running' && !task.paused && !stopping &&
+      !operating && !message.startsWith('已提交停止请求');
+    // The task stays in its placement stage until the arm and product have settled.
+    const settling = executing && ['placing','doorstep_placing','place'].includes(task.stage) &&
+      arm?.available && arm.phase === 'settle' && arm.held === false && !arm.posture_fault;
+    const stage = settling ? '已松手，正在收臂' : stages[task.stage] || task.stage || label;
     const districtJob = ui.mission?.status === 'running' ? ui.mission : null;
     const jobTitle = awaiting ? selected : external ? (districtJob ? taskTitle(districtJob) : '其他控制操作') : title;
     const jobStage = !online || stopping || awaiting || phase === 'paused' ? label : external ?
@@ -395,8 +400,6 @@
     get('job-stage').textContent = jobStage;
     get('job-id').textContent = running ? '#'+(task.id || '').slice(0,8) : '';
     milestones(task, online && running);
-    const executing = online && task.status === 'running' && !task.paused && !stopping &&
-      !operating && !message.startsWith('已提交停止请求');
     showTime(task, executing);
     if (executing && !beam) {
       beam = MotionKit.beam(get('job'), {color:'#ffbbb3',trail:'#e63830',width:1.6,duration:2300});
@@ -411,9 +414,14 @@
     get('course-observation').textContent = observation;
     const issue = arm?.posture_fault || arm?.phase === 'hold_stop';
     const terminal = task.id && !running && !awaiting && !external && !operating;
-    const result = terminal ? [title,label,task.error || (phase === 'failed' ? stage : '')].filter(Boolean).join(' · ') : '';
+    // Older servers and saved jobs only reported that the checkout was occupied.
+    const failure = task.error === '该商品的结账区域已被占用，请先清台'
+      ? '收银台已被占用。请在一楼的「手动双臂」中选择「商品归位」，将台上的商品放回货架后再下单。'
+      : task.error;
+    const result = terminal ? [title,label,failure || (phase === 'failed' ? stage : '')].filter(Boolean).join(' · ') : '';
+    const taskDetail = settling ? '已松手，正在确认商品是否放稳并收回双臂。' : task.detail;
     const detail = !online ? '任务状态不可用，正在重新连接…' :
-      issue ? observation : running ? [task.detail, task.error, arm?.action === 'pick' && arm.status === 'running' ? observation : ''].filter(Boolean).join(' · ') :
+      issue ? observation : running ? [taskDetail, task.error, arm?.action === 'pick' && arm.status === 'running' ? observation : ''].filter(Boolean).join(' · ') :
       result || (activeTab === 'pick' && lookup(state?.products,productSelect.value)?.in_stock === false ? '缺货，可在一楼手动双臂中选择商品归位。' : '');
     get('course-detail').textContent = detail;
     get('course-message').textContent = message;
@@ -431,7 +439,7 @@
     get('showInfo').classList.toggle('exception', Boolean(problem || (terminal && task.error)));
     get('record-title').textContent = task.id ? title : '暂无任务记录';
     get('record-status').textContent = !online ? '离线 · 上次读取' :
-      [phases[task.status] || task.status, stages[task.stage] || task.stage, task.error, task.id].filter(Boolean).join(' · ');
+      [phases[task.status] || task.status, task.stage && stage, failure, task.id].filter(Boolean).join(' · ');
     get('export').disabled = !online || !state;
     updateMeasurements();
     document.dispatchEvent(new Event('coursechange'));

@@ -27,6 +27,7 @@ route_observer = ContextVar("route_observer", default=None)
 
 from .dynamic_obstacles import LaserTracks, OdomHistory, ObstacleWait, checked_path, clusters, detour, dynamic_cells, fuse_tracks
 from .geometry import normalize_angle
+from .adaptive_speed import ROUTE_POLL_SECONDS, STATION_POLL_SECONDS
 from .adaptive_speed import load_config,scan_points,corridor_limit,path_limit,stopping_speed,rotation_map_is_free
 from .station_reverse import EXIT_DISTANCE, FLOOR, MAX_SPEED, REAR_SCAN_OFFSET, reverse_guard, scan_valid, station_at
 
@@ -799,7 +800,7 @@ class G1Controller(Node):
                         dynamic_control=self.pedestrian_status,
                         sim_stamp=current["sim_stamp"])
                     last_log = time.monotonic()
-                time.sleep(0.02)
+                time.sleep(ROUTE_POLL_SECONDS)
                 elapsed = time.monotonic() - loop_started
                 if turn_started is not None:
                     turn_wall += elapsed
@@ -1143,7 +1144,7 @@ class G1Controller(Node):
                                    front_scan_age_s=sim-front[1], rear_scan_age_s=sim-rear[1], pedestrian=person['pedestrian'])
                     last_trace = now
                 last_stamp = sim
-                time.sleep(.04)
+                time.sleep(STATION_POLL_SECONDS)
             raise RuntimeError("操作台进站超时")
         finally:
             self.stop()
@@ -1214,7 +1215,7 @@ class G1Controller(Node):
                         self.last_was_zero = command.linear.x == 0.
                         self.velocity_messages += 1
                         max_command = max(max_command, -command.linear.x)
-                time.sleep(.04)
+                time.sleep(STATION_POLL_SECONDS)
             raise RuntimeError("操作台后退离台超时")
         except Exception as exc:
             self._progress('station_reverse_stopped', station=station, start=start,
@@ -1295,7 +1296,7 @@ class G1Controller(Node):
                                    yaw_error_deg=round(math.degrees(error),2), forward=linear,
                                    guard=self.speed_status.get('reason'))
                     last_trace = now
-                time.sleep(.04)
+                time.sleep(STATION_POLL_SECONDS)
             raise RuntimeError("操作台侧向离台超时")
         finally:
             self.stop()

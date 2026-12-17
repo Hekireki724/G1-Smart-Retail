@@ -1,7 +1,14 @@
 """Shared direction-aware speed envelopes; distances are from the body boundary."""
 from pathlib import Path
 import json,math
+import os
 import numpy as np
+
+# Keep a similar number of feedback checks per simulated second when
+# Gazebo runs about three times faster. These sleeps use the wall clock.
+FAST_SIM = os.environ.get('G1_FAST_SIM') == '1'
+ROUTE_POLL_SECONDS = .007 if FAST_SIM else .02
+STATION_POLL_SECONDS = .012 if FAST_SIM else .04
 
 CONFIG_PATH=Path(__file__).resolve().parents[1]/'config/adaptive_speed.json'
 def load_config():

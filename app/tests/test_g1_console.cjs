@@ -285,6 +285,32 @@ async function orders() {
     assert.equal(await p.innerText('#course-phase'),'未完成');
     assert.equal(f.posts.length,1);
   });
+  await check('release and retraction are visible before checkout and doorstep completion',async(f,p)=>{
+    for (const [mode,stage,placing,terminal] of [
+      ['fetch','placing','正在放置','cancelled'],
+      ['delivery','doorstep_placing','双臂放货','success']
+    ]) {
+      f.state.task={...running,id:mode,mode,stage,detail:'双臂对准放置区域',
+        destination:mode==='fetch' ? running.destination : f.state.residences[0].id};
+      Object.assign(f.state.arm,{available:true,action:'place',status:'running',phase:'place',held:true});
+      await atStatus(p,'running');
+      await atText(p,'#job-stage',placing);
+      f.state.arm.phase='settle';
+      f.state.arm.held=false;
+      await atText(p,'#job-stage','已松手');
+      await atText(p,'#course-detail','确认商品是否放稳');
+      await atText(p,'#showInfo','正在收臂');
+      await atText(p,'#record-status','正在收臂');
+      assert.equal(await p.innerText('#course-phase'),'执行中');
+      assert.ok(await p.isEnabled('#course-stop'));
+      f.state.task.status=terminal;
+      if (terminal==='success') f.state.task.stage='doorstep_released';
+      await atStatus(p,terminal);
+      assert.doesNotMatch(await p.textContent('#record-status'),/正在收臂/);
+      assert.doesNotMatch(await p.textContent('#course-detail'),/已松手/);
+    }
+    assert.deepEqual(f.posts,[]);
+  });
   await check('success belongs to the completed order, next destination stays visible',async(f,p)=>{
     f.state.task={...running,status:'success',stage:'placed'};
     await atStatus(p,'success');

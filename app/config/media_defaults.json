@@ -135,6 +135,24 @@
       "head_topic": "/g1_display/head/image",
       "rtc_initial_bps": 10000000,
       "rtc_max_bps": 22000000
+    },
+    "local_fast": {
+      "observer": {
+        "width": 1440,
+        "height": 1080,
+        "hz": 10
+      },
+      "head": {
+        "width": 1280,
+        "height": 960,
+        "hz": 10
+      },
+      "jpeg_quality": 94,
+      "jpeg_444": true,
+      "native_only": true,
+      "head_topic": "/g1_display/head/image",
+      "rtc_initial_bps": 10000000,
+      "rtc_max_bps": 22000000
     }
   }
 }

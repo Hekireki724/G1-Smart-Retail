@@ -5,7 +5,7 @@ import time
 import numpy as np
 from std_msgs.msg import Bool
 
-from .adaptive_speed import corridor_limit, stopping_speed
+from .adaptive_speed import STATION_POLL_SECONDS, corridor_limit, stopping_speed
 from .course_arms import STOCK, require_carry_feedback
 from .district import pedestrian_limit
 from .dynamic_obstacles import ObstacleWait, detour
@@ -173,7 +173,7 @@ def transfer(c, source, destination, arms):
                 if sim-safety_wait > 16.:
                     raise RuntimeError("行人持续占用持货安全距离")
                 last_progress = turn_progress = sim
-                time.sleep(.04)
+                time.sleep(STATION_POLL_SECONDS)
                 continue
             if safety_wait is not None:
                 # Re-enter loaded transit through a measured rest before pivoting.
@@ -491,7 +491,7 @@ def transfer(c, source, destination, arms):
                             foot_lead_m=foot_lead, feet_down=feet_down if foot_lead is not None else None,
                             measured_speed_mps=speed,free_path_m=guard.get('free_path'),lidar_limit_mps=guard['limit'])
                 last_trace = sim
-            time.sleep(.04)
+            time.sleep(STATION_POLL_SECONDS)
         raise RuntimeError("持货运输超过墙钟时间上限")
     except Exception as exc:
         c.stop()
@@ -513,7 +513,7 @@ def transfer(c, source, destination, arms):
                         break
                 else:
                     quiet = None
-                time.sleep(.04)
+                time.sleep(STATION_POLL_SECONDS)
         raise
     finally:
         c.stop()

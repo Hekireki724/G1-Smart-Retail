@@ -161,6 +161,49 @@ class PolicyTests(unittest.TestCase):
             setattr(s,key,active)
             self.assertFalse(update(),key)
             setattr(s,key,original)
+    def test_outdoor_pivot_has_no_dock_scope_and_needs_fresh_scans(self):
+        import time
+        from types import SimpleNamespace
+        from drivers.locomotion_system import LocomotionSystem
+        from codex_g1.adaptive_speed import load_config
+        now=time.monotonic()
+        scan=(np.zeros((0,2)),20.,now)
+        rig=SimpleNamespace(speed_config=load_config(),course_floor='outdoor',next_policy=20.,
+               emergency=False,obstacle_contacts=[],loaded_delivery_brake=False,reverse_active=False,
+               arms=SimpleNamespace(held=True,phase='carry',posture_fault=None,center=[18.,5.,1.],product_id='course_juice'),
+               locked_base=False,scan_info=scan,rear_scan_info=scan)
+        test=LocomotionSystem.loaded_control_scope
+        self.assertTrue(test(rig,now,turning=True))
+        self.assertFalse(test(rig,now))
+        for stamp in (None,now-10.):
+            self.assertFalse(test(rig,stamp,turning=True))
+        for k,v in [('locked_base',True),('emergency',True),('obstacle_contacts',['wall']),
+                    ('rear_scan_info',None),('scan_info',(scan[0],10.,now)),('reverse_active',True)]:
+            saved=getattr(rig,k)
+            setattr(rig,k,v)
+            self.assertFalse(test(rig,now,turning=True),k)
+            setattr(rig,k,saved)
+        rig.arms.held=False
+        self.assertFalse(test(rig,now,turning=True))
+
+    def test_outdoor_loaded_yield_does_not_ask_for_a_sustained_reverse_step(self):
+        def command(tilt, yaw=0., street=True, speed=0.):
+            tracker = VelocityTracker()
+            tracker.anchor = np.array([-.08,0.])
+            tracker.linear_integral[:] = [-.18,0.]
+            q = [np.cos(tilt/2),0.,np.sin(tilt/2),0.]
+            return tracker.command([speed,0.,yaw],[0.,0.,.79],q,[.074,0.,0.],[0.,0.,0.],
+                                   .02,transfer_stop=True,street_stop=street)
+        for yaw in (0.,.27,-.27):
+            cmd=command(.13,yaw)
+            self.assertGreaterEqual(cmd[0],-.025)
+            self.assertLessEqual(cmd[0],0.)
+            self.assertLessEqual(abs(cmd[2]),.38)
+            self.assertEqual(np.sign(cmd[2]),np.sign(yaw))
+        self.assertLess(command(.13,street=False)[0],-.025)
+        self.assertLess(command(.01)[0],-.025)
+        self.assertLess(command(.13,speed=-.04)[0],-.025)
+
     def test_transfer_feedback_bounds_anchor_and_keeps_blue_brake_separate(self):
         def stop(**kw):
             tracker=VelocityTracker()
@@ -371,6 +414,82 @@ class PolicyTests(unittest.TestCase):
         for sign in (-1,1):
             p.target=np.ones(29)*100*sign
             np.testing.assert_allclose(p.torque(np.zeros(29),np.zeros(29)),sign*p.limits)
+    def test_empty_pivot_keeps_normal_anchoring_before_saturation(self):
+        for sign in (-1.,1.):
+            base,guard=VelocityTracker(),VelocityTracker()
+            def turn(tracker,x,guarded):
+                return tracker.command([0.,0.,sign*.3],[x,0.,.79],[1.,0.,0.,0.],
+                                       np.zeros(3),np.zeros(3),.02,empty_pivot=guarded)
+            for x in (0.,-.05,-.15,-.20):
+                np.testing.assert_allclose(turn(guard,x,True),turn(base,x,False))
+            integral=guard.linear_integral.copy()
+            for _ in range(50):
+                current=turn(guard,-.30,True)
+                self.assertAlmostEqual(np.linalg.norm(current[:2]),.44,places=6)
+                self.assertGreater(current[2]*sign,.70)
+            np.testing.assert_allclose(guard.linear_integral,integral)
+
+    def test_empty_shelf_pivot_uses_live_in_place_turn_only(self):
+        from types import SimpleNamespace
+        import time
+        from drivers.locomotion_system import LocomotionSystem,FLOOR
+        from codex_g1.adaptive_speed import load_config
+        now=time.monotonic()
+        scan=(np.empty((0,2)),53.6,now)
+        rig=SimpleNamespace(course_floor=FLOOR,command_at=now,scan_info=scan,rear_scan_info=scan,
+            speed_config=load_config(),test=False,reverse_active=False,emergency=False,obstacle_contacts=[],
+            arms=SimpleNamespace(phase='idle',held=False,posture_fault=False,stock={'pick_dock':(5.23,2.47,np.pi/2)}))
+        def enabled(x=5.17,y=1.71,raw=(0,0,.3),slew=(0,0,.3)):
+            return LocomotionSystem.empty_pickup_pivot(rig,[x,y],raw,slew,53.62)
+        self.assertTrue(enabled())
+        self.assertTrue(enabled(raw=(0,0,-.3),slew=(0,0,-.2)))
+        for args in [dict(raw=(0,0,0)),dict(slew=(0,0,0)),dict(raw=(.12,0,.3)),dict(slew=(.12,0,.3)),
+                     dict(x=5.7),dict(y=2.48)]:
+            self.assertFalse(enabled(**args))
+        for obj,attr,value in [(rig,'course_floor','outdoor'),(rig,'emergency',True),(rig,'scan_info',None),
+                               (rig,'rear_scan_info',(scan[0],51.,now)),(rig,'command_at',now-4.),
+                               (rig,'reverse_active',True),(rig,'obstacle_contacts',['leg']),
+                               (rig.arms,'held',True),(rig.arms,'phase','pregrasp'),(rig.arms,'posture_fault',True)]:
+            old=getattr(obj,attr)
+            setattr(obj,attr,value)
+            self.assertFalse(enabled(),attr)
+            setattr(obj,attr,old)
+
+    def test_checkout_staging_feedback_requires_a_scoped_cross_aisle_step(self):
+        from types import SimpleNamespace
+        from drivers.locomotion_system import LocomotionSystem,FLOOR
+        rig=SimpleNamespace(course_floor=FLOOR,transfer_scope_at=2.,loaded_control_scope=lambda t:t==2.,
+                            arms=SimpleNamespace(stock={'drop_dock':(4.73,-6.27,np.pi/2)}))
+        def active(x=4.45,y=-7.23,heading_x=.99,v=.105):
+            return LocomotionSystem.checkout_staging_step(rig,(x,y),heading_x,v)
+        self.assertTrue(active())
+        self.assertTrue(active(x=5.21,heading_x=-.97))
+        for change in [dict(v=0.),dict(v=.28),dict(heading_x=.11),dict(x=3.8),dict(y=-6.69),dict(y=-7.8)]:
+            self.assertFalse(active(**change))
+        rig.course_floor='outdoor'
+        self.assertFalse(active())
+        rig.course_floor=FLOOR
+        rig.transfer_scope_at=None
+        self.assertFalse(active())
+
+    def test_checkout_steering_integral_never_reaches_pivot_input(self):
+        for sign in (-1.,1.):
+            a,b=VelocityTracker(),VelocityTracker()
+            def step(obj, v, w, scoped):
+                return obj.command([v,0.,sign*w],[4.45,-7.23,.79],[1.,0.,0.,0.],
+                                   [v,0.,0.],np.zeros(3),.02,staging_step=scoped)
+            for _ in range(130):
+                bounded=step(a,.105,.13,True)
+                normal=step(b,.105,.13,False)
+                np.testing.assert_allclose(bounded[:2],normal[:2])
+                self.assertLessEqual(abs(a.yaw_integral),.10001)
+                self.assertLessEqual(abs(bounded[2]),.48001)
+                self.assertGreater(sign*bounded[2],.38)
+            self.assertGreater(abs(normal[2]),.70)
+            self.assertEqual(step(a,0.,0.,True)[2],0.)
+            self.assertEqual(a.yaw_integral,0.)
+            self.assertGreater(abs(step(a,0.,.27,True)[2]),.70)
+
     def test_loaded_pivot_caps_stance_correction_in_both_directions(self):
         for sign in (-1.,1.):
             with self.subTest(sign=sign):

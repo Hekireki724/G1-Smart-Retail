@@ -346,7 +346,13 @@ class CourseArmSystem:
                 self.evidence['pickup_stance'].update(support_to_carton_m=depth,pelvis_to_carton_m=reach)
                 side=float((self.center[:2]-base[:2])@np.array([-heading[1],heading[0]]))
                 self.evidence['pickup_stance']['lateral_offset_m']=side
-                if depth > .543 or reach > .522 or abs(side)>.075:
+                # Forward lean and a far product use the same support
+                # margin. Keep the nominal envelope in a neutral stance.
+                # Near the 35 mm stance limit reserve the last 10 mm of
+                # supported reach before the arms leave the idle position.
+                reserve = max(0., lead-.025)
+                self.evidence['pickup_stance']['reach_reserve_m'] = reserve
+                if depth + reserve > .543 or reach > .522 or abs(side)>.075:
                     self.finish('取货前实测商品超出双足支撑下的抓取范围，已停止开臂')
                     return
             self.qref=q.copy()

@@ -72,6 +72,32 @@ class PickupStance(unittest.TestCase):
         self.assertIn('超出双足支撑',self.arm.reason)
         self.assertAlmostEqual(self.arm.evidence['pickup_stance']['support_to_carton_m'],.577)
 
+    def test_reach_reserves_support_when_leading_at_a_distant_shelf(self):
+        # Measured stance with the feet staggered 72 mm: both the old
+        # individual depth and lead thresholds passed before the forward tip.
+        self.feet[:,0] = [-.036,.036]
+        self.arm.center[0] = .537417
+        self.sample(1.,lead=.034585)
+        self.sample(2.6,lead=.034585)
+        info=self.arm.evidence['pickup_stance']
+        self.assertAlmostEqual(info['reach_reserve_m'],.009585)
+        self.assertLess(info['pelvis_to_carton_m'],.522)
+        self.assertLess(info['support_to_carton_m'],.543)
+        self.assertEqual((self.arm.status,self.arm.phase,self.arm.held),('failed','idle',False))
+        self.assertIsNone(self.arm.qref)
+        self.assertEqual(self.arm.reason,'取货前实测商品超出双足支撑下的抓取范围，已停止开臂')
+
+    def test_reach_preserves_neutral_and_close_stances(self):
+        for lead,depth in ((.024,.539),(.034,.515),(.025,.543),(.006,.52)):
+            with self.subTest(lead=lead,depth=depth):
+                self.setUp()
+                self.arm.center[0] = depth
+                self.sample(1.,lead=lead)
+                self.sample(2.6,lead=lead)
+                self.assertEqual(self.arm.phase,'pregrasp')
+                self.assertAlmostEqual(self.arm.evidence['pickup_stance']['reach_reserve_m'],
+                                       max(0.,lead-.025))
+
     def test_reach_stops_before_next_arm_command_on_forward_escape_lean_or_lift(self):
         for phase, lead, vx, pitch, foot_z, unsafe in [
             ('close', .064, .07, 0., .035, True),

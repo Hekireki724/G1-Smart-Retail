@@ -125,7 +125,8 @@ class VelocityTracker:
         self.filtered_yaw_rate=0.
 
     def command(self,desired,position,quaternion,velocity_world,omega_body,dt, *,
-                loaded_stop=False,transfer_stop=False,turn_center=None,loaded_approach=False, pickup_error=None, checkout_error=None, checkout_speed_limit=None):
+                loaded_stop=False,transfer_stop=False,turn_center=None,loaded_approach=False,
+                pickup_error=None,checkout_error=None,checkout_speed_limit=None,staging_step=False,empty_pivot=False,street_stop=False):
         desired=np.clip(np.asarray(desired,dtype=float),[-self.max_linear,-.2,-.3],[self.max_linear,.2,.3])
         rotation=rotation_matrix(quaternion)
         initial_integral=self.linear_integral.copy()
@@ -202,13 +203,20 @@ class VelocityTracker:
         else:
             self.heading_anchor=None
             error=desired[2]-float(omega_body[2])
-            self.yaw_integral=float(np.clip(self.yaw_integral+1.5*error*dt,-.35,.35))
+            # After a sustained small steering error, the carry PI can
+            # otherwise feed an almost full pivot into the final slow step.
+            # Limit yaw feedback only on the cross-aisle checkout approach.
+            trimming = staging_step and moving
+            bound = .10 if trimming else .35
+            self.yaw_integral=float(np.clip(self.yaw_integral+1.5*error*dt,-bound,bound))
             command[2]=2.*desired[2]+error+self.yaw_integral
+            if trimming:
+                command[2]=np.clip(command[2],-.48,.48)
         command = np.clip(command,[-.5,-.3,-.8],[self.policy_forward_max,.3,.8])
         if transfer_stop:
             command[:2] *= min(1.,.13/max(np.linalg.norm(command[:2]),1.e-9))
         if turn_center is not None:
-            # A loaded pivot is a yaw request. Accumulating the entire
+            # A station pivot is a yaw request. Accumulating the entire
             # stance offset as forward PI feedback can plant both feet
             # even with saturated yaw. Bound the policy input and bleed
             # the integral only during these measured, stationary turns.
@@ -221,6 +229,14 @@ class VelocityTracker:
                 command[:2]*=limit/magnitude
                 self.linear_integral=initial_integral*.997
             self.linear_integral=np.clip(self.linear_integral,-.21,.21)
+        if empty_pivot and not moving and abs(desired[2])>=.005:
+            # The unloaded network needs more lateral authority than it
+            # does while carrying. Preserve ordinary anchoring, but do not
+            # integrate a large planar step into a stationary turn.
+            magnitude=np.linalg.norm(command[:2])
+            if magnitude>.44:
+                command[:2]*=.44/magnitude
+                self.linear_integral=initial_integral
         if loaded_approach or pickup_error is not None:
             # Footfalls give the raw yaw rate short alternating spikes. Only
             # integrate tracking error that can still change the limited output.
@@ -259,4 +275,11 @@ class VelocityTracker:
         else:
             self.approach_yaw_integral=0.
             self.filtered_yaw_rate=float(omega_body[2])
+        if transfer_stop and street_stop and not moving and rotation[2,2] < .994:
+            # While yielding on the sidewalk a loaded torso may already
+            # lead both soles. Do not feed a sustained reverse step to
+            # the gait as it tries to recover support. Never add a
+            # forward step, or increase a requested turn.
+            command[0]=max(command[0],-.025)
+            command[2]=np.clip(command[2],-.38,.38)
         return command

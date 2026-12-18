@@ -111,6 +111,25 @@ class StationApproach(unittest.TestCase):
             final=next(row for row in self.commands if abs(row[0]-.14)<1.e-6)
             self.assertAlmostEqual(final[2],0.)
 
+    def test_scan_arriving_during_snapshot_is_fresh_but_stale_data_stops(self):
+        ctrl = self.rig(PICK_DOCK, offset=0.)
+        def incoming():
+            stamp = self.t
+            self.t += .0005
+            return ((np.empty((0,2)), stamp, self.t),)*2
+        ctrl._station_scan_pair = incoming
+        result = self.drive(ctrl, PICK_DOCK)
+        self.assertLess(result['distance_to_goal_m'], .10)
+        for sim_age, wall_age in ((.36, .001), (.01, 1.51), (.01, -.02)):
+            with self.subTest(sim_age=sim_age, wall_age=wall_age):
+                ctrl = self.rig(PICK_DOCK, offset=0.)
+                ctrl._station_scan_pair = lambda: ((np.empty((0,2)),self.t,self.t),
+                    (np.empty((0,2)),self.t-sim_age,self.t-wall_age))
+                with self.assertRaisesRegex(RuntimeError, "雷达或里程计"):
+                    self.drive(ctrl, PICK_DOCK)
+                self.assertFalse(any(v or w for _,v,w,_ in self.commands))
+                self.assertTrue(any(ev.args[0]=='station_telemetry_stop' for ev in ctrl._progress.call_args_list))
+
     def test_missing_scan_obstacle_person_cancel_and_map_stop(self):
         for failure in ['stale','laser','npc','cancel','contact','map']:
             with self.subTest(failure=failure):
@@ -241,9 +260,15 @@ class StationApproach(unittest.TestCase):
     def test_checkout_braking_uses_actual_support_even_at_identical_pelvis_position(self):
         # At the same 4.5 cm pelvis gap one stance can release the item, while
         # the other still needs an additional supported step before braking.
-        for depth,speed,expected_move in ((.49,0.,False),(.56,0.,True),
-                                          (.56,.15,False),(.56,-.10,True)):
-            with self.subTest(depth=depth,speed=speed):
+        for depth,speed,lead,planted,expected_move in (
+                (.49,0.,.045,True,False), (.56,0.,.045,True,True),
+                (.56,.15,.045,True,False), (.56,-.10,.045,True,True),
+                # A final step with 9 cm lead must brake before the pelvis
+                # can coast beyond the last clear checkout cell.
+                (.58,.055,.091,True,False), (.58,.055,.055,True,True),
+                (.58,.055,.091,False,True), (.58,.0,.091,True,True),
+                (.58,-.06,.091,True,True)):
+            with self.subTest(depth=depth,speed=speed,lead=lead,planted=planted):
                 ctrl=self.rig(DROP_DOCK,offset=0.)
                 self.observed_velocity=speed
                 measured=ctrl.control_pose
@@ -261,8 +286,38 @@ class StationApproach(unittest.TestCase):
                      patch('codex_g1.controller.time.sleep',side_effect=stop_after_sample), \
                      self.assertRaisesRegex(RuntimeError,'取消'):
                     G1Controller.approach_station(ctrl,DROP_DOCK,carrying=True,
-                        support_feedback=lambda pose:dict(depth=depth,lead=.045,both_down=True))
+                        support_feedback=lambda pose:dict(depth=depth,lead=lead,both_down=planted))
                 self.assertEqual(any(v>0. for _,v,_,_ in self.commands),expected_move)
+
+    def test_far_checkout_pauses_once_on_planted_stall_without_extending_timeout(self):
+        for supported, speed, pauses in ((True, .0, 1), (False, .0, 0), (True, .04, 0)):
+            with self.subTest(supported=supported, speed=speed):
+                ctrl = self.rig(DROP_DOCK, offset=-.05392, yaw_error_deg=3.15)
+                self.y = DROP_DOCK[1]-1.07856
+                original = ctrl.control_pose
+                ctrl.control_pose = lambda: dict(original(), execution_backend="joint_policy",
+                                                angular_velocity=[0.,0.,0.])
+                self.observed_velocity = speed
+                ctrl.approach_scope_pub = Mock()
+                ctrl.delivery_brake_pub = Mock()
+                def stand(dt):
+                    self.t += .14
+                with patch('codex_g1.controller.time.monotonic', side_effect=lambda: self.t), \
+                     patch('codex_g1.controller.time.sleep', side_effect=stand), \
+                     self.assertRaisesRegex(RuntimeError, "没有实测推进"):
+                    G1Controller.approach_station(ctrl, DROP_DOCK, carrying=True,
+                        support_feedback=lambda pose: dict(depth=1.59,lead=.069,both_down=supported))
+                events = [q for q in ctrl._progress.call_args_list if q.args[0]=='checkout_stance_pause']
+                self.assertEqual(len(events), pauses)
+                self.assertLessEqual(self.t, 29.3)
+                self.assertTrue(all(v<=.12 for _,v,_,_ in self.commands))
+                if pauses:
+                    self.assertGreaterEqual(events[0].kwargs['sim_time'], 2.25)
+                    v = [a[1] for a in self.commands]
+                    self.assertGreater(v[0],0.)
+                    first = v.index(0.)
+                    self.assertTrue(all(x==0. for x in v[first:first+3]))
+                    self.assertTrue(any(x>0. for x in v[first+3:]))
 
     def test_stalled_articulated_checkout_step_uses_measured_motion_and_both_scans(self):
         for blocked in (False, True):

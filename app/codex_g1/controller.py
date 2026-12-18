@@ -644,7 +644,8 @@ class G1Controller(Node):
         loaded_street = (physical_clock and approach_dock is not None and
                          self.oracle.manifest.get('scene_id') == 'outdoor')
         if loaded_street:
-            from .residential import loaded_bend_speed
+            from .residential import loaded_bend_speed, SidewalkDeparture
+            departure = SidewalkDeparture()
         last_progress = sim_start if physical_clock else wall_start
         best_goal_distance = math.dist(start_xy, goal)
         cumulative = [0.0]
@@ -680,7 +681,10 @@ class G1Controller(Node):
                 heading_error = normalize_angle(
                     math.atan2(look_y - y, look_x - x) - float(current["yaw"]))
 
-                if abs(heading_error) > math.radians(min(self.turn_in_place_deg, 40.0)):
+                entry_turn = loaded_street and departure.turning((x, y), heading_error)
+                if entry_turn:
+                    self.transfer_scope_pub.publish(Bool(data=True))
+                if entry_turn or abs(heading_error) > math.radians(min(self.turn_in_place_deg, 40.0)):
                     linear = 0.0
                     angular = math.copysign(self.max_angular, heading_error)
                     turn_started = loop_started
@@ -721,6 +725,7 @@ class G1Controller(Node):
                     )
                     if loaded_street:
                         linear = loaded_bend_speed(linear, heading_error)
+                        linear = departure.forward_limit((x, y), linear)
                     turn_started = None
                 if os.environ.get('G1_EXECUTION_BACKEND') != 'joint_policy' and linear > 0 and self.front_clearance is not None and self.front_clearance < self.clearance_margin_m:
                     if abs(heading_error) > math.radians(10):
@@ -908,6 +913,7 @@ class G1Controller(Node):
         last_trace, max_command = 0., 0.
         braking_stamp = None
         loaded_standstill_since = None
+        checkout_stuck_since = checkout_pause_until = None
         settled = []
         self._progress('station_approach_start', start=previous, target=list(dock))
         try:
@@ -920,14 +926,21 @@ class G1Controller(Node):
                 yaw = float(state['yaw'])
                 stamp = state['sim_stamp']
                 sim = stamp['sec'] + stamp['nanosec']/1e9
-                now = time.monotonic()
                 if (self.navigation_cancel.is_set() or self.locomotion_fault
                         or self.contact_active or self.collision_events != contacts):
                     raise RuntimeError("进站操作被取消、步态故障或检测到碰撞")
                 front, rear = self._station_scan_pair()
+                # A ROS callback may update a scan before the snapshot lock is
+                # acquired. Read the clock afterwards to avoid negative ages.
+                now = time.monotonic()
                 cfg = self.speed_config
                 if (now-self.odom_time > cfg['scan_max_wall_age'] or sim < last_stamp
                         or not scan_valid(front, sim, now, cfg) or not scan_valid(rear, sim, now, cfg)):
+                    self.stop()
+                    self._progress('station_telemetry_stop', sim_time=sim, previous_sim=last_stamp,
+                                   odom_wall_age=now-self.odom_time,
+                                   scan_ages=[None if s is None else dict(sim=sim-s[1], wall=now-s[2])
+                                              for s in (front, rear)])
                     raise RuntimeError("进站前后雷达或里程计数据无效")
                 travelled += math.dist(previous, xy)
                 previous = xy
@@ -970,7 +983,14 @@ class G1Controller(Node):
                         # may still make a fresh map- and lidar-checked step.
                         vx,vy = state['linear_velocity'][:2]
                         toward = max(0.,math.sin(yaw)*vx+math.cos(yaw)*vy)
-                        brake_distance = min(brake_distance,.012+.40*toward)
+                        # When both soles are planted well behind a moving
+                        # pelvis, reserve up to 12 mm for the last step.
+                        # At rest or when retreating no extra distance is
+                        # used. This only moves the brake earlier.
+                        reserve = 0.
+                        if support['both_down']:
+                            reserve = min(.012, .40*max(0.,support['lead']-.060), .25*toward)
+                        brake_distance = min(brake_distance,.012+.40*toward+reserve)
                 if braking_stamp is None and remaining <= brake_distance:
                     self.stop()
                     braking_stamp = sim
@@ -1022,6 +1042,26 @@ class G1Controller(Node):
                                 linear = .115
                         else:
                             loaded_standstill_since = None
+                        # A simultaneous turn and centerline correction can
+                        # leave the loaded stance planted before the belt.
+                        # Pause once to reset the gait's forward integrator.
+                        # Use the regular guards on every tick, and keep the
+                        # independent no-progress deadline running.
+                        if checkout_pause_until is None:
+                            planted = (scope_approach and support is not None and support['both_down']
+                                       and .45 < remaining < 1.40 and abs(lateral) <= .075
+                                       and abs(angle_to_table) < .12 and velocity < .012
+                                       and abs(state['angular_velocity'][2]) < .035)
+                            if not planted:
+                                checkout_stuck_since = None
+                            elif checkout_stuck_since is None:
+                                checkout_stuck_since = sim
+                            elif sim-checkout_stuck_since >= 1.25:
+                                checkout_pause_until = sim + .52
+                                self._progress('checkout_stance_pause', sim_time=sim,
+                                               remaining=remaining, lateral=lateral)
+                        if checkout_pause_until is not None and sim < checkout_pause_until:
+                            linear = angular = 0.
                     if loaded_far and abs(lateral) > .10:
                         linear = min(linear, .105)
                     if locked_base and remaining < .12:

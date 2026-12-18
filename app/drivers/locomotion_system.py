@@ -227,7 +227,7 @@ class LocomotionSystem:
     def on_approach_scope(self, msg):
         self.approach_scope_at = time.monotonic() if msg.data else None
 
-    def loaded_control_scope(self,stamp):
+    def loaded_control_scope(self,stamp, *, turning=False):
         now = time.monotonic()
         if (stamp is None or now-stamp > self.speed_config['command_max_wall_age'] or not self.arms.held
                 or self.arms.phase != 'carry' or self.loaded_delivery_brake or self.reverse_active
@@ -239,9 +239,37 @@ class LocomotionSystem:
             return False
         if not all(scan_valid(scan,self.next_policy,now,self.speed_config) for scan in (self.scan_info,self.rear_scan_info)):
             return False
-        # Only low-speed doorstep docking asks for this gait outside the store.
+        # A scoped, stationary departure turn can use the same bounded
+        # stance feedback as an indoor pivot. Never enable docking
+        # centering or issue a new velocity on account of this flag.
+        if turning:
+            return True
+        # Forward approach feedback remains confined to receiving shelves.
         return any(math.dist(self.arms.center[:2],receiving_site("outdoor:"+house,self.arms.product_id)[1][:2]) < 1.6
                    for house in HOUSE_IDS)
+
+    def empty_pickup_pivot(self, position, requested, command, stamp):
+        """Limit stance feedback only for an observed in-place turn at the selected shelf."""
+        if (self.test or self.course_floor != FLOOR or self.arms.held or self.arms.phase != 'idle'
+                or self.arms.posture_fault or self.reverse_active or self.emergency or self.obstacle_contacts
+                or np.linalg.norm(requested[:2]) >= .01 or np.linalg.norm(command[:2]) >= .01
+                or abs(requested[2]) < .005 or abs(command[2]) < .005):
+            return False
+        x, y, _ = self.arms.stock['pick_dock']
+        if math.hypot(position[0]-x, position[1]-(y-.85)) > .32:
+            return False
+        now = time.monotonic()
+        return (0. <= now-self.command_at <= self.speed_config['command_max_wall_age']
+                and all(scan_valid(scan,stamp,now,self.speed_config)
+                        for scan in (self.scan_info,self.rear_scan_info)))
+
+    def checkout_staging_step(self, position, heading_x, speed):
+        """Slow, loaded east/west steps before the checkout turn."""
+        if (self.course_floor != FLOOR or not .01 <= speed <= .18 or abs(heading_x) < .90
+                or not self.loaded_control_scope(self.transfer_scope_at)):
+            return False
+        x, y, _ = self.arms.stock['drop_dock']
+        return abs(x-position[0]) <= .85 and .67 <= y-position[1] <= 1.25
 
     def empty_pickup_approach(self, position, yaw):
         stamp = self.approach_scope_at
@@ -462,7 +490,11 @@ class LocomotionSystem:
                         self.shelf_stop_until=-1.
                     transfer_stop=self.update_transfer_braking(ecm,requested_command,command,p,rot,world_velocity)
                     turn_center=None
-                    if np.linalg.norm(command[:2])<.01 and self.loaded_control_scope(self.transfer_scope_at):
+                    street_pivot = (self.course_floor == 'outdoor' and abs(command[2]) >= .005
+                                    and np.linalg.norm(requested_command[:2]) < .01
+                                    and abs(requested_command[2]) >= .005)
+                    if np.linalg.norm(command[:2])<.01 and self.loaded_control_scope(
+                            self.transfer_scope_at, turning=street_pivot):
                         feet=[foot.world_pose(ecm) for foot in self.feet]
                         self.settle_shelf_departure(t,requested_command,command,p,rot,world_velocity,
                                                     (rot.T@world_omega)[2],feet)
@@ -489,8 +521,11 @@ class LocomotionSystem:
                                 self.checkout_speed_limit = guard['limit']
                     self.policy_command=self.tracker.command(command,p,quat,world_velocity,rot.T@world_omega,self.policy.dt,
                         loaded_stop=self.loaded_delivery_brake,transfer_stop=transfer_stop,
+                        street_stop=self.course_floor=='outdoor',
                         turn_center=turn_center,loaded_approach=self.loaded_approach,pickup_error=pickup_error,
-                        checkout_error=self.checkout_error,checkout_speed_limit=self.checkout_speed_limit)
+                        checkout_error=self.checkout_error,checkout_speed_limit=self.checkout_speed_limit,
+                        staging_step=self.checkout_staging_step(p,rot[0,0],command[0]),
+                        empty_pivot=self.empty_pickup_pivot(p,requested_command,command,t))
                     # The gait network was trained with its own arm swing. While the
                     # manipulation servo owns those joints, feed the gait network its neutral
                     # arm posture. Balance still uses measured IMU, feet, leg and waist states.

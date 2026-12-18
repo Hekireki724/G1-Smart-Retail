@@ -124,6 +124,32 @@ def doorstep_reach(arm, pose, center, feet, both_down):
     return lateral+.012 <= width*.5 and .07 <= forward <= (.205 if abs(SLOT_X[id_]) < .17 else .15) and .40 <= support_depth <= .54
 
 
+def sidewalk_corner(waypoints, goal, forward, grid):
+    """Avoid reversing the last short diagonal at a sidewalk-to-door turn."""
+    # The last off-grid lead may sit behind the walking line. Heading
+    # toward it can demand a 135 degree reversal mid-stride. Intersect the
+    # incoming straight with the docking line only if both legs stay free.
+    if len(waypoints) < 3:
+        return waypoints
+    prev, last, lead = waypoints[-3:]
+    def depth(p):
+        return sum((goal[i]-p[i])*forward[i] for i in range(2))
+    ahead = depth(last)
+    if (not 1.0 <= ahead < depth(lead) or abs(depth(prev)-ahead) > .015
+            or math.dist(last,lead) > .60):
+        return waypoints
+    corner = [goal[i]-ahead*forward[i] for i in range(2)]
+    side = [corner[i]-last[i] for i in range(2)]
+    if sum(side[i]*(last[i]-prev[i]) for i in range(2)) < 0.:
+        return waypoints
+    if (grid.clearance_at(corner) < .20 or not grid.line_is_free(last,corner)
+            or not grid.line_is_free(corner,goal)):
+        return waypoints
+    if math.dist(corner,last) < 1.e-6:
+        return waypoints[:-1]
+    return [*waypoints[:-1],corner]
+
+
 def loaded_street_speed(position, dock, cruise):
     """Limit joint-policy walking before a loaded bend or a crosswalk yield."""
     # The 2.30 m marked crossing runs along x=0. Include both sidewalk
@@ -134,6 +160,28 @@ def loaded_street_speed(position, dock, cruise):
     remaining = math.dist(position[:2], dock[:2])
     arrival_cap = .23 + .26*max(0., remaining-5.2)
     return min(cruise, crossing_cap, arrival_cap)
+
+
+class SidewalkDeparture:
+    """Turn the held load onto the sidewalk before requesting forward steps."""
+    def __init__(self):
+        self.aligned_at = None
+
+    def turning(self, xy, heading_error):
+        # A short first segment points across the pavement on exit. A noisy
+        # heading can re-enter the generic 40 degree gate mid-step. Release
+        # once per departure, then use the ordinary route and detour guards.
+        if self.aligned_at is None:
+            if abs(heading_error) > math.radians(7):
+                return True
+            self.aligned_at = tuple(xy[:2])
+        return False
+
+    def forward_limit(self, xy, linear):
+        if self.aligned_at is None:
+            return 0.
+        distance = math.dist(self.aligned_at, xy[:2])
+        return min(linear, .18 + .42*distance)
 
 
 def loaded_bend_speed(linear, heading_error):
@@ -148,11 +196,17 @@ def loaded_bend_speed(linear, heading_error):
     return min(linear, .15 + max(0., linear-.15)*(1.-ratio)**2)
 
 
+# The straight approach, final planted step and normal arrival must agree.
+# Otherwise a lateral error between 45 and 60 mm can leave both feet planted
+# while a very small forward command keeps requesting a turn at the shelf.
+DOCK_LATERAL_TOLERANCE = .06
+
+
 def doorstep_step(along, cross, angle, velocity, both_down, sim, since):
     """Make a small final step if both feet stay planted just short of the dock."""
     # A 2 cm/s request can rock the pelvis across the arrival threshold
     # without moving either foot. Only a quiet, aligned stance qualifies.
-    if not (both_down and .037 <= along < .12 and abs(cross) < .045
+    if not (both_down and .037 <= along < .12 and abs(cross) < DOCK_LATERAL_TOLERANCE
             and abs(angle) < .10 and velocity < .055):
         return False, None
     if since is None:
@@ -232,7 +286,8 @@ def deliver(mission, carried):
             lead = [goal[i]-1.45*forward[i] for i in range(2)]
             approach = mission.env.oracle.route(pose["position"][:2], lead)
             if approach["reachable"] and grid.line_is_free(lead, goal):
-                route = {**approach, "waypoints":[*approach["waypoints"],goal]}
+                sidewalk = sidewalk_corner(approach["waypoints"], goal, forward, grid)
+                route = {**approach, "waypoints":[*sidewalk,goal]}
         if not route["reachable"]:
             raise RuntimeError("地图没有可通行的持货路径")
         mission.record(active_route=route["waypoints"])
@@ -295,7 +350,7 @@ def deliver(mission, carried):
                 raise RuntimeError("住宅靠台缺少新鲜双雷达数据")
             if not mission.env.oracle.grid.line_is_free(xy, dock[:2]):
                 raise RuntimeError("住宅收货架前方通道受阻")
-            ready = along < .037 and abs(cross) < .06 and abs(angle) < .115
+            ready = along < .037 and abs(cross) < DOCK_LATERAL_TOLERANCE and abs(angle) < .115
             if (not ready and articulated and -.035 <= along <= .052
                     and abs(cross) < .095 and abs(angle) < .19):
                 feet, both_down = measured_foot_support(mission.arm().logs,sim)
@@ -312,7 +367,7 @@ def deliver(mission, carried):
             else:
                 quiet = None
                 turn = max(-.18, min(.18, angle + math.atan2(cross, max(.30, along))))
-                if articulated and along < .30 and abs(cross) < .045:
+                if articulated and along < .30 and abs(cross) < DOCK_LATERAL_TOLERANCE:
                     turn = max(-.18, min(.18, 1.65 * angle))
                 speed = min(.12, max(0., along * .48))
                 if articulated:

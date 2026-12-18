@@ -641,6 +641,10 @@ class G1Controller(Node):
         control_loops = 0
         zero_loops = 0
         physical_clock = os.environ.get("G1_EXECUTION_BACKEND") == "joint_policy"
+        loaded_street = (physical_clock and approach_dock is not None and
+                         self.oracle.manifest.get('scene_id') == 'outdoor')
+        if loaded_street:
+            from .residential import loaded_bend_speed
         last_progress = sim_start if physical_clock else wall_start
         best_goal_distance = math.dist(start_xy, goal)
         cumulative = [0.0]
@@ -715,6 +719,8 @@ class G1Controller(Node):
                         corner_cap,
                         clearance_cap,
                     )
+                    if loaded_street:
+                        linear = loaded_bend_speed(linear, heading_error)
                     turn_started = None
                 if os.environ.get('G1_EXECUTION_BACKEND') != 'joint_policy' and linear > 0 and self.front_clearance is not None and self.front_clearance < self.clearance_margin_m:
                     if abs(heading_error) > math.radians(10):
@@ -756,7 +762,8 @@ class G1Controller(Node):
                                (predicted['limit'] < .85*linear or sensor_limited))
                 if obstacle_wait.should_replan(progress_clock,constrained):
                     self.publish_velocity(0.,0.)
-                    repaired = detour(self.oracle.grid,(x,y),route[segment_hint+1:],people,self.speed_config)
+                    repaired = detour(self.oracle.grid, (x,y), route[segment_hint+1:], people,
+                                      self.speed_config, edge_reserve=.20 if loaded_street else 0.)
                     if repaired:
                         route = repaired
                         self.replans += 1
@@ -948,7 +955,8 @@ class G1Controller(Node):
                         vx, vy = state['linear_velocity'][:2]
                         world_vx = math.cos(yaw)*vx - math.sin(yaw)*vy
                         forward_speed = max(0., math.sin(yaw)*vx + math.cos(yaw)*vy)
-                        brake_distance = .024 + min(.069, .29 * forward_speed)
+                        # The unloaded base rocks back slightly as both feet settle.
+                        brake_distance = .011 + min(.054, .18 * forward_speed)
                 if scope_approach and loaded_delivery and support is not None:
                     # Feet, not just the swaying pelvis, must reach a stance from
                     # which the held box can be placed on the real checkout belt.

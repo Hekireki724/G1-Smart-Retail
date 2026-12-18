@@ -181,7 +181,7 @@ def checked_path(grid, xy, goal, extra):
     return None
 
 
-def detour(grid, xy, tail, obstacles, cfg):
+def detour(grid, xy, tail, obstacles, cfg, *, edge_reserve=0.):
     """Try a nearby downstream rejoin first. Keep the exact original destination."""
     body = math.hypot(max(cfg['front_extent'],cfg['rear_extent']),cfg['half_width'])+cfg['margin']
     local = [r for r in obstacles if math.dist(xy,r['position']) < 4.6]
@@ -199,6 +199,15 @@ def detour(grid, xy, tail, obstacles, cfg):
                if not grid.line_is_free(a,b,extra_blocked=extra)]
     if not blocked:
         return None
+    if edge_reserve > 0.:
+        # Extra clearance only for the temporary route. In particular, avoid
+        # asking a loaded biped to pivot on the last open cell of a sidewalk.
+        # If the gap is too tight we keep yielding, with live scans and the
+        # existing progress timer. Never widen the map or snap a pose.
+        j,i = np.nonzero(grid.free & (grid.obstacle_distance < edge_reserve))
+        extra.update(zip(i.tolist(),j.tolist()))
+        if grid.grid_index(*xy) in extra:
+            return None
     index = min(blocked[-1]+2,len(samples)-1)
     for rejoin in range(index, len(samples)):
         repaired = checked_path(grid,xy,samples[rejoin],extra)

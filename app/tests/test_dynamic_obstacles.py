@@ -107,6 +107,28 @@ class DynamicObstacles(unittest.TestCase):
         self.assertEqual(checked_path(self.grid,start,goal,set()),[start,goal])
         self.assertIsNone(checked_path(self.grid,start,[2.,0.],{self.grid.grid_index(2.,0.)}))
 
+    def test_loaded_pivot_does_not_use_last_sidewalk_cells(self):
+        self.grid.free[np.abs(self.grid.ys)>.91,:] = False
+        start, goal = (-1.6,0), [2.,0.]
+        person = {**self.ped, 'position':[.4,0.], 'velocity':[0.,0.]}
+        original = self.grid.free.copy()
+        fragile = detour(self.grid,start,[goal],[person],self.cfg)
+        self.assertIsNotNone(fragile)
+        self.assertLess(min(map(self.grid.clearance_at,fragile)),.20)
+        self.assertIsNone(detour(self.grid,start,[goal],[person],self.cfg,edge_reserve=.20))
+        np.testing.assert_array_equal(self.grid.free,original)
+        self.assertTrue(self.grid.line_is_free(start,goal))
+
+    def test_loaded_detour_still_works_with_turning_space(self):
+        target = [2.97,.03]
+        person = {**self.ped, 'position':[.4,0.], 'velocity':[0.,0.]}
+        route = detour(self.grid,(-1.6,0),[target],[person],self.cfg,edge_reserve=.20)
+        self.assertIsNotNone(route)
+        self.assertEqual(route[-1],target)
+        self.assertGreaterEqual(min(map(self.grid.clearance_at,route)),.20)
+        blocked = dynamic_cells(self.grid,[person],math.hypot(.30,.26)+.04)
+        self.assertTrue(all(self.grid.line_is_free(a,b,extra_blocked=blocked) for a,b in zip(route,route[1:])))
+
     def test_narrow_aisle_waits_until_obstacle_clears(self):
         self.grid.free[np.abs(self.grid.ys)>.4,:]=False
         stationary={**self.ped,'position':[.9,0.],'velocity':[0.,0.]}

@@ -14,10 +14,34 @@ from codex_g1.controller import G1Controller
 from codex_g1.course_arms import PICK_DOCK, DROP_DOCK
 from codex_g1.geometry import normalize_angle
 from codex_g1.map_oracle import SupermarketMapOracle
-from codex_g1.station_transfer import measured_foot_support, observe, plan, transfer, visible_straight_target
+from codex_g1.station_transfer import aisle_heading_cap, staging_heading, measured_foot_support, observe, plan, transfer, visible_straight_target
 
 
 class StationTransfer(unittest.TestCase):
+    def test_loaded_checkout_steers_on_lane_without_chasing_the_stop_point(self):
+        target = (5.73, -7.295)
+        for dx in (.357, .19, .10, -.19):
+            p = (target[0]+dx, -7.362)
+            requested = staging_heading(p, target)
+            axis = math.pi if dx>0 else 0.
+            self.assertLess(abs(normalize_angle(requested-axis)), .09)
+            self.assertGreater(math.sin(requested), 0.)
+        # Measured yaw as the loaded right-to-left approach started to lunge.
+        actual = math.radians(175.1)
+        self.assertLess(abs(staging_heading((6.087, -7.362),target)-actual), .03)
+        for dx,dy in ((.92,.04),(.36,-.26),(.0,.12),(-1.,.04)):
+            self.assertAlmostEqual(staging_heading((target[0]-dx, target[1]-dy),target),math.atan2(dy,dx))
+
+    def test_loaded_corner_does_not_accelerate_with_steering_saturated(self):
+        for sign in (-1, 1):
+            caps = [aisle_heading_cap(sign*i/1000.) for i in range(321)]
+            self.assertAlmostEqual(caps[0], .70)
+            self.assertTrue(all(a >= b for a,b in zip(caps, caps[1:])))
+            self.assertTrue(all(abs(a-b) < .01 for a,b in zip(caps, caps[1:])))
+            self.assertEqual(min(caps), .16)
+            self.assertEqual(caps[125], caps[160])
+            self.assertEqual(caps[125], .16)
+
     @classmethod
     def setUpClass(cls):
         root = Path(__file__).resolve().parents[1]

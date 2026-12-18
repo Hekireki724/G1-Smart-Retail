@@ -20,6 +20,28 @@ MAX_TRANSIT_SIM_SECONDS = 110.
 MAX_TRANSIT_WALL_SECONDS = 840.
 
 
+def aisle_heading_cap(error):
+    """Ease back into a loaded stride after aligning to the next aisle."""
+    # At 0.16 rad the old joint-policy follower jumped from 0.16 m/s to
+    # 0.25 m/s, then accelerated again while yaw was still near saturation.
+    # Hold the slow step through the bend. Blend into cruise without a
+    # speed discontinuity at either end of the steering interval.
+    a = min(1., max(0., (.125-abs(error))/.09))
+    return .16 + (ARTICULATED_AISLE_SPEED-.16)*a*a*(3.-2.*a)
+
+
+def staging_heading(xy, target):
+    """Steer along the checkout lane while still braking at its actual centre."""
+    dx, dy = target[0]-xy[0], target[1]-xy[1]
+    # The staging point is followed by a standing turn. Do not chase a
+    # few centimetres of depth error at an ever-increasing steering angle.
+    # Extend only the heading reference. Distance, obstacle, position and
+    # stopping tests still use the original target.
+    if abs(dy) < .14 and .04 < abs(dx) < .78:
+        dx = math.copysign(.78, dx)
+    return math.atan2(dy, dx)
+
+
 def observe(c, arms, contacts, state=None):
     state = c.control_pose() if state is None else state
     if (c.oracle.manifest.get('scene_id') != FLOOR or c.navigation_cancel.is_set()
@@ -36,7 +58,9 @@ def observe(c, arms, contacts, state=None):
     now = time.monotonic()
     if (now-c.odom_time > c.speed_config['scan_max_wall_age'] or
             not all(scan_valid(s,sim,now,c.speed_config) for s in (front,rear))):
-        raise RuntimeError("运输前后激光或里程计数据无效")
+        def ages(scan):
+            return "缺失" if scan is None else f"仿真 {sim-scan[1]:.3f} s，接收 {now-scan[2]:.3f} s"
+        raise RuntimeError(f"运输前后激光或里程计数据无效（前 {ages(front)}，后 {ages(rear)}，里程计 {now-c.odom_time:.3f} s）")
     return state, sim, np.concatenate((front[0],-rear[0])), up
 
 
@@ -107,6 +131,12 @@ def transfer(c, source, destination, arms):
     if math.dist(initial['position'][:2],source[:2]) >= .36:
         raise RuntimeError("未处于货架持货出发位")
     goal = [destination[0],destination[1]-.85]
+    if initial.get('execution_backend') == 'joint_policy':
+        # Leave a longer straight for a loaded walking approach. Keep the
+        # original handoff if the staging segment is occupied on the map.
+        inlet = [destination[0],destination[1]-1.025]
+        if c.oracle.grid.line_is_free(inlet,goal):
+            goal = inlet
     phase = 'depart'
     actual = [initial['position'][:2]]
     max_command = 0.
@@ -120,6 +150,16 @@ def transfer(c, source, destination, arms):
                                     monitor=checked_state)
         state, sim, points, _ = checked_state()
         mode, route = plan(c,state,points,goal)
+        if initial.get('execution_backend') == 'joint_policy' and mode=='astar':
+            # Replace only a verified, short, shallow final bend with a straight
+            # line to the same target. Re-test local occupancy and laser data en route.
+            extra = c._local_extra_blocked(state)
+            for j,q in enumerate(route[:-1]):
+                dx,dy = abs(q[0]-goal[0]),abs(q[1]-goal[1])
+                if (.75 <= dx <= 1.92 and dy < .26*dx
+                        and c.oracle.grid.line_is_free(q,goal,extra_blocked=extra)):
+                    route = route[:j+1] + [list(goal)]
+                    break
         actual.append(state['position'][:2])
         backend = initial.get('execution_backend')
         articulated = backend == 'joint_policy'
@@ -258,21 +298,24 @@ def transfer(c, source, destination, arms):
                     raise RuntimeError("持货底盘离开收银台进站通道")
             if phase == 'track':
                 facing = math.atan2(target[1]-xy[1],target[0]-xy[0])
+                if near_lane and .67 <= remaining <= 1.25:
+                    facing = staging_heading(xy, target)
                 error = normalize_angle(facing-yaw)
                 # The physical fixture only steps once facing within 0.32 rad.
                 if abs(error) <= .32:
                     linear = min(LOAD_SPEED,max(.075,.59*distance))
                     if abs(error) > .16:
                         linear = min(linear,.16)
-                if (articulated or locked) and 0. < linear and abs(error) < .16:
+                if (articulated or locked) and 0. < linear and abs(error) <= .16:
                     # Preserve normal tracking through small yaw corrections.
                     # Reserve the reaction and braking distance to the visible
                     # path vertex before requesting the higher locked-base speed.
-                    yaw_band = .035 if articulated else .055
-                    yaw_taper = .115 if articulated else .105
                     brake_margin = .28 if articulated else .13
-                    turn_weight = min(1.,max(0.,abs(error)-yaw_band)/yaw_taper)
-                    heading_cap = cruise_speed - (cruise_speed-LOAD_SPEED)*turn_weight
+                    if articulated:
+                        heading_cap = aisle_heading_cap(error)
+                    else:
+                        turn_weight = min(1.,max(0.,abs(error)-.055)/.105)
+                        heading_cap = cruise_speed - (cruise_speed-LOAD_SPEED)*turn_weight
                     distance_cap = max(LOAD_SPEED, stopping_speed(max(0.,distance-brake_margin),c.speed_config))
                     linear = min(cruise_speed,heading_cap,distance_cap)
                     if index == len(route)-1:
@@ -293,6 +336,12 @@ def transfer(c, source, destination, arms):
                     linear = angular = 0.
                     c._progress('carry_waypoint_braking', position=xy, sim_time=sim,
                                 target=target, yaw_error=error, speed=speed, up=up)
+                if (articulated and .65 < remaining < 1.34 and lateral <= 1.95
+                        and distance < 2.22 and linear > 0.):
+                    # Taper speed across the last planner samples, not just the
+                    # last one. Use measured lateral distance and the smaller
+                    # of the usual forward cap and this approach cap.
+                    linear = min(linear, .103 + min(.14,.096*max(0.,lateral-.15)))
                 if near_lane and linear > 0.:
                     # The old .25 m/s straight leg reached the line at .29 m/s
                     # despite already decreasing its command close to the goal.
@@ -408,6 +457,11 @@ def transfer(c, source, destination, arms):
                     quiet_since = None
                 else:
                     angular = max(-LOAD_ANGULAR,min(LOAD_ANGULAR,1.5*error))
+            if articulated and abs(angular)>.01 and ((phase=='aim_aisle' and aisle_turn_retried) or
+                                                    (phase=='align' and alignment_retried)):
+                # The measured rest/retry guard has fired. Overcome the
+                # loaded double-support dead zone within LOAD_ANGULAR.
+                angular = math.copysign(max(abs(angular),.185),angular)
             if phase in ('aim_aisle','aim_center','align') and abs(angular) > .01:
                 if abs(error) < turn_best-.02:
                     turn_best = abs(error)

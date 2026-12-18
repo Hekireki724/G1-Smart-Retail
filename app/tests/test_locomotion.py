@@ -125,6 +125,42 @@ class PolicyTests(unittest.TestCase):
         self.assertFalse(update())
         s.arms.held=True;s.arms.phase='place'
         self.assertFalse(update())
+    def test_street_brake_is_limited_to_loaded_stationary_forward_escape(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        from drivers.locomotion_system import LocomotionSystem
+        foot=Mock()
+        foot.world_pose.return_value.pos.return_value.x.return_value=0.
+        foot.world_pose.return_value.pos.return_value.y.return_value=0.
+        s=SimpleNamespace(transfer_scope_at=None,course_floor='outdoor',loaded_delivery_brake=False,
+                emergency=False,obstacle_contacts=[],arms=SimpleNamespace(held=True,phase='carry'),
+                policy_command=[-.149,0.,0.],transfer_braking=False,feet=[foot,foot])
+        # The loaded robot points towards negative Y at a crossing. Test
+        # measured lead and speed in the heading frame, not a world-axis sign.
+        def update(request=(0,0,0),command=(0,0,0),up=.9916,lead=.0545,v=.164):
+            rot=np.array([[0.,1.,0.],[-1.,0.,0.],[0.,0.,up]])
+            return LocomotionSystem.update_transfer_braking(s,None,request,command,
+                  np.array([0.,-lead,.79]),rot,np.array([0.,-v,0.]))
+        self.assertFalse(update(up=.998))
+        self.assertFalse(update(v=-.08))
+        self.assertFalse(update(lead=.025))
+        self.assertTrue(update())
+        self.assertTrue(update(lead=.01,v=0.))
+        self.assertFalse(update(request=(.12,0.,0.)))
+        self.assertTrue(update(request=(0.,0.,-.27),command=(0.,0.,-.27)))
+        self.assertFalse(update(command=(.05,0.,-.27)))
+        self.assertFalse(update(command=(0.,-.04,.05)))
+        s.arms.held=False
+        self.assertFalse(update())
+        s.arms.held=True
+        s.arms.phase='release'
+        self.assertFalse(update())
+        s.arms.phase='carry'
+        for key,active in [('emergency',True),('obstacle_contacts',['torso']),('loaded_delivery_brake',True)]:
+            original=getattr(s,key)
+            setattr(s,key,active)
+            self.assertFalse(update(),key)
+            setattr(s,key,original)
     def test_transfer_feedback_bounds_anchor_and_keeps_blue_brake_separate(self):
         def stop(**kw):
             tracker=VelocityTracker()
@@ -335,6 +371,23 @@ class PolicyTests(unittest.TestCase):
         for sign in (-1,1):
             p.target=np.ones(29)*100*sign
             np.testing.assert_allclose(p.torque(np.zeros(29),np.zeros(29)),sign*p.limits)
+    def test_loaded_pivot_caps_stance_correction_in_both_directions(self):
+        for sign in (-1.,1.):
+            with self.subTest(sign=sign):
+                tracker=VelocityTracker()
+                def yaw_step(x,turn_center):
+                    return tracker.command([0.,0.,sign*.27],[x,0.,.79],
+                                           [1.,0.,0.,0.],np.zeros(3),np.zeros(3),
+                                           .02,turn_center=turn_center)
+                center=np.zeros(2)
+                yaw_step(0.,center)
+                for _ in range(100):
+                    command=yaw_step(-.16,center)
+                    self.assertLessEqual(np.linalg.norm(command[:2]),.205001)
+                    self.assertGreater(sign*command[2],.5)
+                # An unloaded turn uses the general velocity tracker.
+                self.assertGreater(yaw_step(-.16,None)[0],.205)
+
     def test_stop_and_turn_hold_position(self):
         t=VelocityTracker()
         np.testing.assert_allclose(t.command([0,0,0],[0,0,.8],[1,0,0,0],[0,0,0],[0,0,0],.02),[0,0,0])
@@ -399,7 +452,7 @@ class RearLidarTests(unittest.TestCase):
                     sensor = pelvis.find(f"sensor[@name='{name}']")
                     self.assertEqual(sensor.findtext('topic'), topic)
                     self.assertEqual(sensor.findtext('always_on'), 'true')
-                    self.assertEqual(int(sensor.findtext('update_rate')), 10)
+                    self.assertEqual(int(sensor.findtext('update_rate')), 25)
                     np.testing.assert_allclose(
                         [float(v) for v in sensor.findtext('pose').split()], [x, 0, -0.40, 0, 0, yaw])
                     sweep = sensor.find('lidar/scan/horizontal')

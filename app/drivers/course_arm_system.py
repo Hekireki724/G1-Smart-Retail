@@ -16,6 +16,7 @@ from codex_g1.locomotion_policy import rotation_matrix
 
 from codex_g1.arm_kinematics import PALM, load_chains
 from codex_g1.residential import receiving_site
+from codex_g1.extraction import load_profile, shelf_target
 
 
 def vector(v):
@@ -67,6 +68,7 @@ class CourseArmSystem:
         self.qref=None
         self.held=False
         self.verified_carry=False
+        self.near_shelf=False
         self.action='rest'; self.status='idle'; self.phase='idle'; self.token=''
         self.reason=''; self.evidence={}; self.next=0.; self.next_write=0.
         self.center=None; self.velocity=None; self.wrist_positions=None; self.wrist_normals=None
@@ -282,7 +284,7 @@ class CourseArmSystem:
             self.item_rpy=[pose.rot().roll(),pose.rot().pitch(),pose.rot().yaw()]
         self.velocity=vector(vel) if vel is not None else np.zeros(3)
 
-    def apply_hold(self,ecm):
+    def apply_hold(self,ecm,t):
         if self.item is None or self.center is None or not self.item.valid(ecm):
             self.held=False;self.finish('商品实体已移除');return
         p,r=frame(self.item.world_pose(ecm))
@@ -311,7 +313,11 @@ class CourseArmSystem:
                 self.failed_pick(self.next-.035,'slip','提起时商品脱离双掌')
             else:self.finish('搬运时商品滑落，已停止任务')
             return
-        force=np.clip(180*(mid-p)+12*(palm_velocity-vel)+[0,0,self.stock['mass']*9.81],-22,22)
+        # Continuous set point: a closed hand can grip forward of its TCP.
+        # Do not apply a step of spring force to erase that measured offset.
+        load,bias=load_profile(t-self.grip_start)
+        target=mid+bias*self.grip_offset
+        force=np.clip(load*(180*(target-p)+12*(palm_velocity-vel)+[0,0,self.stock['mass']*9.81]),-22,22)
         omega=vector(self.item.world_angular_velocity(ecm))
         torque=np.clip(.6*np.cross(r[:,2],[0,0,1])-.05*omega,-.4,.4)
         self.item.add_world_wrench(ecm,Vector3d(*force),Vector3d(*torque))
@@ -511,6 +517,10 @@ class CourseArmSystem:
                 elif self.closed_since is None:self.closed_since=t
                 if self.closed_since is not None and t-self.closed_since>=.22:
                     self.lift_origin=self.wrist_positions.mean(axis=0).copy()
+                    self.grip_start=t
+                    self.grip_offset=self.center-self.lift_origin
+                    self.evidence['grip_offset_m']=self.grip_offset.tolist()
+                    self.near_shelf=True
                     self.held=True;self.phase='lift';self.phase_time=t
                     self.blocked_since=None
                     self.settled_since=None
@@ -523,6 +533,8 @@ class CourseArmSystem:
                 self.failed_pick(t,'approach','双掌未到达商品两侧的安全接近位')
         elif self.phase in ('lift','carry','reach'):
             center=base+(.34 if self.phase!='reach' else .36)*forward+[0,0,.23]
+            if getattr(self,'near_shelf',False) and self.held:
+                self.near_shelf=shelf_target(center,base,self.stock)
             if self.phase=='lift':
                 # Ease the measured palm midpoint into the body-relative carry pose.
                 age=t-self.phase_time
@@ -533,7 +545,7 @@ class CourseArmSystem:
                 else:
                     # Withdraw below the next shelf before raising the wrists toward
                     # the torso. Make room for the rear face of the deepest pack.
-                    withdrawn=clearance-forward*(.055+self.stock['size'][1]/2)
+                    withdrawn=clearance-forward*(.075+self.stock['size'][1]/2)
                     if age<2.25:
                         f=(age-1.3)/.95
                         center=clearance+(withdrawn-clearance)*f*f*(3.-2.*f)
@@ -678,5 +690,5 @@ class CourseArmSystem:
                            palms=self.wrist_positions.tolist(),joints=dict(zip(self.names,q.tolist())))
                 tmp=self.logs/'arms_state.tmp'
                 tmp.write_text(json.dumps(state));tmp.replace(self.logs/'arms_state.json')
-        if self.held:self.apply_hold(ecm)
+        if self.held:self.apply_hold(ecm,t)
         return self.qref

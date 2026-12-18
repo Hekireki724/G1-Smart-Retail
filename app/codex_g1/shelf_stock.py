@@ -6,6 +6,7 @@ from pathlib import Path
 APP = Path(__file__).resolve().parents[1]
 ASSORTMENT = APP/'config/shelf_assortment.json'
 SHELF_TOP = .7075
+UPPER_DECK_Z = 1.11
 FRONT_INSET = .022
 RACK_Y = dict(rack_A=3.30,rack_B=.45,rack_C=.45,rack_D=-2.65)
 LEGACY = {'milk_carton':'course_milk', 'juice_box':'course_juice'}

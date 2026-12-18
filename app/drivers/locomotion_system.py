@@ -300,13 +300,24 @@ class LocomotionSystem:
         return command,guard
 
     def update_transfer_braking(self,ecm,requested,command,p,rot,velocity):
+        # Street replanning can keep the commanded speed at zero for a full
+        # step. A loaded pelvis still moving beyond the feet must not be
+        # pulled back to the old anchor by a growing position integral.
+        # Only adjust stance feedback at zero translation. Never reissue a
+        # velocity, renew a stale command, or override the lidar guard.
+        street = self.course_floor == 'outdoor'
         stamp = self.transfer_scope_at
-        if (stamp is None or time.monotonic()-stamp > self.speed_config['command_max_wall_age']
-                or self.course_floor != FLOOR or self.loaded_delivery_brake or self.emergency
+        indoor = (self.course_floor == FLOOR and stamp is not None
+                  and time.monotonic()-stamp <= self.speed_config['command_max_wall_age'])
+        # A sidewalk dogleg can brake translation while retaining yaw.
+        # Indoors the transfer controller has a separate scoped pivot guard.
+        axes = 2 if street else 3
+        if (not (indoor or street) or self.loaded_delivery_brake or self.emergency
                 or self.obstacle_contacts or not self.arms.held or self.arms.phase != 'carry'
-                or np.linalg.norm(requested)>=.01 or np.linalg.norm(command)>=.01):
+                or np.linalg.norm(requested[:axes])>=.01 or np.linalg.norm(command[:axes])>=.01):
             self.transfer_braking = False
-        elif not self.transfer_braking and self.policy_command[0]<-.05 and rot[2,2]<.989:
+        elif (not self.transfer_braking and self.policy_command[0]<-.05
+              and rot[2,2]<(.994 if street else .989)):
             heading = rot[:2,0]
             heading = heading/max(np.linalg.norm(heading),1.e-9)
             feet = [foot.world_pose(ecm) for foot in self.feet]

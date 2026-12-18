@@ -7,6 +7,7 @@ import re
 
 from .grocery_art import RACKS, STANDS, MILK, BRASS, INK, PALETTE
 from . import grocery_art as art
+from codex_g1.shelf_stock import UPPER_DECK_Z
 
 
 def wall(mesh, uv, x, y, z, width, height, yaw=0):
@@ -153,18 +154,19 @@ def upgrade(root,out,kit):
     floor=kit.Mesh()
     floor.quad([(-12,-10,.002),(12,-10,.002),(12,10,.002),(-12,10,.002)])
     floor.emit(link,out,'porcelain','porcelain.jpg',rough=.57)
+    dz=UPPER_DECK_Z-1.08
     for code,x,y,length,cn,en,tone in RACKS:
         # Deck and posts follow the physical SDF to the millimetre.
         box(x,y,.05,length-.14,.66,.10,'#243232')
         box(x,y,.35,length,.78,.54,INK)
-        box(x,y,.99,length-.12,.035,.62,'#4c4234')
+        box(x,y,.99+dz/2,length-.12,.035,.62+dz,'#4c4234')
         for s in (-1,1):
             for post in (-1,1):
-                box(x+post*(length/2-.035),y+s*.355,1.,.055,.055,.78,'alloy')
+                box(x+post*(length/2-.035),y+s*.355,1.+dz/2,.055,.055,.78+dz,'alloy')
             n=math.ceil(length/.86)
             for j in range(n):
                 dx=(j-(n-1)*.5)*length/n
-                for z,h in [(.881,.34),(1.225,.23)]:
+                for z,h in [(.881+dz/2,.34+dz),(1.225+dz,.23)]:
                     wall(equipment,equip['board'],x+dx,y+s*.020,z,length/n-.004,h,math.pi if s>0 else 0)
             for i in range(n):
                 dx=(i-(n-1)*.5)*length/n
@@ -173,7 +175,7 @@ def upgrade(root,out,kit):
             box(x,y+s*.402,.109,length,.025,.038,BRASS)
             box(x+s*(length/2+.004),y,.38,.018,.786,.48,tone)
             wall(signs,text[code],x+s*(length/2+.016),y,.386,.761,.214,s*math.pi/2)
-        for idx,z in enumerate((.68,1.08,1.37)):
+        for idx,z in enumerate((.68,UPPER_DECK_Z,1.37+dz)):
             box(x,y,z,length+(.08 if idx==2 else .06),.84 if idx==2 else .83,.055,'oak' if idx==2 else MILK)
             for s in (-1,1):
                 box(x,y+s*.422,z,length+.045,.025,.059,tone)
@@ -190,15 +192,15 @@ def upgrade(root,out,kit):
         n=3 if length>7 else 2
         for i in range(n):
             cx=x+length*((i+1)/(n+1)-.5)
-            box(cx,y,1.579,1.36,.084,.326,INK)
+            box(cx,y,1.579+dz,1.36,.084,.326,INK)
             for s in (-1,1):
-                wall(signs,text[code],cx,y+s*.044,1.579,1.35,.316,math.pi if s>0 else 0)
-                box(cx+s*.55,y,1.422,.04,.054,.066,BRASS)
+                wall(signs,text[code],cx,y+s*.044,1.579+dz,1.35,.316,math.pi if s>0 else 0)
+                box(cx+s*.55,y,1.422+dz,.04,.054,.066,BRASS)
         for side in (-1,1):
-            box(x,y+side*.381,1.401,length,.033,.012,BRASS)
+            box(x,y+side*.381,1.401+dz,length,.033,.012,BRASS)
             for k in range(n):
                 xx=x+length*((k+1)/(n+1)-.5)
-                glow.box((xx,y+side*.436,1.373),(1.33,.004,.009))
+                glow.box((xx,y+side*.436,1.373+dz),(1.33,.004,.009))
     cases(link,mesh,labels,surf,prints,items)
     counters(box,mesh,surf,signs,text,glow)
 

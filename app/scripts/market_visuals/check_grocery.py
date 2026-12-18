@@ -7,12 +7,12 @@ from .grocery_art import RACKS, STANDS
 
 
 def check(root,folder):
-    from codex_g1.shelf_stock import STOCK
+    from codex_g1.shelf_stock import STOCK, UPPER_DECK_Z
     folder=Path(folder)
     link=root.find(".//link[@name='fixtures']")
     # Existing shelf trim extends to Y +/- .4425 and the old front signs to .458.
     # Limit the replacement to the previous fascia envelope.
-    bays=[(code,x-.5*w-.041,x+.5*w+.041,y-.443,y+.443,0,1.75) for code,x,y,w,*_ in RACKS]
+    bays=[(code,x-.5*w-.041,x+.5*w+.041,y-.443,y+.443,0,UPPER_DECK_Z+.67) for code,x,y,w,*_ in RACKS]
     bays += [(code,x-1.776,x+1.776,y-.601,y+.601,0,2.64) for code,x,y,*_ in STANDS]
     bays += [('POS',3.618,6.802,-5.912,-5.051,0,1.49),
              ('lift_back',7.498,10.502,-8.976,-8.78,0,3.001),

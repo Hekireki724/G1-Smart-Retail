@@ -208,7 +208,14 @@ class VelocityTracker:
         if transfer_stop:
             command[:2] *= min(1.,.13/max(np.linalg.norm(command[:2]),1.e-9))
         if turn_center is not None:
-            limit=.34 if abs(desired[2])>=.005 else .23
+            # A loaded pivot is a yaw request. Accumulating the entire
+            # stance offset as forward PI feedback can plant both feet
+            # even with saturated yaw. Bound the policy input and bleed
+            # the integral only during these measured, stationary turns.
+            turning = abs(desired[2]) >= .005
+            limit = .205 if turning else .23
+            if turning:
+                self.linear_integral *= .95
             magnitude=np.linalg.norm(command[:2])
             if magnitude>limit:
                 command[:2]*=limit/magnitude

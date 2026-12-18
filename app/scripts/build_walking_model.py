@@ -92,7 +92,7 @@ def build(implicit=False):
     lidar=copy.deepcopy(legacy.find("link[@name='pelvis']/sensor[@name='navigation_lidar']"))
     lidar.find('pose').text='0.30 0 -0.40 0 0 0'
     # Each scanner covers its own half plane at one-degree resolution.
-    lidar.find('update_rate').text='10'
+    lidar.find('update_rate').text='25'
     lidar.find('lidar/scan/horizontal/samples').text='181'
     lidar.find('lidar/scan/horizontal/min_angle').text=str(-np.pi/2)
     lidar.find('lidar/scan/horizontal/max_angle').text=str(np.pi/2)

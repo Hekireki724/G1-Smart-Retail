@@ -124,6 +124,42 @@ def doorstep_reach(arm, pose, center, feet, both_down):
     return lateral+.012 <= width*.5 and .07 <= forward <= (.205 if abs(SLOT_X[id_]) < .17 else .15) and .40 <= support_depth <= .54
 
 
+def loaded_street_speed(position, dock, cruise):
+    """Limit joint-policy walking before a loaded bend or a crosswalk yield."""
+    # The 2.30 m marked crossing runs along x=0. Include both sidewalk
+    # turns. Small avoidance doglegs can reverse yaw before the next step.
+    # Taper into both turns so a stop cannot follow a burst of cruise speed.
+    to_crossing = max(0., abs(position[0])-1.15)
+    crossing_cap = .215 + .21*to_crossing
+    remaining = math.dist(position[:2], dock[:2])
+    arrival_cap = .23 + .26*max(0., remaining-5.2)
+    return min(cruise, crossing_cap, arrival_cap)
+
+
+def loaded_bend_speed(linear, heading_error):
+    """Taper before a loaded sidewalk pivot, including short detour bends."""
+    # The generic follower may switch from turning in place to cruise at
+    # 40 degrees even while the next leg points across the current stride.
+    # Keep large heading corrections slow, restore full speed on straights.
+    error = abs(math.degrees(heading_error))
+    if error <= 6.:
+        return linear
+    ratio = min(1., (error-6.)/20.)
+    return min(linear, .15 + max(0., linear-.15)*(1.-ratio)**2)
+
+
+def doorstep_step(along, cross, angle, velocity, both_down, sim, since):
+    """Make a small final step if both feet stay planted just short of the dock."""
+    # A 2 cm/s request can rock the pelvis across the arrival threshold
+    # without moving either foot. Only a quiet, aligned stance qualifies.
+    if not (both_down and .037 <= along < .12 and abs(cross) < .045
+            and abs(angle) < .10 and velocity < .055):
+        return False, None
+    if since is None:
+        return False, sim
+    return sim-since >= .90, since
+
+
 def deliver(mission, carried):
     from std_msgs.msg import Bool
     from .station_transfer import measured_foot_support
@@ -169,9 +205,7 @@ def deliver(mission, carried):
         mission.check_cancel()
         check_item(mission.arm_state(),pose)
         if articulated and district.active == "outdoor":
-            # Ease off before turning from the street toward the receiving shelf.
-            remaining = math.dist(pose["position"][:2], dock[:2])
-            c.max_linear = min(cruise, max(.23,.23+.26*(remaining-5.2)))
+            c.max_linear = loaded_street_speed(pose["position"], dock, cruise)
         if articulated and (district.active == "store_f1" or mission.task["stage"] == "doorstep_docking"):
             c.transfer_scope_pub.publish(Bool(data=True))
         if c.contact_active or c.collision_events != mission.task["collision_start"]:
@@ -245,6 +279,7 @@ def deliver(mission, carried):
         mission.record(stage="doorstep_docking", detail="低速进入门旁收货位")
         deadline = time.monotonic() + 110
         quiet = None
+        planted_since = None
         while time.monotonic() < deadline:
             pose = c.control_pose()
             xy, yaw = pose["position"][:2], pose["yaw"]
@@ -266,6 +301,7 @@ def deliver(mission, carried):
                 feet, both_down = measured_foot_support(mission.arm().logs,sim)
                 ready = doorstep_reach(mission.arm_state(),pose,center,feet,both_down)
             if ready:
+                planted_since = None
                 c.stop()
                 if math.hypot(*pose["linear_velocity"][:2]) < .045:
                     quiet = sim if quiet is None else quiet
@@ -279,6 +315,15 @@ def deliver(mission, carried):
                 if articulated and along < .30 and abs(cross) < .045:
                     turn = max(-.18, min(.18, 1.65 * angle))
                 speed = min(.12, max(0., along * .48))
+                if articulated:
+                    supported = False
+                    if .037 <= along < .12:
+                        _, supported = measured_foot_support(mission.arm().logs, sim)
+                    step, planted_since = doorstep_step(
+                        along, cross, angle, math.hypot(*pose["linear_velocity"][:2]),
+                        supported, sim, planted_since)
+                    if step:
+                        speed = .105
                 points = np.concatenate((scans[0][0],-scans[1][0]))
                 guard = corridor_limit(points, speed, turn, c.speed_config)
                 person = pedestrian_limit(pose, speed, turn, c.pedestrians(), c.speed_config)

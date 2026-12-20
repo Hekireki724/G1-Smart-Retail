@@ -101,7 +101,10 @@ def main():
                 for capture in mission.glob("*.jpg"):
                     shutil.copyfile(capture, folder/capture.name)
                 return int(result["status"] != "success")
-            time.sleep(.7)
+            # The release audit requires samples at most .65 simulation
+            # seconds apart. Keep sampling densely only during placement.
+            placing = task["stage"] in ("placing", "doorstep_placing") or arm.get("action") == "place"
+            time.sleep(.10 if placing else .7)
     if not args.observe_order and call("/course/state")["task"].get("id") == task_id:
         call("/course/cancel", {"task_id":task_id})
     raise TimeoutError("仿真验收超时")

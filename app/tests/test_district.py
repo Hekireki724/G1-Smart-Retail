@@ -37,6 +37,17 @@ class Scenes(unittest.TestCase):
         for row in catalog:
             resolved=self.d.resolve(row['location_id'])
             self.assertEqual((resolved['position'],resolved['scene_id']),(row['position'],row['scene_id']))
+    def test_all_named_docks_match_dialog_and_spoken_house_numbers(self):
+        for row in self.d.search()['locations']:
+            with self.subTest(name=row['name']):
+                self.assertEqual(self.d.resolve(row['name']).get('location_id'), row['location_id'])
+        for name in ('超市入口','去超市大门','室外超市入口'):
+            self.assertEqual(self.d.resolve(name)['scene_id'], 'outdoor')
+        self.assertEqual(self.d.resolve('请带我到北侧三号住宅')['local_id'], 'house_1_2')
+        self.assertEqual(self.d.resolve('南侧一号住宅门旁收货架')['local_id'], 'parcel_house_-1_0')
+        self.assertEqual(self.d.resolve('二楼超市入口')['status'], 'needs_clarification')
+        self.assertEqual(self.d.resolve('二楼矿泉水')['status'], 'needs_clarification')
+
     def test_receiving_shelves_support_both_skus_and_reject_an_occupied_release(self):
         import math
         from codex_g1.course_arms import STOCK

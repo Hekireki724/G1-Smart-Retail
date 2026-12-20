@@ -125,6 +125,29 @@ class ControlTests(unittest.TestCase):
         self.assertEqual(result,{'id':'milk-test','status':'failed','error':'contact'})
         self.assertTrue(self.manager.motion_done.is_set())
 
+    def test_combined_navigation_and_delivery_waits_for_matching_order(self):
+        stages = iter(['carrying','outside_with_order','doorstep_released'])
+        def api(path, body=None, **kwargs):
+            if path == '/district/navigate':
+                return {'id':'visit','status':'success','scene_id':'store_f2'}
+            if path == '/course/task':
+                self.assertEqual(body['mode'], 'delivery')
+                self.assertEqual(body['destination'], 'outdoor:house_1_2')
+                self.assertEqual(body['product'], 'course_mineral_water')
+                return {'id':'water','status':'running'}
+            if path == '/course/state':
+                stage = next(stages)
+                return {'task':dict(id='water',stage=stage,
+                                    status='success' if stage=='doorstep_released' else 'running')}
+            return {}
+        with patch('g1_chat.remote', side_effect=api), patch('g1_chat.time.sleep'):
+            visit = self.manager.tool('current','navigate',{'destination':'二楼咖啡休息区'})
+            self.assertEqual(visit['scene_id'], 'store_f2')
+            result = self.manager.tool('current','fetch_product',
+                                       {'product':'course_mineral_water','destination':'outdoor:house_1_2'})
+        self.assertEqual(result, {'id':'water','status':'success','stage':'doorstep_released'})
+        self.assertTrue(self.manager.motion_done.is_set())
+
     def test_idle_task_does_not_cancel_but_prefix_is_injected(self):
         from g1_chat import NAVIGATION_TASK_PROMPT
         with patch('g1_chat.remote') as api, patch('g1_chat.shutil.which', return_value='test-codex'), \

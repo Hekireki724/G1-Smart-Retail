@@ -14,10 +14,27 @@ from codex_g1.controller import G1Controller
 from codex_g1.course_arms import PICK_DOCK, DROP_DOCK
 from codex_g1.geometry import normalize_angle
 from codex_g1.map_oracle import SupermarketMapOracle
-from codex_g1.station_transfer import aisle_heading_cap, staging_heading, measured_foot_support, observe, plan, transfer, visible_straight_target
+from codex_g1.station_transfer import aisle_heading_cap, facing_checkout, staging_heading, measured_foot_support, observe, plan, transfer, transit_seconds, visible_straight_target
 
 
 class StationTransfer(unittest.TestCase):
+    def test_loaded_rest_facing_checkout_does_not_request_another_sideways_turn(self):
+        x, y, yaw = DROP_DOCK
+        for sign in (-1., 1.):
+            self.assertTrue(facing_checkout(DROP_DOCK, (x + sign*.192, y-1.06), yaw-.105))
+            for offset, depth, angle in ((.23,1.,0.),(.192,.78,0.),(.192,1.35,0.),(.192,1.06,.14)):
+                self.assertFalse(facing_checkout(DROP_DOCK, (x+sign*offset,y-depth), yaw+angle))
+
+    def test_loaded_turns_and_brakes_count_even_on_equal_length_routes(self):
+        straight = [(0,0), (10,0), (20,0)]
+        bends = [(0,0), (5,0), (5,5), (10,5), (10,0)]
+        self.assertEqual(transit_seconds(straight, 0., 0., True), 205.)
+        self.assertEqual(transit_seconds(bends, 0., 0., False), 205.)
+        self.assertGreater(transit_seconds(bends, 0., 0., True), 250.)
+        self.assertAlmostEqual(transit_seconds(straight, 0., 0., True),
+                               transit_seconds(straight, 2*math.pi, -2*math.pi, True))
+        self.assertGreater(transit_seconds(straight, 0., math.pi/2, True), 205.)
+
     def test_loaded_checkout_steers_on_lane_without_chasing_the_stop_point(self):
         target = (5.73, -7.295)
         for dx in (.357, .19, .10, -.19):

@@ -51,7 +51,7 @@ const running = {id:'order0001',request_id:'request1',product:'course_dish_soap'
   mode:'fetch',status:'running',stage:'picking',started_at:100,measurements:[],detail:'核实相机定位、双掌夹持和商品离架'};
 
 async function layouts() {
-  for (const [width,height] of [[1366,768],[1920,1080],[390,844],[960,720],[320,650]]) {
+  for (const [width,height] of [[1366,768],[1920,1080],[390,844],[960,720],[526,760],[320,650]]) {
     await check('layout '+width+'x'+height,async(f,p)=>{
       const capture = [1366,1920,390].includes(width);
       const suffix = '-'+width+'x'+height;
@@ -59,12 +59,19 @@ async function layouts() {
         const data = await p.evaluate(()=>{
           const bounds = s=>document.querySelector(s).getBoundingClientRect();
           const image = bounds('#overhead'), cam = bounds('#miniEye'), map = bounds('#miniMap');
+          const clock = bounds('.simClock');
+          const clockClear = ['.telemetry','#miniEye','#miniMap','.views','.utility','.zoom','.presentBar'].every(s=>{
+            const r = bounds(s);
+            return !r.width || clock.left >= r.right || clock.right <= r.left || clock.top >= r.bottom || clock.bottom <= r.top;
+          });
           const w = Math.min(image.width, image.height * 4/3);
           return {width:innerWidth,overflow:document.documentElement.scrollWidth-innerWidth,
+            clockClear:clockClear && clock.width>0 && clock.right<=innerWidth && clock.top>=0,
             main_frame_width:Math.round(w),sensors_separate:cam.right<=map.left || cam.bottom<=map.top,sidebar_overflow:
               document.querySelector('aside').scrollHeight-document.querySelector('aside').clientHeight};
         });
         assert.equal(data.overflow,0);
+        assert.ok(data.clockClear);
         assert.ok(data.sensors_separate);
         return data;
       };
@@ -85,6 +92,67 @@ async function layouts() {
       assert.deepEqual(f.posts,[]);
     },{width,height});
   }
+}
+async function simulationSpeed() {
+  const one = '#simulation-speed [data-key="1"]', three = '#simulation-speed [data-key="3"]';
+  await check('simulation target and measured speed stay independent during a running order',async(f,p)=>{
+    // Older gateways and offline replays have no simulation field.
+    assert.equal(await p.locator('#simulation-speed button:disabled').count(),2);
+    f.state.simulation = {target:1,measured:.82};
+    f.state.task = {...running};
+    f.state.busy = true;
+    await atStatus(p,'running');
+    await atText(p,'#speed-measured','实测 0.82×');
+    await p.click(one);
+    await p.keyboard.press('ArrowRight');
+    assert.ok(await p.locator(three).evaluate(el=>el===document.activeElement));
+    assert.deepEqual(f.posts,[]);
+    let pending;
+    f.routes['/course/speed'] = route=>{pending=route};
+    await p.keyboard.press('Enter');
+    await until(()=>pending);
+    assert.equal(await p.locator('#simulation-speed button:disabled').count(),2);
+    assert.equal(await p.getAttribute(one,'aria-pressed'),'true');
+    assert.ok(await p.isEnabled('#course-stop'));
+    let stale;
+    f.routes['/course/state'] = route=>{stale=route};
+    await until(()=>stale);
+    f.state.task.stage = 'carrying';
+    const previous = structuredClone(f.state);
+    f.state.simulation = {target:3,measured:null};
+    await pending.fulfill({json:{simulation:f.state.simulation}});
+    await p.waitForSelector(three+'[aria-pressed=true]');
+    assert.equal(await p.textContent('#speed-measured'),'实测 —');
+    delete f.routes['/course/state'];
+    await stale.fulfill({json:previous});
+    await atText(p,'#job-stage','搬运商品');
+    assert.equal(await p.getAttribute(three,'aria-pressed'),'true');
+    f.state.simulation.measured = 1.05;
+    await atText(p,'#speed-measured','实测 1.05×');
+    await p.click('#mode [data-key=show]');
+    assert.ok(await p.isVisible('.presentBar [data-stop]:enabled'));
+    assert.equal(await p.getAttribute(three,'aria-pressed'),'true');
+    f.routes['/course/speed'] = route=>{
+      f.state.simulation={target:1,measured:.96};
+      return route.fulfill({json:{simulation:f.state.simulation}});
+    };
+    await p.click(one);
+    await p.waitForSelector(one+'[aria-pressed=true]');
+    assert.deepEqual(f.posts,[3,1].map(factor=>({path:'/course/speed',body:{factor}})));
+  });
+  await check('simulation clock refuses unavailable data and does not retry failed requests',async(f,p)=>{
+    f.state.simulation = {target:1,measured:1};
+    await p.waitForSelector(one+'[aria-pressed=true]');
+    f.routes['/course/speed'] = route=>route.fulfill({status:409,json:{error:'暂不可切换'}});
+    await p.click(three);
+    await atText(p,'#toast','暂不可切换');
+    await p.waitForSelector(one+'[aria-pressed=true]');
+    f.routes['/course/state'] = route=>route.fulfill({status:503,json:{}});
+    await atStatus(p,'offline');
+    assert.equal(await p.locator('#simulation-speed button:disabled').count(),2);
+    assert.equal(await p.textContent('#speed-measured'),'实测 —');
+    assert.deepEqual(f.posts,[{path:'/course/speed',body:{factor:3}}]);
+  });
 }
 async function views() {
   await check('single media nodes, mode switching, layers, fullscreen and Esc',async(f,p)=>{
@@ -110,7 +178,7 @@ async function views() {
     assert.equal(await p.locator('.expanded').count(),0);
     await p.keyboard.press('Escape');
     await p.waitForSelector('body:not(.full)');
-    assert.equal(await p.locator('.mk-indicator-pill').count(),5);
+    assert.equal(await p.locator('.mk-indicator-pill').count(),6);
     assert.equal(await p.locator('.mk-prism-light').count(),1);
     assert.ok(await p.evaluate(()=>originalViews.every(el=>el===document.getElementById(el.id))));
     assert.deepEqual(f.posts,[]);
@@ -561,6 +629,7 @@ async function linksAndRecovery() {
   browser=await launch();
   try {
     await layouts();
+    await simulationSpeed();
     await views();
     await orders();
     await linksAndRecovery();

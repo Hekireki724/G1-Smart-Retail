@@ -5,7 +5,7 @@ import time
 import numpy as np
 from std_msgs.msg import Bool
 
-from .adaptive_speed import STATION_POLL_SECONDS, corridor_limit, stopping_speed
+from .adaptive_speed import feedback_interval, STATION_POLL_SECONDS, corridor_limit, stopping_speed
 from .course_arms import STOCK, require_carry_feedback
 from .district import pedestrian_limit
 from .dynamic_obstacles import ObstacleWait, detour
@@ -18,6 +18,28 @@ ARTICULATED_AISLE_SPEED = .70
 LOAD_ANGULAR = .27
 MAX_TRANSIT_SIM_SECONDS = 110.
 MAX_TRANSIT_WALL_SECONDS = 840.
+
+
+def facing_checkout(dock, xy, yaw):
+    """The straight approach can remove this offset while closing the last metre."""
+    return (.80 <= dock[1]-xy[1] <= 1.34 and abs(dock[0]-xy[0]) <= .22
+            and abs(normalize_angle(dock[2]-yaw)) <= .12)
+
+
+def transit_seconds(route, start_yaw, end_yaw, articulated):
+    """Bound the whole transfer separately from the local progress watchdogs."""
+    segments = [(a, b) for a, b in zip(route, route[1:]) if math.dist(a, b) > 1e-6]
+    distance = sum(math.dist(a, b) for a, b in segments)
+    seconds = 45. + 2.*distance/LOAD_SPEED
+    if articulated:
+        # A loaded pivot is bracketed by measured stops. Budget the time
+        # for each bend, including the final turn to face the checkout.
+        headings = [start_yaw] + [math.atan2(b[1]-a[1], b[0]-a[0]) for a, b in segments] + [end_yaw]
+        for a, b in zip(headings, headings[1:]):
+            yaw = abs(normalize_angle(b-a))
+            if yaw > .075:
+                seconds += 2.*yaw/LOAD_ANGULAR + .65 + .50
+    return max(MAX_TRANSIT_SIM_SECONDS, seconds)
 
 
 def aisle_heading_cap(error):
@@ -171,13 +193,13 @@ def transfer(c, source, destination, arms):
         phase = 'brake_departure'
         index = 1
         transit_start = sim
-        distance_to_checkout = sum(math.dist(a,b) for a,b in zip(route,route[1:]))
-        # Shelf-to-checkout aisles may wrap around several full-size racks.
-        # Include measured turning / brake time while keeping the no-progress guard.
-        transit_budget = max(MAX_TRANSIT_SIM_SECONDS, 45. + 2.*distance_to_checkout/LOAD_SPEED)
+        transit_budget = transit_seconds(route, state['yaw'], destination[2], articulated)
+        # All detours share one reserve. Repeated replanning cannot reset
+        # either deadline or extend the mission indefinitely.
+        budget_ceiling = transit_budget + (MAX_TRANSIT_SIM_SECONDS if articulated else 0.)
         # The presentation renderer can run at 0.15 real-time factor. Keep
         # both time limits finite on a longer fixture-to-checkout A* route.
-        deadline = time.monotonic()+max(MAX_TRANSIT_WALL_SECONDS, transit_budget/.15+30.)
+        deadline = time.monotonic()+max(MAX_TRANSIT_WALL_SECONDS, budget_ceiling/.15+30.)
         brake_start = sim
         quiet_since = None
         last_sample = sim
@@ -213,7 +235,7 @@ def transfer(c, source, destination, arms):
                 if sim-safety_wait > 16.:
                     raise RuntimeError("行人持续占用持货安全距离")
                 last_progress = turn_progress = sim
-                time.sleep(STATION_POLL_SECONDS)
+                time.sleep(feedback_interval(c, STATION_POLL_SECONDS))
                 continue
             if safety_wait is not None:
                 # Re-enter loaded transit through a measured rest before pivoting.
@@ -387,7 +409,13 @@ def transfer(c, source, destination, arms):
                     # A loaded G1 can recoil after first crossing the staging
                     # centerline. Give the 90-degree pivot lateral clearance
                     # from the measured, settled position.
-                    if next_phase == 'align' and lateral > .13:
+                    # After a pivot rest the feet may already face the belt.
+                    # Turning back across the aisle here can leave the funnel.
+                    # Keep the normal table brake and all final stance checks.
+                    if (articulated and next_phase == 'align'
+                            and facing_checkout(destination, xy, yaw)):
+                        next_phase = 'brake_table_heading'
+                    elif next_phase == 'align' and lateral > .13:
                         if centering_passes >= 2:
                             raise RuntimeError("持货回中制动后未获得收银台转向余量")
                         center_direction = 1. if destination[0] > xy[0] else -1.
@@ -525,6 +553,9 @@ def transfer(c, source, destination, arms):
                 c.publish_velocity(0.,0.)
                 repaired = detour(c.oracle.grid,xy,route[index:],people,c.speed_config)
                 if repaired:
+                    if articulated:
+                        remaining_time = transit_seconds(repaired, yaw, destination[2], articulated)
+                        transit_budget = min(budget_ceiling, max(transit_budget, sim-transit_start+remaining_time))
                     mode,route,index = 'dynamic_astar',repaired,1
                     phase,brake_start,quiet_since = 'brake_waypoint',sim,None
                     turn_best = best_distance = math.inf
@@ -545,7 +576,7 @@ def transfer(c, source, destination, arms):
                             foot_lead_m=foot_lead, feet_down=feet_down if foot_lead is not None else None,
                             measured_speed_mps=speed,free_path_m=guard.get('free_path'),lidar_limit_mps=guard['limit'])
                 last_trace = sim
-            time.sleep(STATION_POLL_SECONDS)
+            time.sleep(feedback_interval(c, STATION_POLL_SECONDS))
         raise RuntimeError("持货运输超过墙钟时间上限")
     except Exception as exc:
         c.stop()
@@ -567,7 +598,7 @@ def transfer(c, source, destination, arms):
                         break
                 else:
                     quiet = None
-                time.sleep(STATION_POLL_SECONDS)
+                time.sleep(feedback_interval(c, STATION_POLL_SECONDS))
         raise
     finally:
         c.stop()

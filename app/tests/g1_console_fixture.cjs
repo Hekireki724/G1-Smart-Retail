@@ -20,7 +20,7 @@ async function launch() {
   const {chromium} = require(withCache ? bin('playwright') : 'playwright');
   const env = {...process.env};
   if (withCache) {
-    env.LD_LIBRARY_PATH = [path.join(pythonEnv, 'lib'), bin('libroot/usr/lib/x86_64-linux-gnu')].join(':');
+    env.LD_LIBRARY_PATH = [path.join(pythonEnv, 'lib'), bin('libroot/usr/lib/x86_64-linux-gnu'), env.LD_LIBRARY_PATH].filter(Boolean).join(':');
     env.FONTCONFIG_FILE = bin('fonts.conf');
   }
   return chromium.launch({

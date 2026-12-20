@@ -43,7 +43,7 @@ async function regress(){
     assert.equal(await p.inputValue('#course-product'),'course_biscuit_box');
     assert.equal(await p.inputValue('#course-address'),f.state.residences.at(-1).id);
     assert(await p.evaluate(()=>mediaNodes.every(n=>n===document.getElementById(n.id))));
-    assert.equal(await p.locator('.mk-indicator-pill').count(),5);
+    assert.equal(await p.locator('.mk-indicator-pill').count(),6);
     await p.click('#layers');await p.click('.layerMenu [data-fit]');
     assert(await p.isChecked('#settings [data-fit]'));
   });

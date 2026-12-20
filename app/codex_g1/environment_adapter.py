@@ -469,7 +469,8 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         try:
             if parsed.path == '/course/state':
-                _json_response(self, dict(ENV.course.state(), motion=ENV.ui_motion_lock.state()))
+                _json_response(self, dict(ENV.course.state(), motion=ENV.ui_motion_lock.state(),
+                                          simulation=ENV.district.simulation.state()))
             elif parsed.path == '/district/state':
                 _json_response(self,ENV.district.state())
             elif parsed.path == '/district/locations':
@@ -523,10 +524,25 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
         parsed = urlparse(self.path)
         try:
-            body = self._body()
-            if parsed.path in ('/oracle/cancel','/course/cancel','/district/npcs') and ENV.ui_motion_lock.state()['busy']:
+            try:
+                body = self._body()
+            except ValueError:
+                return _json_response(self, {"error": "请求需要有效的 JSON"}, 400)
+            if parsed.path in ('/oracle/cancel','/course/cancel','/district/npcs','/course/speed') and ENV.ui_motion_lock.state()['busy']:
                 return _json_response(self, {"error": "机器人正在切换模式或复位"}, 409)
-            if parsed.path in ('/course/mode', '/course/recover'):
+            if parsed.path == '/course/speed':
+                if not isinstance(body, dict) or set(body) != {'factor'}:
+                    return _json_response(self, {"error": "请仅指定仿真倍速 factor"}, 400)
+                try:
+                    result = ENV.district.simulation.change(body['factor'])
+                except ValueError as exc:
+                    return _json_response(self, {"error": str(exc)}, 400)
+                except BlockingIOError as exc:
+                    return _json_response(self, {"error": str(exc)}, 409)
+                except (RuntimeError, OSError, EOFError) as exc:
+                    return _json_response(self, {"error": str(exc) or "Gazebo 未确认倍速设置"}, 503)
+                _json_response(self, {"simulation": result})
+            elif parsed.path in ('/course/mode', '/course/recover'):
                 is_mode = parsed.path == '/course/mode'
                 action = body.get('mode' if is_mode else 'action')
                 allowed = ('articulated','locked') if is_mode else ('spawn','posture','unstick')

@@ -45,7 +45,7 @@
       <div id="elapsed" role="timer" aria-label="任务用时">--<span>:</span>--<span>:</span>--</div>
       <div class="readings">
         <div><span>位置 X / Y</span><strong id="pos">—</strong></div>
-        <div><span>仿真速度</span><strong id="vel">—</strong></div>
+        <div><span>行走速度</span><strong id="vel">—</strong></div>
         <div><span>双臂</span><strong id="grip">—</strong></div>
         <div><span>腿部</span><strong id="motion-actual">—</strong></div>
       </div>
@@ -54,6 +54,13 @@
         <span class="fps"><i data-lucide="video"></i>头机 <em id="cs">等待画面</em></span>
       </footer>
     </section>
+    <div class="simClock glass">
+      <div><span id="speed-label">仿真倍速</span><small id="speed-measured" title="仿真时间与实际用时的比值">实测 —</small></div>
+      <div id="simulation-speed" class="seg unselected" role="group" aria-labelledby="speed-label" aria-describedby="speed-measured">
+        <button type="button" data-key="1" aria-pressed="false" title="目标 1 倍速" disabled>1×</button>
+        <button type="button" data-key="3" aria-pressed="false" title="目标 3 倍速" disabled>3×</button>
+      </div>
+    </div>
     <div class="cameraTools">
       <div class="seg views glass" id="cams" role="group" aria-label="场景视角">
         <button data-key="robot" title="看 G1"><i data-lucide="focus"></i>跟随 G1</button>
@@ -210,6 +217,7 @@
 <dialog id="help" aria-label="操作说明">
   <div class="heading"><h2>操作说明</h2></div>
   <p>科研调试可配置任务。成果展示和全屏沿用当前任务、视角和选择。腿部模式独立控制，切换会重启课程仿真。</p>
+  <p>「仿真倍速」可在任务中切换。高亮按钮表示目标倍速，实测值表示每秒推进的仿真秒数，受设备负载影响。任务用时仍按实际时间计算。</p>
   <div class="job"><strong>场景相机</strong><p>左键拖动旋转，右键或 Shift 拖动平移。聚焦画面后可用方向键、Shift 加方向键、加减键。Home 恢复默认视角，Esc 依次退出浮层和全屏。</p></div>
   <p>图层中开启「完整画幅」可让场景画面避开面板。任务用时采用任务起止与服务器采样时间，刻度表示当前任务阶段。手动启用实色可以减少渲染开销。</p>
   <p>第一人称画面的绿色框表示商品与几何质量 Q，橙色框表示行人与置信度。点击小窗放大。地图选点后须点击开始导航。</p>

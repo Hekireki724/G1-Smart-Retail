@@ -8,6 +8,7 @@ from .locations import LocationCatalog,norm
 from .map_oracle import SupermarketMapOracle
 from .render_batches import render_scene
 from .adaptive_speed import stopping_speed
+from .simulation_speed import SimulationSpeed
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -78,6 +79,7 @@ def transport_worker(connection, fixture_partition=None):
     from gz.msgs10.scene_pb2 import Scene
     from gz.msgs10.boolean_pb2 import Boolean
     from gz.msgs10.pose_pb2 import Pose
+    from gz.msgs10.physics_pb2 import Physics
     from gz.msgs10.entity_pb2 import Entity
     from gz.msgs10.entity_factory_pb2 import EntityFactory
     from gz.msgs10.entity_factory_v_pb2 import EntityFactory_V
@@ -97,10 +99,16 @@ def transport_worker(connection, fixture_partition=None):
                 if not ok:raise RuntimeError('Gazebo scene is not responding')
                 result=[m.name for m in reply.model]
             else:
-                message={'create':EntityFactory,'create_multiple':EntityFactory_V,'remove':Entity,'set_pose':Pose}[operation]()
+                message={'create':EntityFactory,'create_multiple':EntityFactory_V,'remove':Entity,
+                         'set_pose':Pose,'set_physics':Physics}[operation]()
                 message.ParseFromString(payload)
-                ok,reply=node.request('/world/classroom/'+operation,message,type(message),Boolean,30000)
-                if not ok or not reply.data:raise RuntimeError('Gazebo '+operation+' failed')
+                if operation=='set_physics':
+                    # The nonblocking service only confirms queue insertion.
+                    ok,reply=node.request('/world/classroom/set_physics/blocking',message,Physics,Boolean,2000)
+                    if not ok or not reply.data:raise RuntimeError('Gazebo 未确认倍速设置')
+                else:
+                    ok,reply=node.request('/world/classroom/'+operation,message,type(message),Boolean,30000)
+                    if not ok or not reply.data:raise RuntimeError('Gazebo '+operation+' failed')
                 result=True
             connection.send((True,result))
         except Exception as exc:
@@ -159,6 +167,7 @@ class District:
         self.active=saved.get('scene_id',self.config.get('initial_scene','store_f1'));self.epoch=saved.get('epoch',0)+1;self.transition=False
         self.lock=threading.RLock();self.npc_rows={};self.npc_enabled=True
         self.mission={'status':'idle'};self.last_lease=0.;self.node=None
+        self.simulation=SimulationSpeed(self.call)
         self.attach(self.active)
     def attach(self,key):
         self.env.oracle=self.oracles[key];self.env.locations=self.catalogs[key]
@@ -176,10 +185,14 @@ class District:
         self.transport_connection,child=context.Pipe()
         self.transport_process=context.Process(target=transport_worker,args=(child,),daemon=True)
         self.transport_process.start();child.close();self.transport_lock=threading.Lock()
+        self._pending_speed_reply=False
         from gz.transport13 import Node
         from gz.msgs10.stringmsg_pb2 import StringMsg
         from gz.msgs10.boolean_pb2 import Boolean
+        from gz.msgs10.world_stats_pb2 import WorldStatistics
         self.node=Node();self.node.subscribe(StringMsg,'/district/npc_state',self.on_npc)
+        self.node.subscribe(WorldStatistics,'/world/classroom/stats',self.simulation.on_stats)
+        self.env.controller.simulation_speed=self.simulation
         self.npc_pub=self.node.advertise('/district/npcs_enabled',Boolean)
         def initialize():
             try:
@@ -230,7 +243,10 @@ class District:
         selected=None
         # Models commonly include the building name as well as the floor.
         # Keep the floor constraint: a wrong floor must never silently match.
-        indoor=bool(re.match(r'^(邻里超市|超市)',query))
+        # The supermarket entrance and its aliases belong to the street.
+        entrance = self.catalogs['outdoor'].get('market_entrance')
+        outdoor_name = norm(query) in {norm(v) for v in [entrance['name'], *entrance.get('aliases', [])]}
+        indoor=not outdoor_name and bool(re.match(r'^(邻里超市|超市)',query))
         if indoor:query=re.sub(r'^(邻里超市|超市)[的\s·]*','',query)
         for prefixes,key in [(('二楼','二层','2楼','2层','2F'),'store_f2'),(('一楼','一层','1楼','1层','1F'),'store_f1'),(('室外','街区'),'outdoor')]:
             prefix=next((value for value in prefixes if query.startswith(value) and len(query)>len(value)),None)
@@ -246,15 +262,32 @@ class District:
         if len(choices)!=1:return {'status':'needs_clarification','query':query,'candidates':choices[:12]}
         return choices[0]
     def transport(self,operation,payload=None):
-        with self.transport_lock:
+        # A scene operation may take tens of seconds. Never queue a speed
+        # change behind it, or the change could take effect after the UI timeout.
+        speed=operation=='set_physics'
+        if not self.transport_lock.acquire(blocking=not speed):
+            raise BlockingIOError('场景正在更新，请稍后再切换倍速')
+        try:
             if not self.transport_process.is_alive():raise RuntimeError('Gazebo transport worker exited')
+            # Discard any reply that arrived after the speed request timed out.
+            # It must never be mistaken for an acknowledgement of a scene change.
+            if getattr(self,'_pending_speed_reply',False):
+                if not self.transport_connection.poll(0):
+                    raise RuntimeError('等待 Gazebo 恢复响应')
+                self.transport_connection.recv()
+                self._pending_speed_reply=False
             self.transport_connection.send((operation,payload))
-            if not self.transport_connection.poll(40):
+            if not self.transport_connection.poll(4 if speed else 40):
+                if speed:
+                    self._pending_speed_reply=True
+                    raise TimeoutError('Gazebo 倍速设置确认超时')
                 self.transport_process.terminate()
                 raise RuntimeError('Gazebo transport worker timed out')
             ok,result=self.transport_connection.recv()
             if not ok:raise RuntimeError(result)
             return result
+        finally:
+            self.transport_lock.release()
     def call(self,service,request):
         return self.transport(service,request.SerializeToString())
     def entities(self):

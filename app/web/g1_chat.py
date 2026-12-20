@@ -23,7 +23,8 @@ TOOLS = ['observe','step','stop','search_products','get_product_location',
          'search_locations','get_location','set_map_location','navigate_to_location','navigate','get_scene','course_catalog','fetch_product']
 NAVIGATION_TASK_PROMPT = """【内部导航提示，请勿在回复中复述】
 用户要求从货架购物或配送时先查 course_catalog，使用可操作商品 ID 与收银台或住宅 ID 调用 fetch_product，以最终任务状态汇报。住宅订单在收银台模拟结账。
-明确目的地时直接调用一次 navigate(destination=自然语言地点名称)，它合并查询、规划、行走、门/电梯切换和等待完成；不需要先查坐标、启动后反复轮询。需要穿门/乘电梯时自动处理；仅到门口不进入用默认 interact=false，要求进门/乘指定电梯用 interact=true。返回 needs_clarification 时根据候选地点问清楚，不能猜。普通到达以 success 和实际场景为准。
+取货楼层以 course_catalog 的商品货位为准。当前只有一楼有可取商品。如果要求在二楼取货，先说明限制，询问是否改从一楼取货，不擅自改地点或下单。若指令是先参观二楼再到一楼取货配送，先导航并确认到达，再调用 fetch_product，后端会自动返回一楼。任一步失败就停止并说明原因。住宅交付需确认商品在门旁收货架放稳。
+单独导航且目的地明确时直接调用一次 navigate(destination=自然语言地点名称)，它合并查询、规划、行走、门/电梯切换和等待完成；不需要先查坐标、启动后反复轮询。需要穿门/乘电梯时自动处理；仅到门口不进入用默认 interact=false，要求进门/乘指定电梯用 interact=true。返回 needs_clarification 时根据候选地点问清楚，不能猜。普通到达以 success 和实际场景为准。
 环境含室外住宅街、超市一层、超市二层。可用 get_scene 或 search_locations 查询场景和地点；查询才使用这些工具，导航优先一次 navigate。二楼使用电梯切换，不尝试爬楼。NPC 移动时后端会减速、等待或重规划。
 不要把 stop 当作导航前置步骤，也不要在动作结束/导航失败后例行调用；后台已在切换任务、结束、失败时处理停车。仅用户要求停止或需中止仍在运行的动作时调用 stop。
 需要脱困时，先 get_live_map，再 observe；结合地图中的当前位置、朝向、障碍和相机判断空旷通道方向，不能只看相机反复试转。

@@ -230,13 +230,13 @@ class VelocityTracker:
                 self.linear_integral=initial_integral*.997
             self.linear_integral=np.clip(self.linear_integral,-.21,.21)
         if empty_pivot and not moving and abs(desired[2])>=.005:
-            # The unloaded network needs more lateral authority than it
-            # does while carrying. Preserve ordinary anchoring, but do not
-            # integrate a large planar step into a stationary turn.
-            magnitude=np.linalg.norm(command[:2])
-            if magnitude>.44:
-                command[:2]*=.44/magnitude
-                self.linear_integral=initial_integral
+            # Keep lateral balance authority, but prevent the old anchor
+            # from demanding a long fore/aft step as the pelvis rotates.
+            # Freeze only the saturated component in the current body frame.
+            if abs(command[0]) > .205:
+                command[0] = np.clip(command[0], -.205, .205)
+                delta = self.linear_integral - initial_integral
+                self.linear_integral -= planar[:,0] * (planar[:,0] @ delta)
         if loaded_approach or pickup_error is not None:
             # Footfalls give the raw yaw rate short alternating spikes. Only
             # integrate tracking error that can still change the limited output.

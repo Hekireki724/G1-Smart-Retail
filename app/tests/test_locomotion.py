@@ -420,14 +420,43 @@ class PolicyTests(unittest.TestCase):
             def turn(tracker,x,guarded):
                 return tracker.command([0.,0.,sign*.3],[x,0.,.79],[1.,0.,0.,0.],
                                        np.zeros(3),np.zeros(3),.02,empty_pivot=guarded)
-            for x in (0.,-.05,-.15,-.20):
+            for x in (0.,-.05,-.08,-.10):
                 np.testing.assert_allclose(turn(guard,x,True),turn(base,x,False))
             integral=guard.linear_integral.copy()
             for _ in range(50):
                 current=turn(guard,-.30,True)
-                self.assertAlmostEqual(np.linalg.norm(current[:2]),.44,places=6)
+                self.assertAlmostEqual(np.linalg.norm(current[:2]),.205,places=6)
                 self.assertGreater(current[2]*sign,.70)
             np.testing.assert_allclose(guard.linear_integral,integral)
+
+    def test_empty_pivot_keeps_lateral_balance_authority(self):
+        for sign in (-1.,1.):
+            base,guard=VelocityTracker(),VelocityTracker()
+            def turn(tracker,x,guarded):
+                return tracker.command([0.,0.,sign*.3],[0.,x,.79],[1.,0.,0.,0.],
+                                       np.zeros(3),np.zeros(3),.02,empty_pivot=guarded)
+            for x in (0.,-.05,-.10,-.15):
+                np.testing.assert_allclose(turn(guard,x,True),turn(base,x,False))
+            integral=guard.linear_integral.copy()
+            for _ in range(50):
+                current=turn(guard,-.30,True)
+                self.assertAlmostEqual(np.linalg.norm(current[:2]),.30,places=6)
+                self.assertGreater(current[2]*sign,.70)
+            self.assertAlmostEqual(guard.linear_integral[0],integral[0])
+
+    def test_empty_pivot_limited_along_rotating_body_axis(self):
+        for yaw in (-1.,0.,1.57):
+            q=[np.cos(yaw/2),0.,0.,np.sin(yaw/2)]
+            axis=np.array([np.cos(yaw),np.sin(yaw)])
+            for sign in (-1.,1.):
+                tracker=VelocityTracker()
+                tracker.command([0.,0.,.3],[0.,0.,.79],q,np.zeros(3),np.zeros(3),.02,empty_pivot=True)
+                for _ in range(50):
+                    out=tracker.command([0.,0.,.3],[*(-.20*sign*axis),.79],q,
+                                        np.zeros(3),np.zeros(3),.02,empty_pivot=True)
+                    self.assertAlmostEqual(out[0],sign*.205)
+                    self.assertAlmostEqual(axis@tracker.linear_integral,0.)
+                    self.assertGreater(out[2],0.)
 
     def test_empty_shelf_pivot_uses_live_in_place_turn_only(self):
         from types import SimpleNamespace

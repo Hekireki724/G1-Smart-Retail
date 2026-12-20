@@ -216,7 +216,7 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError as exc:
             self.send_json({'error':str(exc)},400)
             return
-        if self.path in ('/course/mode','/course/recover','/course/task','/course/arm','/course/cancel','/district/interact','/district/npcs'):
+        if self.path in ('/course/mode','/course/recover','/course/speed','/course/task','/course/arm','/course/cancel','/district/interact','/district/npcs'):
             try:
                 if length > 4096:
                     raise ValueError('request too large')

@@ -68,6 +68,11 @@ def read_sample(stock):
     if not (folder / 'result.json').is_file():
         folder = EVIDENCE / 'c1fedda142284ef492584abe448647ca'
         print('Using archived checkout fixture', folder, file=sys.stderr)
+    if not (folder / 'result.json').is_file():
+        # A published checkout contains the read-only capture instead of raw order logs.
+        replay = APP.parent / 'tools/readonly/sample'
+        data = json.loads((replay/'state.json').read_text())
+        return dict(pose=data['robot'], arm=data['state']['arm']), replay
     sample = json.loads((folder / 'result.json').read_text())['measurements'][1]
     if folder != MISSION:
         sample['arm'] = json.loads((EVIDENCE / 'gait-recovery/dish-soap.json').read_text())['selected']
@@ -110,12 +115,15 @@ def materialize():
     files = static_assets(view)
     files['/chat/map.png'] = dict(contentType='image/png', base64=encode(png))
     files['/api/oracle/map.png'] = dict(contentType='image/png', base64=encode(raw))
+    if (folder/'state.json').is_file():
+        frames = {'/overhead': [folder/'overhead.jpg', EVIDENCE/'shopping-20261130/doorstep.jpg'],
+                  '/camera': [folder/'source.jpg', APP/'tests/samples/course_detergent.jpg']}
+    else:
+        frames = {'/overhead': [folder/'at_pickup-observer.jpg', folder/'locating-observer.jpg'],
+                  '/camera': [EVIDENCE/'shop-vision/shelf-overlay.jpg', EVIDENCE/'shop-vision/detergent-camera.jpg']}
     return dict(files=files, state=state, district=district.state(), robot=robot,
                 locations=district.search(), map=info, local=env.locations.search(),
-                frames={'/overhead': [str(folder / 'at_pickup-observer.jpg'),
-                                      str(folder / 'locating-observer.jpg')],
-                        '/camera': [str(EVIDENCE / 'shop-vision/shelf-overlay.jpg'),
-                                    str(EVIDENCE / 'shop-vision/detergent-camera.jpg')]})
+                frames={key: list(map(str, pair)) for key, pair in frames.items()})
 
 
 if __name__ == '__main__':

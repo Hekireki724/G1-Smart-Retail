@@ -218,7 +218,7 @@ def deliver(mission, carried):
     from std_msgs.msg import Bool
     from .station_transfer import measured_foot_support
     from .station_reverse import scan_valid
-    from .adaptive_speed import corridor_limit
+    from .adaptive_speed import corridor_limit, feedback_interval
     from .district import pedestrian_limit
     from .controller import route_observer
     c = mission.env.controller
@@ -387,7 +387,7 @@ def deliver(mission, carried):
                 if articulated:
                     c.approach_scope_pub.publish(Bool(data=True))
                 c.publish_velocity(min(speed, guard["limit"], person["limit"]), turn if person["limit"] else 0.)
-            time.sleep(.05)
+            time.sleep(feedback_interval(c, .05))
         raise RuntimeError("未在住宅收货位稳定停靠")
     with_load(last_mile)
     at_site=mission.sample("at_residence")

@@ -10,6 +10,16 @@ FAST_SIM = os.environ.get('G1_FAST_SIM') == '1'
 ROUTE_POLL_SECONDS = .007 if FAST_SIM else .02
 STATION_POLL_SECONDS = .012 if FAST_SIM else .04
 
+def feedback_interval(controller, seconds):
+    """Keep enough feedback cycles per simulated second during a live speed switch."""
+    if getattr(getattr(controller, 'simulation_speed', None), 'target', 1) == 3:
+        # The fast launch profile already uses shortened route and station waits.
+        if FAST_SIM and seconds in (ROUTE_POLL_SECONDS, STATION_POLL_SECONDS):
+            return seconds
+        return seconds / 3.
+    return seconds
+
+
 CONFIG_PATH=Path(__file__).resolve().parents[1]/'config/adaptive_speed.json'
 def load_config():
     return json.loads(CONFIG_PATH.read_text())

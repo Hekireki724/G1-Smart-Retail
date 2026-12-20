@@ -27,7 +27,7 @@ route_observer = ContextVar("route_observer", default=None)
 
 from .dynamic_obstacles import LaserTracks, OdomHistory, ObstacleWait, checked_path, clusters, detour, dynamic_cells, fuse_tracks
 from .geometry import normalize_angle
-from .adaptive_speed import ROUTE_POLL_SECONDS, STATION_POLL_SECONDS
+from .adaptive_speed import feedback_interval, ROUTE_POLL_SECONDS, STATION_POLL_SECONDS
 from .adaptive_speed import load_config,scan_points,corridor_limit,path_limit,stopping_speed,rotation_map_is_free
 from .station_reverse import EXIT_DISTANCE, FLOOR, MAX_SPEED, REAR_SCAN_OFFSET, reverse_guard, scan_valid, station_at
 
@@ -268,7 +268,7 @@ class G1Controller(Node):
                 clearance_ok = not need_scan or self.front_clearance is not None
             if odom_ok and image_ok and scan_ok and clearance_ok:
                 return
-            time.sleep(0.05)
+            time.sleep(feedback_interval(self, 0.05))
         raise RuntimeError("G1 ROS state is not ready")
 
     def _odom(self) -> Odometry:
@@ -490,7 +490,7 @@ class G1Controller(Node):
                     last_yaw = float(current["yaw"])
                 elif time.monotonic() - last_progress > 10.0:
                     raise RuntimeError("turn made no progress")
-                time.sleep(0.05)
+                time.sleep(feedback_interval(self, 0.05))
             raise RuntimeError("turn timeout")
         finally:
             self.stop()
@@ -553,7 +553,7 @@ class G1Controller(Node):
                     last_progress = time.monotonic()
                 elif time.monotonic() - last_progress > 15.0:
                     raise RuntimeError("segment blocked without measured progress")
-                time.sleep(0.05)
+                time.sleep(feedback_interval(self, 0.05))
             raise RuntimeError("segment timeout")
         finally:
             self.stop()
@@ -643,6 +643,10 @@ class G1Controller(Node):
         physical_clock = os.environ.get("G1_EXECUTION_BACKEND") == "joint_policy"
         loaded_street = (physical_clock and approach_dock is not None and
                          self.oracle.manifest.get('scene_id') == 'outdoor')
+        pickup_staging = False
+        if physical_clock and approach_dock is not None and self.oracle.manifest.get('scene_id') == FLOOR:
+            from .course_arms import PICK_DOCKS
+            pickup_staging = tuple(approach_dock) in PICK_DOCKS
         if loaded_street:
             from .residential import loaded_bend_speed, SidewalkDeparture
             departure = SidewalkDeparture()
@@ -670,6 +674,12 @@ class G1Controller(Node):
                     fx, fy = math.cos(approach_dock[2]), math.sin(approach_dock[2])
                     near_lane = (abs(dy*fx-dx*fy) <= .095 and .70 <= dx*fx+dy*fy <= 1.2
                                  and abs(normalize_angle(approach_dock[2]-current["yaw"])) <= math.radians(30))
+                    # A shelf pre-stop is followed by an observed in-place turn
+                    # and a separate centreline approach. Chasing the last few
+                    # centimetres here can turn G1 away from the shelf first.
+                    if (pickup_staging and goal_remaining <= .12
+                            and abs(dy*fx-dx*fy) <= .07 and .77 <= dx*fx+dy*fy <= .93):
+                        near_lane = True
                 if goal_remaining <= arrival_radius or near_lane:
                     self._progress("fast_path_arrived", remaining_m=round(goal_remaining, 4),
                                    sim_stamp=current["sim_stamp"])
@@ -812,7 +822,7 @@ class G1Controller(Node):
                         dynamic_control=self.pedestrian_status,
                         sim_stamp=current["sim_stamp"])
                     last_log = time.monotonic()
-                time.sleep(ROUTE_POLL_SECONDS)
+                time.sleep(feedback_interval(self, ROUTE_POLL_SECONDS))
                 elapsed = time.monotonic() - loop_started
                 if turn_started is not None:
                     turn_wall += elapsed
@@ -1192,7 +1202,7 @@ class G1Controller(Node):
                                    front_scan_age_s=sim-front[1], rear_scan_age_s=sim-rear[1], pedestrian=person['pedestrian'])
                     last_trace = now
                 last_stamp = sim
-                time.sleep(STATION_POLL_SECONDS)
+                time.sleep(feedback_interval(self, STATION_POLL_SECONDS))
             raise RuntimeError("操作台进站超时")
         finally:
             self.stop()
@@ -1263,7 +1273,7 @@ class G1Controller(Node):
                         self.last_was_zero = command.linear.x == 0.
                         self.velocity_messages += 1
                         max_command = max(max_command, -command.linear.x)
-                time.sleep(STATION_POLL_SECONDS)
+                time.sleep(feedback_interval(self, STATION_POLL_SECONDS))
             raise RuntimeError("操作台后退离台超时")
         except Exception as exc:
             self._progress('station_reverse_stopped', station=station, start=start,
@@ -1344,7 +1354,7 @@ class G1Controller(Node):
                                    yaw_error_deg=round(math.degrees(error),2), forward=linear,
                                    guard=self.speed_status.get('reason'))
                     last_trace = now
-                time.sleep(STATION_POLL_SECONDS)
+                time.sleep(feedback_interval(self, STATION_POLL_SECONDS))
             raise RuntimeError("操作台侧向离台超时")
         finally:
             self.stop()

@@ -58,6 +58,31 @@ class StationApproach(unittest.TestCase):
              patch('codex_g1.controller.time.sleep',side_effect=advance or self.advance):
             return G1Controller.approach_station(ctrl,dock)
 
+    def test_sideways_arrival_near_shelf_hands_off_to_final_turn_only_in_pick_lane(self):
+        for dock, offset, depth, handoff in [
+                (PICK_DOCK, .065, .78, True),
+                (PICK_DOCK, .085, .78, False),
+                (PICK_DOCK, .020, .75, False),
+                (DROP_DOCK, .065, .78, False)]:
+            with self.subTest(dock=dock, offset=offset, depth=depth), \
+                    patch.dict('os.environ', G1_EXECUTION_BACKEND='joint_policy'):
+                c = self.rig(dock, offset, -127.)
+                self.y = dock[1] - depth
+                c.pose, c.lock = c.control_pose, threading.Lock()
+                c.arrival_radius_m, c.max_linear, c.max_angular, c.lookahead_m = .06, .70, .30, .45
+                c.velocity_messages = c.stop_command_events = 0
+                c.max_observed_linear = c.max_observed_angular = 0.
+                c._lookahead_point = Mock(side_effect=RuntimeError("continue tracking"))
+                route = [[self.x, self.y], [dock[0], dock[1]-.85]]
+                if handoff:
+                    result = G1Controller._follow_path(c, route, approach_dock=dock)
+                    self.assertGreater(result["final_goal_distance_m"], c.arrival_radius_m)
+                    c._lookahead_point.assert_not_called()
+                    c.stop.assert_called_once()
+                else:
+                    with self.assertRaisesRegex(RuntimeError, "continue tracking"):
+                        G1Controller._follow_path(c, route, approach_dock=dock)
+
     def test_both_docks_brake_on_centerline_without_turning_to_the_endpoint(self):
         for dock,offset,yaw in [(PICK_DOCK,-.10,6.),(DROP_DOCK,.10,-6.)]:
             with self.subTest(dock=dock):

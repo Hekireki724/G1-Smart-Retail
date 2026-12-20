@@ -345,6 +345,28 @@ body.show .presentBar {box-shadow:var(--rim)}
 .telemetry footer em {margin-left:auto;letter-spacing:-.025em;font:500 11px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .telemetry .subrow {flex-wrap:nowrap;white-space:nowrap}
 .telemetry h2 {gap:6px}
+.simClock {
+  position:absolute;display:flex;align-items:center;justify-content:space-between;
+  gap:8px;white-space:nowrap;font-size:13px;line-height:1.35;font-weight:600;
+  padding:5px 9px 5px 15px;border-radius:20px;
+}
+.simClock small {display:block;color:var(--dim);font-size:11px;font-weight:500}
+#simulation-speed {padding:3px}
+#simulation-speed button {width:46px;height:30px;padding:0;font-variant-numeric:tabular-nums}
+#simulation-speed button[aria-pressed=true] {color:var(--deep)}
+body:has(.float.expanded) .simClock {visibility:hidden}
+@media(min-width:901px) {
+  body:not(.show,.full) {
+    --clockH:52px;
+    --windowH:calc((max(100dvh,640px) - var(--bar) - var(--statH) - var(--clockH) - var(--gap)*3 - var(--edge))/2);
+  }
+  body:not(.show,.full) .simClock {
+    top:calc(var(--bar) + var(--statH) + var(--gap));left:var(--edge);
+    width:var(--instrument);height:var(--clockH);padding-inline:clamp(12px,1.3vw,22px);
+  }
+  body:is(.show,.full) .simClock {top:var(--bar);right:var(--edge);width:206px;border-radius:28px}
+  body.full .simClock {top:var(--edge)}
+}
 #elapsed {font-family:"Segoe UI Variable","Segoe UI","Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
 .local {gap:7px}
 #guide {top:var(--bar);bottom:auto;left:calc((100% + var(--safeL) - var(--safeR))/2);font-size:12px;background:#f6f8fadf}
@@ -457,6 +479,8 @@ body[data-finish=solid] :is(#notice,#motion-feedback:not(:empty)) {background:wh
   .stage .telemetry footer,.stage .telemetry :is(h2,.readings,.timeTitle) {display:none}
   .stage .telemetry .subrow {gap:0}
   .stage .telemetry #elapsed {font-size:18px;display:block}
+  .simClock {top:59px;right:92px;width:187px;height:38px;padding:2px 5px 2px 12px;font-size:12px;line-height:1.3}
+  #simulation-speed button {width:40px;height:28px}
   .top .identity {flex-wrap:nowrap}
   body .stage .float.expanded {position:fixed;inset:50% auto auto 50%;height:min(95dvh,calc(78vw + 100px));max-height:95dvh;max-width:94vw}
   body.working .stage .float.expanded {top:45%;max-height:calc(100dvh - 92px)}
@@ -471,6 +495,10 @@ body[data-finish=solid] :is(#notice,#motion-feedback:not(:empty)) {background:wh
   body.working:has(.float.expanded) .popStop {display:flex;z-index:15}
   aside {contain:layout;overflow:visible}
 }
+@media(max-width:525px) {
+  body .stage,body.show:not(.full) .stage,body.full .stage {--tools:151px}
+  .simClock {top:104px;left:10px;right:auto;width:208px}
+}
 @media(max-width:370px){
   .top .identity {padding-inline:8px 10px}
   .top .identity h1 {font-size:15px}
@@ -481,7 +509,8 @@ body[data-finish=solid] :is(#notice,#motion-feedback:not(:empty)) {background:wh
   .presentBar .stop svg {display:none}
 }
 @media(max-width:900px) and (max-height:510px) {
-  body.full .stage {--tools:54px;--windowH:0px;--extra:62px}
+  body.full .stage {--tools:104px;--windowH:0px;--extra:62px}
+  body.full .simClock {top:59px;left:10px;right:auto}
   body.full .stage .float:not(.expanded) {visibility:hidden}
   body.full .stage :is(.zoom,.telemetry) {display:none}
   body.full .presentBar {bottom:6px}

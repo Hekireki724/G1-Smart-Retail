@@ -117,6 +117,43 @@
   });
   for (const b of recoveryButtons) b.onclick = () => motionCommand(b.dataset.recovery, false);
 
+  // Clock changes use their own request lifecycle. They never take the motion
+  // lock or invalidate a task receipt, even while a delivery is running.
+  const speedButtons = all('#simulation-speed button');
+  const markSpeed = get('simulation-speed') && segment('simulation-speed', null, changeSpeed);
+  let simulation = null, speedPending = false, speedRevision = 0, speedAvailable = false;
+  function renderSpeed() {
+    if (!markSpeed) return;
+    const target = speedAvailable && simulation?.target;
+    const known = target === 1 || target === 3;
+    markSpeed(known ? String(target) : null);
+    for (const button of speedButtons) button.disabled = !known || speedPending;
+    const measured = simulation?.measured;
+    get('speed-measured').textContent = speedPending ? '切换中…' :
+      known && Number.isFinite(measured) && measured >= 0 ? '实测 '+measured.toFixed(2)+'×' : '实测 —';
+  }
+  async function changeSpeed(key) {
+    const factor = Number(key);
+    // Keep the last acknowledged target selected until Gazebo responds.
+    if (!speedAvailable || speedPending || (factor !== 1 && factor !== 3) || simulation?.target === factor) return;
+    speedPending = true;
+    renderSpeed();
+    try {
+      const {response,result} = await post('/course/speed', {factor}, 10000);
+      if (!response.ok || result.error || result.simulation?.target !== factor) {
+        throw Error(result.error || '未确认仿真倍速，请核对控制器状态');
+      }
+      simulation = result.simulation;
+    } catch (error) {
+      simulation = null;
+      ui.notify(error.name === 'Error' ? error.message : '未收到倍速回执，正在重新读取仿真状态');
+    } finally {
+      speedRevision++;
+      speedPending = false;
+      renderSpeed();
+    }
+  }
+
   function renderMotion() {
     const motion = online && state?.motion;
     const current = modeNames[motion?.mode];
@@ -363,6 +400,8 @@
     if (operating && voiceInput.isActive()) voiceInput.cancel();
     get('chat-form').inert = !online || operating;
     const connected = online && document.body.dataset.robotOnline === 'true' && document.body.dataset.sceneOnline === 'true';
+    speedAvailable = connected && !operating && !get('legs').inert;
+    renderSpeed();
     const connection = get('connection');
     connection.dataset.online = String(connected);
     connection.lastElementChild.textContent = connected ? 'Gazebo 已连接' : online ? '遥测等待中' : '任务离线';
@@ -516,6 +555,7 @@
 
   async function refresh() {
     const started = epoch;
+    const revision = speedRevision;
     try {
       const response = await fetch('/course/state',{cache:'no-store',signal:AbortSignal.timeout(6000)});
       if (!response.ok) throw Error();
@@ -524,6 +564,8 @@
           typeof next.busy !== 'boolean' || !next.motion || !Array.isArray(next.products) ||
           !Array.isArray(next.destinations) || !Array.isArray(next.arm_actions)) throw Error();
       if (started === epoch && accept(next)) {
+        // A poll started before a clock switch must not undo its newer response.
+        if (!speedPending && revision === speedRevision) simulation = next.simulation;
         online = true;
         sampledTask = next.task.id;
         sampleTime = Date.parse(response.headers.get('Date')) / 1000;

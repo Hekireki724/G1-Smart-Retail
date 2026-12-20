@@ -6,7 +6,9 @@ import threading
 
 
 def norm(value):
-    return re.sub(r'[\s·_\-]+', '', str(value).lower())
+    compact = re.sub(r'[\s·_\-]+', '', str(value).lower())
+    return re.sub(r'[一二三四](?=号(?:住宅|房屋))',
+                  lambda m: str('一二三四'.index(m[0]) + 1), compact)
 
 
 class LocationCatalog:

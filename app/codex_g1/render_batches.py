@@ -1,9 +1,9 @@
-"""Batch opaque shop fixtures using gz-common 5.7.1's native primitive meshes.
+"""Batch static shop fixtures using gz-common 5.7.1's native primitive meshes.
 
 render_primitives.json contains vertices, normals, texture coordinates and winding
 from MeshManager::MeshByName("unit_box"/"unit_cylinder"). Positions are baked
-into the containing SDF link frame. The renderer still applies the original
-material, shadow and visibility settings to each resulting visual.
+into the containing SDF link frame. RGB-visible batches keep the original
+materials. Range-only batches share materials within each sensor-sized tile.
 """
 import collections
 import copy
@@ -20,8 +20,9 @@ from . import market_scene
 
 CACHE_ROOT = Path(__file__).resolve().parents[1] / 'runtime' / 'render_batches'
 TEMPLATE = Path(__file__).with_name('render_primitives.json')
-VERSION = b'fixture-batches-2'
+VERSION = b'fixture-batches-3'
 MIN_LINK_VISUALS = 512
+LIDAR_TILE_M = 5.0
 VISUAL_SETTINGS = {'material', 'cast_shadows', 'visibility_flags', 'transparency'}
 COLOR_FIELDS = {'ambient', 'diffuse', 'specular', 'emissive'}
 
@@ -33,7 +34,7 @@ def numbers(text, length):
     return values
 
 
-def primitive(visual):
+def primitive(visual, *, lidar_only=False):
     if set(visual.attrib) != {'name'}:
         return None
     tags = [child.tag for child in visual]
@@ -50,15 +51,32 @@ def primitive(visual):
         if material.find('diffuse') is None or material.find('ambient') is None:
             return None
         for field in material:
+            if lidar_only and field.tag == 'pbr':
+                # Shop labels use albedo textures. Do not discard maps that
+                # affect geometry, or generalise this to arbitrary shaders.
+                metal = field.find('metal')
+                if (metal is None or len(field) != 1 or field.attrib or metal.attrib
+                        or any(x.tag not in ('albedo_map', 'roughness', 'metalness')
+                               or x.attrib or len(x) for x in metal)):
+                    return None
+                continue
             if field.tag not in COLOR_FIELDS | {'shininess', 'lighting'} or field.attrib or len(field):
                 return None
-            if field.tag in COLOR_FIELDS and numbers(field.text, 4)[3] != 1:
-                return None
+            if field.tag in COLOR_FIELDS:
+                alpha = numbers(field.text, 4)[3]
+                if alpha != 1 and not (lidar_only and 0 < alpha < 1):
+                    return None
         for field in visual:
             if field.tag in VISUAL_SETTINGS:
                 if field.tag != 'material' and (field.attrib or len(field)):
                     return None
-                value = tuple((child.tag, (child.text or '').strip()) for child in field) if field.tag == 'material' else (field.text or '').strip()
+                if field.tag == 'material' and lidar_only:
+                    # Only the two range scanners see mask 1. They need the
+                    # surfaces, not the distinct RGB colours or label maps.
+                    value = tuple(numbers(field.findtext(tag, '0 0 0 1'), 4)[3]
+                                  for tag in sorted(COLOR_FIELDS))
+                else:
+                    value = tuple((child.tag, (child.text or '').strip()) for child in field) if field.tag == 'material' else (field.text or '').strip()
                 settings.append((field.tag, value))
         shape = geometry[0]
         if shape.attrib or any(child.attrib or len(child) for child in shape):
@@ -87,6 +105,9 @@ def primitive(visual):
                 return None
     except (ValueError, OverflowError):
         return None
+    if lidar_only:
+        # Limit mesh extent for frustum culling and avoid one huge mesh.
+        settings.append(('lidar_tile', tuple(math.floor(x/LIDAR_TILE_M) for x in xyzrpy[:2])))
     return tuple(sorted(settings)), (shape.tag, scale, xyzrpy)
 
 
@@ -131,7 +152,8 @@ def obj_material(folder, element):
     for key, tag, default in fields:
         rgba = numbers(element.findtext(tag, default), 4)
         lines.append(key + ' ' + ' '.join(format(v, '.12g') for v in rgba[:3]))
-    lines.extend(['Ns ' + element.findtext('shininess','0'), 'd 1', 'illum 2'])
+    opacity = numbers(element.findtext('diffuse', '1 1 1 1'), 4)[3]
+    lines.extend(['Ns ' + element.findtext('shininess','0'), f'd {opacity:.12g}', 'illum 2'])
     raw = ('\n'.join(lines) + '\n').encode()
     path = folder / (hashlib.sha256(raw).hexdigest() + '.mtl')
     if not path.is_file():
@@ -169,7 +191,8 @@ def render_scene(path: Path) -> Path:
         return source
     data = source.read_bytes()
     template_data = TEMPLATE.read_bytes()
-    generator = hashlib.sha256(VERSION + template_data).hexdigest()[:16]
+    lidar_batches = os.environ.get('G1_LIDAR_BATCHES', os.environ.get('G1_FAST_SIM')) == '1'
+    generator = hashlib.sha256(VERSION + bytes([lidar_batches]) + template_data).hexdigest()[:16]
     cache = CACHE_ROOT.resolve() / generator
     key = hashlib.sha256(data + str(source).encode() + str(cache).encode()).hexdigest()
     output = cache / (key + '.sdf')
@@ -198,7 +221,8 @@ def render_scene(path: Path) -> Path:
                     continue
                 groups = collections.defaultdict(list)
                 for visual in visuals:
-                    candidate = primitive(visual)
+                    lidar_only = lidar_batches and visual.findtext('visibility_flags') == '1'
+                    candidate = primitive(visual, lidar_only=lidar_only)
                     if candidate is not None:
                         settings, instance = candidate
                         groups[settings].append((visual, instance))
@@ -218,6 +242,10 @@ def render_scene(path: Path) -> Path:
                     for field in group[0][0]:
                         if field.tag in VISUAL_SETTINGS:
                             visual.append(copy.deepcopy(field))
+                    if lidar_batches and visual.findtext('visibility_flags') == '1':
+                        material = visual.find('material')
+                        for texture in material.findall('pbr'):
+                            material.remove(texture)
                     geometry = ET.SubElement(visual, 'geometry')
                     ET.SubElement(ET.SubElement(geometry, 'mesh'), 'uri').text = str(obj)
                     for original, _ in group:

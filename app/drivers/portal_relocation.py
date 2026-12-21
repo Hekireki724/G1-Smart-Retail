@@ -156,6 +156,8 @@ class PortalRelocation:
         host.policy.last_observation = None
         limits = json.loads((self.root/'config/district.json').read_text())['speed_limits']
         host.speed_config['max_linear'] = min(load_config()['max_linear'],limits[scene])
+        if getattr(host,'pacer',None) is not None:
+            host.speed_config['max_linear'] = min(.5,host.speed_config['max_linear'])
         host.tracker = VelocityTracker(max_linear=host.speed_config['max_linear'])
         host.tracker.anchor = np.array([x,y])
         host.policy_command.fill(0.)
@@ -176,6 +178,7 @@ class PortalRelocation:
             host.arms.qref = None
             host.arms.neutral_arm_moment = None
             host.arms.waist_load_torque = host.waist_compensation = 0.
+            host.ankle_compensation = 0.
             host.waist_stamp = None
             host.arms.posture_fault = host.arms.unsafe_since = None
             host.arms.token = ''

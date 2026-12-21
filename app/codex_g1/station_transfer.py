@@ -1,6 +1,7 @@
 """Carry a physically held shelf product to its checkout receiving position."""
 import json
 import math
+import os
 import time
 import numpy as np
 from std_msgs.msg import Bool
@@ -268,6 +269,9 @@ def transfer(c, source, destination, arms):
                 # through another half step. Preserve that allowance even
                 # when the instantaneous forward velocity is close to zero.
                 stop_distance = min(.17,.095+.32*max(toward,0.)+max(toward,0.)**2/(2*.75))
+                if os.environ.get("G1_PHYSICS_PACER") == "1":
+                    # Leave extra lateral room for sway during the loaded pivot.
+                    stop_distance = min(.09,stop_distance)
                 lane = lane or lateral <= stop_distance
             near_lane = articulated and index == len(route)-1 and distance < 1.35
             foot_lead = None

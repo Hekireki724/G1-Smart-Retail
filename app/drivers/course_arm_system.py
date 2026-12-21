@@ -19,6 +19,14 @@ from codex_g1.residential import receiving_site
 from codex_g1.extraction import load_profile, shelf_target
 
 
+# Clamps are applied component-wise to each new force/torque, never to
+# Gazebo's input vectors. Keep the six numbers off the physics-step path.
+_FORCE_UPPER = Vector3d(22., 22., 22.)
+_FORCE_LOWER = -_FORCE_UPPER
+_TORQUE_UPPER = Vector3d(.4, .4, .4)
+_TORQUE_LOWER = -_TORQUE_UPPER
+
+
 def vector(v):
     return np.array([v.x(),v.y(),v.z()])
 
@@ -29,6 +37,9 @@ def frame(pose):
 
 
 class CourseArmSystem:
+    pregrasp_duration = 1.45
+    balance_reach = False
+
     def __init__(self, model, ecm, policy, runtime, balance_gait=False):
         self.logs=runtime/'locomotion/logs'
         self.logs.mkdir(parents=True,exist_ok=True)
@@ -39,6 +50,7 @@ class CourseArmSystem:
         self.neutral=policy.default[15:].copy()
         self.links=[Link(model.link_by_name(ecm, n.replace('_joint','_link'))) for n in self.names]
         self.chains=load_chains()
+        self.palm_surfaces=[PALM-chain.hand_surface for chain in self.chains]
         self.balance_gait=balance_gait
         self.wrists=(self.links[6], self.links[13])
         self.palm_offset=Vector3d(*PALM)
@@ -190,8 +202,8 @@ class CourseArmSystem:
         self.arm_geometry['signed_palm_span_m']=float((self.wrist_positions[0]-self.wrist_positions[1])@basis[:,1])
         # Project both actual rubber hand meshes on the closing axis. A
         # positive separation proves the two complete surfaces are disjoint.
-        self.inward_extents=[float(np.max((PALM-chain.hand_surface) @ (chain.sign*r.T@basis[:,1])))
-                             for chain,(_,r) in zip(self.chains,wrists)]
+        self.inward_extents=[float(np.max(surface @ (chain.sign*r.T@basis[:,1])))
+                             for surface,chain,(_,r) in zip(self.palm_surfaces,self.chains,wrists)]
         self.arm_geometry['hand_mesh_gap_m']=self.arm_geometry['signed_palm_span_m']-sum(self.inward_extents)
         if self.balance_gait:
             self.measure_waist_load(origin,basis)
@@ -199,7 +211,8 @@ class CourseArmSystem:
     def measure_waist_load(self,origin,basis):
         """Extra sagittal gravity moment from the two physical arms and carton."""
         self.waist_load_torque=0.
-        if self.phase!='idle' and not self.held:
+        reaching = self.balance_reach and self.phase in ('pregrasp', 'open', 'close', 'withdraw_pick')
+        if self.phase!='idle' and not self.held and not reaching:
             return
         forward=basis[:,0].copy()
         forward[2]=0.
@@ -212,6 +225,8 @@ class CourseArmSystem:
             self.neutral_arm_moment=arm_moment
         elif self.neutral_arm_moment is not None:
             payload_moment=float((self.wrist_positions.mean(axis=0)-origin)@forward)*self.stock['mass']*9.81
+            if not self.held:
+                payload_moment = 0.
             self.waist_load_torque=float(np.clip(self.neutral_arm_moment-arm_moment-payload_moment,-16.,0.))
 
     def track(self, center, lateral, separation, q, max_step=.075):
@@ -287,27 +302,31 @@ class CourseArmSystem:
     def apply_hold(self,ecm,t):
         if self.item is None or self.center is None or not self.item.valid(ecm):
             self.held=False;self.finish('商品实体已移除');return
-        p,r=frame(self.item.world_pose(ecm))
-        # The virtual grip applies a bounded wrench to the actual dynamic carton.
-        # Gravity, collisions and solver integration stay enabled throughout.
-        mid=np.mean(self.wrist_positions,axis=0)
-        vel=vector(self.item.world_linear_velocity(ecm))
-        palm_velocity=np.zeros(3)
+        # This runs on every physics step. Keep the 3-vectors in Gazebo's
+        # native format to avoid allocating arrays and full rotation matrices.
+        pose = self.item.world_pose(ecm)
+        p = pose.pos()
+        vel = self.item.world_linear_velocity(ecm)
         if self.balance_gait:
-            # Read the live velocity at each offset TCP. Damping against the
-            # world would drag the carton away from moving hands at each step.
-            frames=[frame(wrist.world_pose(ecm)) for wrist in self.wrists]
-            mid=np.mean([pos+rot@PALM for pos,rot in frames],axis=0)
-            velocities=[wrist.world_linear_velocity(ecm,self.palm_offset) for wrist in self.wrists]
-            if any(v is None for v in velocities):
+            # Damping is relative to both offset contact points, including
+            # angular motion of each wrist. Read both from this same step.
+            left, right = self.wrists
+            a, b = left.world_pose(ecm), right.world_pose(ecm)
+            mid = ((a.pos() + a.rot()*self.palm_offset) +
+                   (b.pos() + b.rot()*self.palm_offset)) * .5
+            v1 = left.world_linear_velocity(ecm, self.palm_offset)
+            v2 = right.world_linear_velocity(ecm, self.palm_offset)
+            if v1 is None or v2 is None:
                 self.posture_stop('持物时缺少手掌速度反馈，已解除夹持并停车')
                 return
-            observed=np.asarray([vector(v) for v in velocities])
-            if not np.isfinite(observed).all() or max(np.linalg.norm(observed,axis=1))>3.:
+            if not v1.is_finite() or not v2.is_finite() or max(v1.length(), v2.length()) > 3.:
                 self.posture_stop('持物时手掌速度异常，已解除夹持并停车')
                 return
-            palm_velocity=observed.mean(axis=0)
-        if np.linalg.norm(mid-p)>.23:
+            palm_velocity = (v1 + v2) * .5
+        else:
+            mid = Vector3d(*(self.wrist_positions[0] + self.wrist_positions[1])) * .5
+            palm_velocity = Vector3d.ZERO
+        if mid.distance(p) > .23:
             self.held=False
             if self.phase=='lift':
                 self.failed_pick(self.next-.035,'slip','提起时商品脱离双掌')
@@ -315,15 +334,21 @@ class CourseArmSystem:
             return
         # Continuous set point: a closed hand can grip forward of its TCP.
         # Do not apply a step of spring force to erase that measured offset.
-        load,bias=load_profile(t-self.grip_start)
-        target=mid+bias*self.grip_offset
-        force=np.clip(load*(180*(target-p)+12*(palm_velocity-vel)+[0,0,self.stock['mass']*9.81]),-22,22)
-        omega=vector(self.item.world_angular_velocity(ecm))
-        torque=np.clip(.6*np.cross(r[:,2],[0,0,1])-.05*omega,-.4,.4)
-        self.item.add_world_wrench(ecm,Vector3d(*force),Vector3d(*torque))
+        load, bias = load_profile(t - self.grip_start)
+        target = mid + Vector3d(*self.grip_offset)*bias
+        force = ((target-p)*180. + (palm_velocity-vel)*12. +
+                 Vector3d(0., 0., self.stock['mass']*9.81)) * load
+        force.min(_FORCE_UPPER)
+        force.max(_FORCE_LOWER)
+        omega = self.item.world_angular_velocity(ecm)
+        torque = pose.rot().z_axis().cross(Vector3d.UNIT_Z)*.6 - omega*.05
+        torque.min(_TORQUE_UPPER)
+        torque.max(_TORQUE_LOWER)
+        self.item.add_world_wrench(ecm, force, torque)
         # Transfer the weight and grip reaction back into the articulated robot.
+        reaction = force * (-.5)
         for link in self.wrists:
-            link.add_world_force(ecm,Vector3d(*(-.5*force)))
+            link.add_world_force(ecm, reaction)
 
     def prepare_pick(self,t,q,base,rot,feet,velocity,support_contacts,stopped):
         delta=base[:2]-feet[:,:2].mean(axis=0)
@@ -359,7 +384,7 @@ class CourseArmSystem:
             self.phase='pregrasp';self.phase_time=self.started=t
             self.pregrasp_start=q.copy()
             self.settled_since=None
-        elif t-self.phase_time>8.:
+        elif t-self.phase_time>(12. if self.balance_reach else 8.):
             self.finish('取货前骨盆与双足支撑未稳定，已停止开臂')
 
     def failed_pick(self,t,code,reason,*,withdraw=True):
@@ -468,7 +493,7 @@ class CourseArmSystem:
             # First swing forward with separated elbows. Reaching in from the
             # walking arm swing can sweep the hand through the same-side thigh.
             goal=np.array([-.72,.36,0.,.68,-.10,0.,0.,-.72,-.36,0.,.68,.10,0.,0.])
-            f=min(1.,(t-self.phase_time)/1.45)
+            f=min(1.,(t-self.phase_time)/self.pregrasp_duration)
             self.qref=self.pregrasp_start+(goal-self.pregrasp_start)*f*f*(3.-2.*f)
             if f==1 and max(abs(q-goal))<.18:
                 self.phase='open';self.phase_time=t

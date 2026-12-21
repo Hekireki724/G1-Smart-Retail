@@ -67,7 +67,9 @@ def _setup(context):
     if world_profile == "fast" and profile != "nav_only":
         raise ValueError("world_profile fast requires sensor_profile nav_only")
     from codex_g1.motion_model import select_model
-    spawn = select_model(spawn_by_profile[profile], os.environ.get('G1_MOTION_MODE','articulated'))
+    fast = os.environ.get('G1_FAST_SIM') == '1' and os.environ.get('G1_FAST_PHYSICS', '1') == '1'
+    mode = os.environ.get('G1_MOTION_MODE','articulated')
+    spawn = select_model(spawn_by_profile[profile], mode, fast=fast)
     from codex_g1.camera_profiles import world_with_head_display
     world = world_with_head_display(world,spawn,crowd=crowd)
     if not urdf.is_file() or not spawn.is_file():
@@ -95,6 +97,7 @@ def _setup(context):
             (":" + os.environ["PYTHONPATH"]) if os.environ.get("PYTHONPATH") else ""),
         "G1_RUNTIME_DIR": str(RUNTIME),
         "G1_B_API_PORT": str(port),
+        "G1_PHYSICS_PACER": "1" if fast and mode == "articulated" and spawn_enabled else "0",
         "G1_CMD_VEL_TOPIC": (
             "/nav/cmd_vel_sim" if direct_sim_control else "/nav/cmd_vel_request"),
         "G1_MAX_LINEAR": str(max_linear),

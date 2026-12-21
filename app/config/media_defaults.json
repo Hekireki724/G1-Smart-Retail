@@ -138,14 +138,14 @@
     },
     "local_fast": {
       "observer": {
-        "width": 1440,
-        "height": 1080,
-        "hz": 10
+        "width": 1152,
+        "height": 864,
+        "hz": 5
       },
       "head": {
         "width": 1280,
         "height": 960,
-        "hz": 10
+        "hz": 5
       },
       "jpeg_quality": 94,
       "jpeg_444": true,

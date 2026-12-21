@@ -75,6 +75,8 @@ class LocomotionSystem:
                 self.speed_config['max_linear']=min(self.speed_config['max_linear'],district['speed_limits'][district['initial_scene']])
         if sdf.get_bool('test_profile'):
             self.speed_config['max_linear']=min(1.0,float(os.environ.get('G1_SPEED_TEST_MAX',self.speed_config['max_linear'])))
+        if sdf.has_element('physics_step'):
+            self.speed_config['max_linear']=min(.5,self.speed_config['max_linear'])
         self.tracker=VelocityTracker(max_linear=self.speed_config['max_linear'])
         self.slew=CommandSlew(self.speed_config)
         self.scan_info=None
@@ -119,13 +121,29 @@ class LocomotionSystem:
             self.joints.append(joint)
         self.arms=CourseArmSystem(self.model,ecm,self.policy,RUNTIME,balance_gait=not self.locked_base)
         self.arms.course_floor=self.course_floor
+        if sdf.has_element('physics_step'):
+            self.arms.pregrasp_duration=2.25
+            self.arms.balance_reach=True
+            for chain in self.arms.chains:
+                chain.elbow_offset = .23
+        self.ankle_compensation=0.
         self.waist_compensation=0.
         self.waist_stamp=None
         self.waist_index=self.policy.names.index('waist_pitch_joint')
         self.portal=PortalRelocation(RUNTIME,ROOT)
         from robot_recovery import RobotRecovery
         self.recovery=RobotRecovery(RUNTIME,ROOT)
+        self.friction = (np.fromstring(sdf.get_string('joint_friction'),sep=' ')
+                         if sdf.has_element('joint_friction') else None)
+        self.pacer = None
         self.implicit=sdf.get_bool('implicit_damping')
+        if self.implicit:
+            # Only apply the share of derivative gain not already in DART.
+            self.policy.kd[[5,11,*range(15,29)]]=0.
+            if sdf.has_element('implicit_fraction'):
+                from codex_g1.simulation_speed import PhysicsPacer
+                self.pacer = PhysicsPacer()
+                self.policy.kd *= 1. - sdf.get_double('implicit_fraction')
         # A private physics fixture can drive the production command watchdog
         # and real lidar using its own transport partition.
         self.test=sdf.get_bool('test_profile') and not live_commands
@@ -438,6 +456,8 @@ class LocomotionSystem:
     def pre_update(self,info,ecm):
         if info.paused:return
         t=info.sim_time.total_seconds()
+        if self.pacer is not None:
+            self.pacer.tick(t)
         positions=[j.position(ecm) if j is not None else [0.] for j in self.joints]
         velocities=[j.velocity(ecm) if j is not None else [0.] for j in self.joints]
         pose=self.base.world_pose(ecm)
@@ -445,9 +465,10 @@ class LocomotionSystem:
         lv=self.base.world_linear_velocity(ecm)
         if any(x is None or not len(x) for x in positions+velocities) or pose is None or av is None or lv is None:return
         q=np.array([x[0] for x in positions]);qd=np.array([x[0] for x in velocities])
-        quat=np.array([pose.rot().w(),pose.rot().x(),pose.rot().y(),pose.rot().z()])
+        orientation, position = pose.rot(), pose.pos()
+        quat=np.array([orientation.w(),orientation.x(),orientation.y(),orientation.z()])
         rot=rotation_matrix(quat)
-        p=np.array([pose.pos().x(),pose.pos().y(),pose.pos().z()])
+        p=np.array([position.x(),position.y(),position.z()])
         world_omega=np.array([av.x(),av.y(),av.z()])
         world_velocity=np.array([lv.x(),lv.y(),lv.z()])
         if self.recovery and self.recovery.tick(self,t,ecm,p,rot,world_velocity,world_omega):
@@ -526,6 +547,24 @@ class LocomotionSystem:
                         checkout_error=self.checkout_error,checkout_speed_limit=self.checkout_speed_limit,
                         staging_step=self.checkout_staging_step(p,rot[0,0],command[0]),
                         empty_pivot=self.empty_pickup_pivot(p,requested_command,command,t))
+                    if (self.arms.balance_reach and self.arms.phase in ('idle','carry')
+                            and requested_command[0] > .01 and command[0] > .01
+                            and not self.speed_status.get('hard_stop',False)
+                            and world_velocity[:2] @ rot[:2,0] > 0.):
+                        # Avoid pulling the feet backwards when both trail
+                        # the pelvis. Retain the two-axis checkout envelope.
+                        soles = [foot.world_pose(ecm) for foot in self.feet]
+                        if all(sole is not None for sole in soles):
+                            lag = min((p[0]-f.x())*rot[0,0] + (p[1]-f.y())*rot[1,0] for f in soles)
+                            if lag > .035:
+                                ceiling = self.speed_status.get('limit',command[0])
+                                if self.checkout_speed_limit is not None:
+                                    ceiling = min(ceiling, math.sqrt(max(0.,
+                                        self.checkout_speed_limit**2-self.policy_command[1]**2)))
+                                if self.loaded_approach:
+                                    ceiling = min(ceiling,.29)
+                                step = min(command[0], ceiling, 5.*(lag-.035))
+                                self.policy_command[0] = max(self.policy_command[0],step)
                     # The gait network was trained with its own arm swing. While the
                     # manipulation servo owns those joints, feed the gait network its neutral
                     # arm posture. Balance still uses measured IMU, feet, leg and waist states.
@@ -561,12 +600,6 @@ class LocomotionSystem:
             self.policy.target[15:]=arm_target
         if self.fault:
             torques=np.clip(-2.*qd,-self.policy.limits,self.policy.limits)
-        elif self.implicit:
-            torques=self.policy.torque(q,qd)
-            # Small arm/wrist inertias need the derivative term inside the physics solver.
-            mask=np.array([5,11,*range(15,29)])
-            torques[mask]=np.clip(self.policy.kp[mask]*(self.policy.target[mask]-q[mask]),
-                                 -self.policy.limits[mask],self.policy.limits[mask])
         else:
             torques=self.policy.torque(q,qd)
         if self.locked_base:
@@ -576,10 +609,30 @@ class LocomotionSystem:
             # actuator. Ease the extra torque in and out at 12.5 Nm/s.
             dt=0. if self.waist_stamp is None else max(0.,min(.02,t-self.waist_stamp))
             self.waist_stamp=t
-            goal=self.arms.waist_load_torque if self.arms.held else 0.
+            goal=self.arms.waist_load_torque if self.arms.held or self.arms.balance_reach else 0.
             self.waist_compensation+=float(np.clip(goal-self.waist_compensation,-12.5*dt,12.5*dt))
             j=self.waist_index
             torques[j]=np.clip(torques[j]+self.waist_compensation,-self.policy.limits[j],self.policy.limits[j])
+            if self.arms.balance_reach:
+                # The arms move the centre of mass forward during a reach.
+                # Reject stance drift with a bounded reaction at both ankles.
+                correction = 0.
+                if (stopped and self.support_contacts >= 4 and self.arms.phase in
+                        ('prepare_pick','pregrasp','open','close','lift','place','settle')):
+                    feet = [foot.world_pose(ecm) for foot in self.feet]
+                else:
+                    feet = None
+                if feet and all(foot is not None for foot in feet):
+                    center = np.array([(feet[0].x()+feet[1].x())*.5,(feet[0].y()+feet[1].y())*.5])
+                    lead = float((p[:2]-center) @ rot[:2,0])
+                    speed = float(world_velocity[:2] @ rot[:2,0])
+                    correction = min(7.,max(-5., 150.*lead + 35.*speed - .35*self.waist_compensation))
+                self.ankle_compensation += min(30.*dt,max(-30.*dt,correction-self.ankle_compensation))
+                torques[4] += self.ankle_compensation
+                torques[10] += self.ankle_compensation
+        if self.friction is not None:
+            torques -= self.friction * np.tanh(qd / .1)
+            np.clip(torques,-self.policy.limits,self.policy.limits,out=torques)
         for joint,tau in zip(self.joints,torques):
             if joint is not None:
                 joint.set_force(ecm,[float(tau)])

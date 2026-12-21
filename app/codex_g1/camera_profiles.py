@@ -69,9 +69,12 @@ def head_display_model(robot_path, profile):
 
 def world_with_head_display(world_path, robot_path, *, crowd=None):
     name, profile=media_profile()
-    if name=='legacy' and not crowd:return world_path
+    step = ET.parse(robot_path).findtext('model/plugin/physics_step')
+    if name=='legacy' and not crowd and not step:return world_path
     source=Path(world_path).resolve()
     tree=ET.parse(source)
+    if step:
+        tree.find('world/physics/max_step_size').text = step
     for element in tree.iter():
         if element.tag=='uri' or element.tag.endswith('_map'):
             value=(element.text or '').strip()

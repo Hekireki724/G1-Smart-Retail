@@ -31,6 +31,8 @@ def rpy_matrix(roll, pitch, yaw):
 
 
 class ArmChain:
+    elbow_offset = .208
+
     def __init__(self, model, side):
         self.sign = 1 if side == 'left' else -1
         self.names = [f'{side}_{joint}_joint' for joint in JOINTS]
@@ -125,7 +127,7 @@ class ArmChain:
         # Only the three shoulder joints move the elbow. Keep it on the same
         # side of the body while the hands converge on the carton.
         elbow = points[3]
-        elbow_error = self.sign * .208 - elbow[1]
+        elbow_error = self.sign * self.elbow_offset - elbow[1]
         elbow_jacobian = np.zeros(7)
         elbow_jacobian[:3] = np.cross(axes[:3], elbow - points[:3])[:, 1]
 

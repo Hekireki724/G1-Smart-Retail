@@ -100,6 +100,66 @@ class SpeedTests(unittest.TestCase):
         self.assertEqual(self.speed.change(1)['target'], 1)
         self.assertEqual(self.call.call_count, 3)
 
+    def test_paced_mode_still_reports_observed_time_and_restores_native_1x(self):
+        speed = SimulationSpeed(self.call, paced=True)
+        speed.on_stats(stats(0, 0))
+        speed.change(3)
+        self.call.assert_called_with('set_physics', Physics(real_time_factor=6))
+        speed.on_stats(stats(1, 3))
+        speed.on_stats(stats(2, 5.4))
+        self.assertEqual(speed.state(), dict(target=3, measured=2.4))
+        speed.change(1)
+        self.call.assert_called_with('set_physics', Physics(real_time_factor=1))
+
+    def test_physics_pacer_borrows_between_steps_but_discards_long_stalls(self):
+        from codex_g1.simulation_speed import PhysicsPacer
+        pacer = PhysicsPacer()
+        elapsed = [0.]
+        def wait(delay):
+            elapsed[0] += delay
+        with patch('codex_g1.simulation_speed.time.monotonic', side_effect=lambda: elapsed[0]), \
+             patch('codex_g1.simulation_speed.time.sleep', side_effect=wait):
+            pacer.tick(0.)
+            for i in range(1, 301):
+                wait(.004 if i % 2 else .001)
+                pacer.tick(i * .01)
+            self.assertAlmostEqual(elapsed[0], 1.)
+            wait(10.)
+            for i in range(301, 331):
+                pacer.tick(i * .01)
+            # The first tick after the stall resets the origin. 29 steps remain.
+            resumed = 11. + 29 * .01 / 3 - .020
+            self.assertAlmostEqual(elapsed[0], resumed)
+            pacer.tick(0.)
+            pacer.tick(.01)
+            self.assertAlmostEqual(elapsed[0], resumed + .01 / 3)
+
+    def test_payload_step_follows_grip_and_retains_selected_factor(self):
+        speed = SimulationSpeed(self.call, paced=True)
+        speed.on_stats(stats(0, 0))
+        speed.change(3)
+        speed.payload(True)
+        self.call.assert_called_with('set_physics', Physics(real_time_factor=6, max_step_size=.005))
+        speed.payload(True)
+        self.assertEqual(self.call.call_count, 2)
+        speed.change(1)
+        self.call.assert_called_with('set_physics', Physics(real_time_factor=1))
+        speed.payload(False)
+        self.call.assert_called_with('set_physics', Physics(real_time_factor=1, max_step_size=.01))
+        self.call.reset_mock()
+        self.speed.payload(True)
+        self.speed.payload(False)
+        self.call.assert_not_called()
+
+    def test_payload_change_retries_after_missing_acknowledgement(self):
+        speed = SimulationSpeed(self.call, paced=True)
+        self.call.side_effect = [False, True]
+        with self.assertRaises(RuntimeError):
+            speed.payload(True)
+        speed.payload(True)
+        self.assertEqual(self.call.call_count, 2)
+        self.assertEqual(speed.state()['target'], 1)
+
     def test_worker_requires_physics_acknowledgement(self):
         partition = 'g1_course_acceptance_test_clock'
         message = Physics(real_time_factor=3.)

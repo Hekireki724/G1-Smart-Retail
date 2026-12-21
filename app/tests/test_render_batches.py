@@ -136,6 +136,52 @@ class RenderBatchTests(unittest.TestCase):
         self.assertEqual(ET.parse(second).findtext('.//mesh/uri'),first_mesh)
         self.assertEqual(len(list(batches.CACHE_ROOT.rglob('*.obj'))),1)
 
+    def test_lidar_tiles_share_rgb_colours_only_on_static_range_surfaces(self):
+        scan = '<visibility_flags>1</visibility_flags>'
+        texture = '<pbr><metal><albedo_map>/assets/label.png</albedo_map></metal></pbr>'
+        tinted = COLOR.replace('0.8 1', '0.8 0.72')
+        origin = '1 1 .8 0 0 0'
+        samples = [
+            visual('label', pose=origin, material=COLOR+texture, extra=scan),
+            visual('plain', CYLINDER, pose=origin, material=COLOR.replace('0.4', '0.9'), extra=scan),
+            visual('glass', pose=origin, material=tinted, extra=scan),
+            visual('glass2', pose=origin, material=tinted, extra=scan),
+        ]
+        separate = [
+            visual('rgb', pose=origin, material=COLOR+texture, extra='<visibility_flags>4</visibility_flags>'),
+            visual('mixed', pose=origin, material=tinted, extra='<visibility_flags>3</visibility_flags>'),
+            visual('far', pose='9 1 .8 0 0 0', extra=scan),
+            visual('dark', pose=origin, extra=scan+'<cast_shadows>false</cast_shadows>'),
+            visual('custom', pose=origin, material=COLOR+texture.replace('albedo_map','normal_map'), extra=scan),
+        ]
+        self.source.write_text(shop(''.join(samples+separate)))
+        original = ET.parse(self.source)
+        with patch.dict(os.environ, G1_FAST_SIM='1', G1_LIDAR_BATCHES='0'):
+            standard = batches.render_scene(self.source)
+        with patch.dict(os.environ, G1_FAST_SIM='1'):
+            os.environ.pop('G1_LIDAR_BATCHES', None)
+            accelerated = batches.render_scene(self.source)
+        self.assertNotEqual(standard, accelerated)
+        self.assertEqual(standard, self.source)
+        result = ET.parse(accelerated)
+        meshes = [v for v in result.iter('visual') if v.find('geometry/mesh') is not None]
+        self.assertEqual(len(meshes), 2)
+        self.assertEqual({v.findtext('visibility_flags') for v in meshes}, {'1'})
+        self.assertEqual({v.findtext('material/diffuse').split()[-1] for v in meshes}, {'1', '0.72'})
+        templates = json.loads(batches.TEMPLATE.read_text())
+        triangles = 0
+        for mesh in meshes:
+            self.assertIsNone(mesh.find('material/pbr'))
+            lines = Path(mesh.findtext('geometry/mesh/uri')).read_text().splitlines()
+            triangles += sum(line.startswith('f ') for line in lines)
+        self.assertEqual(triangles, 3*len(templates['box']['triangles']) + len(templates['cylinder']['triangles']))
+        for raw in separate:
+            name = ET.fromstring(raw).get('name')
+            selector = f".//visual[@name='{name}']"
+            self.assertEqual(signature(original.find(selector)), signature(result.find(selector)))
+        for selector in ('.//collision', ".//model[@name='milk']"):
+            self.assertEqual(signature(original.find(selector)), signature(result.find(selector)))
+
     def test_original_file_for_disable_relative_reference_and_small_group(self):
         self.source.write_text(shop(visual('one')+visual('two')))
         with patch.dict(os.environ, {'G1_RENDER_BATCHES':'0'}):

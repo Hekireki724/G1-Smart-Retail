@@ -47,6 +47,8 @@ class CourseMissions:
         with self.lock:
             if self.arm_client is None:
                 self.arm_client = ArmClient()
+                if os.environ.get('G1_PHYSICS_PACER') == '1':
+                    self.arm_client.payload = self.env.district.simulation.payload
             return self.arm_client
 
     def arm_state(self):

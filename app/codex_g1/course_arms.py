@@ -138,6 +138,7 @@ def add_stations(scene, products):
 
 class ArmClient:
     def __init__(self, runtime=None):
+        self.payload = None
         directory = runtime or os.environ.get("G1_RUNTIME_DIR")
         self.logs = Path(directory).resolve() / 'locomotion/logs' if directory else RUNTIME
 
@@ -192,6 +193,10 @@ class ArmClient:
                     if not state['available']:
                         raise RuntimeError('Gazebo 双臂反馈中断')
                     if state.get('token') == token:
+                        # Keep the fine step until the released package settles
+                        # and the hands have fully withdrawn.
+                        if self.payload is not None and (state.get('held') or state['status'] != 'running'):
+                            self.payload(bool(state.get('held')))
                         if state['status'] == 'failed':
                             if (action == 'pick' and state.get('held') is False and state.get('phase') == 'idle'
                                     and state.get('reason') in ('取货前骨盆与双足支撑未稳定，已停止开臂',

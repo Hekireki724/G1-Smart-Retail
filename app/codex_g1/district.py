@@ -159,6 +159,9 @@ class District:
     def __init__(self,env):
         self.env=env;self.root=env.root;self.base=self.root/'runtime/district/scenes'
         self.config=json.loads((self.root/'config/district.json').read_text())
+        if os.environ.get('G1_PHYSICS_PACER') == '1':
+            limits = self.config['speed_limits']
+            self.config['speed_limits'] = {scene: min(.5, limit) for scene, limit in limits.items()}
         self.scenes={s['scene_id']:s for s in json.loads((self.base/'catalog.json').read_text())['scenes']}
         self.oracles={key:SupermarketMapOracle(self.root,data_dir=self.base/key) for key in self.scenes}
         self.catalogs={key:LocationCatalog(value) for key,value in self.oracles.items()}
@@ -167,7 +170,7 @@ class District:
         self.active=saved.get('scene_id',self.config.get('initial_scene','store_f1'));self.epoch=saved.get('epoch',0)+1;self.transition=False
         self.lock=threading.RLock();self.npc_rows={};self.npc_enabled=True
         self.mission={'status':'idle'};self.last_lease=0.;self.node=None
-        self.simulation=SimulationSpeed(self.call)
+        self.simulation=SimulationSpeed(self.call, paced=os.environ.get('G1_PHYSICS_PACER') == '1')
         self.attach(self.active)
     def attach(self,key):
         self.env.oracle=self.oracles[key];self.env.locations=self.catalogs[key]
